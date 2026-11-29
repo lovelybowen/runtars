@@ -516,11 +516,11 @@ msgstr "{name} หยุดแล้ว"
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "{name}, {price} / month"
-msgstr ""
+msgstr "{name}, {price} / เดือน"
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "{name}, {price} / year"
-msgstr ""
+msgstr "{name}, {price} / ปี"
 
 #: apps/mobile/lib/routines/routine.ts
 msgid "{name}, Off"
@@ -6869,7 +6869,7 @@ msgstr "อาจถูกลบไปแล้ว หรือเป็นข�
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Items"
-msgstr ""
+msgstr "รายการ"
 
 #: apps/mobile/lib/inbox/sections/confirm-delete-section.ts
 #: apps/web/src/pages/shell/shell-dialogs.tsx
@@ -7542,7 +7542,7 @@ msgstr "ความจำของ {title}"
 
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Memory provider"
-msgstr ""
+msgstr "ผู้ให้บริการความจำ"
 
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 msgid "Mentions"
@@ -8765,7 +8765,7 @@ msgstr "เปิดรูปภาพที่ {0} จาก {1}"
 
 #: apps/web/src/pages/auth/Redeem.tsx
 msgid "Open Rakazo"
-msgstr ""
+msgstr "เปิด Rakazo"
 
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
@@ -9971,7 +9971,7 @@ msgstr "เปลี่ยนชื่อส่วน"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Renew for {price}"
-msgstr ""
+msgstr "ต่ออายุในราคา {price}"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/lib/cards/run-error-presentation.ts
@@ -13727,7 +13727,7 @@ msgstr "สเปซอื่น ๆ ยังคงเป็นส่วนต�
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
-msgstr ""
+msgstr "AI ของคุณเอง"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."

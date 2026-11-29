@@ -522,11 +522,11 @@ msgstr "{name} arrêté"
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "{name}, {price} / month"
-msgstr ""
+msgstr "{name}, {price} / mois"
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "{name}, {price} / year"
-msgstr ""
+msgstr "{name}, {price} / an"
 
 #: apps/mobile/lib/routines/routine.ts
 msgid "{name}, Off"
@@ -6875,7 +6875,7 @@ msgstr "Elle a peut-être été supprimée, ou elle appartient à quelqu'un d'au
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Items"
-msgstr ""
+msgstr "Éléments"
 
 #: apps/mobile/lib/inbox/sections/confirm-delete-section.ts
 #: apps/web/src/pages/shell/shell-dialogs.tsx
@@ -7548,7 +7548,7 @@ msgstr "Mémoire pour {title}"
 
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Memory provider"
-msgstr ""
+msgstr "Fournisseur de mémoire"
 
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 msgid "Mentions"
@@ -8771,7 +8771,7 @@ msgstr "Ouvrir la photo {0} sur {1}"
 
 #: apps/web/src/pages/auth/Redeem.tsx
 msgid "Open Rakazo"
-msgstr ""
+msgstr "Ouvrir Rakazo"
 
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
@@ -9977,7 +9977,7 @@ msgstr "Renommer la section"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Renew for {price}"
-msgstr ""
+msgstr "Renouveler pour {price}"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/lib/cards/run-error-presentation.ts
@@ -13733,7 +13733,7 @@ msgstr "Vos autres espaces restent privés"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
-msgstr ""
+msgstr "Votre propre IA"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."

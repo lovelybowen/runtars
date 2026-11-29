@@ -522,11 +522,11 @@ msgstr "{name} 중지됨"
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "{name}, {price} / month"
-msgstr ""
+msgstr "{name}, 월 {price}"
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "{name}, {price} / year"
-msgstr ""
+msgstr "{name}, 연 {price}"
 
 #: apps/mobile/lib/routines/routine.ts
 msgid "{name}, Off"
@@ -6875,7 +6875,7 @@ msgstr "삭제되었거나 다른 사람의 페이지일 수 있습니다."
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Items"
-msgstr ""
+msgstr "항목"
 
 #: apps/mobile/lib/inbox/sections/confirm-delete-section.ts
 #: apps/web/src/pages/shell/shell-dialogs.tsx
@@ -7548,7 +7548,7 @@ msgstr "{title}의 기억"
 
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Memory provider"
-msgstr ""
+msgstr "기억 서비스"
 
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 msgid "Mentions"
@@ -8771,7 +8771,7 @@ msgstr "사진 {0}/{1} 열기"
 
 #: apps/web/src/pages/auth/Redeem.tsx
 msgid "Open Rakazo"
-msgstr ""
+msgstr "Rakazo 열기"
 
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
@@ -9977,7 +9977,7 @@ msgstr "섹션 이름 바꾸기"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Renew for {price}"
-msgstr ""
+msgstr "{price}에 갱신"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/lib/cards/run-error-presentation.ts
@@ -13733,7 +13733,7 @@ msgstr "다른 스페이스는 비공개로 유지됩니다"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
-msgstr ""
+msgstr "내 AI"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."

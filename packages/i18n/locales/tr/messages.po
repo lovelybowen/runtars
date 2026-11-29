@@ -522,11 +522,11 @@ msgstr "{name} durduruldu"
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "{name}, {price} / month"
-msgstr ""
+msgstr "{name}, ayda {price}"
 
 #: apps/mobile/app/(settings)/billing.tsx
 msgid "{name}, {price} / year"
-msgstr ""
+msgstr "{name}, yılda {price}"
 
 #: apps/mobile/lib/routines/routine.ts
 msgid "{name}, Off"
@@ -6875,7 +6875,7 @@ msgstr "Silinmiş veya başka birine ait olabilir."
 
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Items"
-msgstr ""
+msgstr "Öğeler"
 
 #: apps/mobile/lib/inbox/sections/confirm-delete-section.ts
 #: apps/web/src/pages/shell/shell-dialogs.tsx
@@ -7548,7 +7548,7 @@ msgstr "{title} için hafıza"
 
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
 msgid "Memory provider"
-msgstr ""
+msgstr "Hafıza sağlayıcısı"
 
 #: apps/web/src/pages/shell/composer/composer-parts.tsx
 msgid "Mentions"
@@ -8771,7 +8771,7 @@ msgstr "Fotoğrafı aç ({0}/{1})"
 
 #: apps/web/src/pages/auth/Redeem.tsx
 msgid "Open Rakazo"
-msgstr ""
+msgstr "Rakazo'yu aç"
 
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
@@ -9977,7 +9977,7 @@ msgstr "Bölümü yeniden adlandır"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Renew for {price}"
-msgstr ""
+msgstr "{price} karşılığında yenile"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/mobile/lib/cards/run-error-presentation.ts
@@ -13733,7 +13733,7 @@ msgstr "Diğer alanların gizli kalır"
 
 #: apps/web/src/components/billing/CreditChoice.tsx
 msgid "Your own AI"
-msgstr ""
+msgstr "Kendi yapay zekân"
 
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your plan becomes {annualPrice} / year when your trial ends."
