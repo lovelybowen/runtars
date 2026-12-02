@@ -1,6 +1,6 @@
 import { eventIterator, oc } from "@orpc/contract";
 import * as z from "zod";
-import { Id } from "../ids.js";
+import { hasNoNulByte, Id, NO_NUL_MESSAGE } from "../ids.js";
 import { botId } from "../rpc/inputs.js";
 import {
   ARTIFACT_DESCRIPTION_MAX_LENGTH,
@@ -23,6 +23,7 @@ import {
   UpdateTicketInput,
 } from "./board.js";
 import { PageAskEventSchema, PageAskInputSchema } from "./page-abilities.js";
+import { PageAppInstallInputSchema, PageAppInstallSchema } from "./page-apps.js";
 import {
   PageAccessInput,
   PageCommentBody,
@@ -92,7 +93,7 @@ export const artifactsRpc = {
             mimeType: z.string().min(1),
             contentBase64: z.string().min(1),
             /** Unique per upload; a retry with the same nonce returns the artifact it created. */
-            clientNonce: z.string().min(1).max(200).optional(),
+            clientNonce: z.string().min(1).max(200).refine(hasNoNulByte, NO_NUL_MESSAGE).optional(),
           }),
         ),
       )
@@ -195,5 +196,11 @@ export const artifactsRpc = {
     ask: oc
       .input(PageAskInputSchema.extend({ pageId: Id }))
       .output(eventIterator(PageAskEventSchema)),
+  },
+  /** The caller's own pages installed as apps on their devices. */
+  pageApps: {
+    /** Issues the app's token, which the response carries once. */
+    install: oc.input(PageAppInstallInputSchema).output(PageAppInstallSchema),
+    remove: oc.input(z.strictObject({ appId: Id })).output(z.object({ ok: z.literal(true) })),
   },
 };

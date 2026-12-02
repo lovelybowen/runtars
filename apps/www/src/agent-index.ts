@@ -1,5 +1,6 @@
 import { getCollection } from "astro:content";
 import { getMarkdownAlternate } from "./agent-content";
+import { AGENT_INTEGRATION_MARKDOWN, agentIntegrationCatalogEntries } from "./agent-integration";
 import { ALTERNATIVES, alternativePath } from "./alternatives";
 import { blogPostPath, sortPosts } from "./blog/markdown";
 import { DOCS_PAGES, docsPath } from "./docs";
@@ -161,6 +162,7 @@ export async function agentResourceGroups(): Promise<AgentResourceGroup[]> {
 export function agentInstructions(groups: readonly AgentResourceGroup[]): string {
   return [
     AGENT_INSTRUCTIONS_INTRO,
+    AGENT_INTEGRATION_MARKDOWN,
     ...groups.flatMap((group) => [
       `### ${group.heading}`,
       "",
@@ -209,6 +211,7 @@ export function aiCatalog(groups: readonly AgentResourceGroup[]) {
         url: `${SITE_URL}/self-hosted-ai-agent.md`,
         description: "The setup guide with language-tagged command examples.",
       },
+      ...agentIntegrationCatalogEntries,
       ...groups.flatMap((group) =>
         group.resources.map((resource) => ({
           identifier: `urn:air:runtars.com:${group.id}:${resource.id}`,
