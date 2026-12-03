@@ -9032,13 +9032,10 @@ msgstr "ナビゲーションを開く"
 msgid "Open photo {0} of {1}"
 msgstr "写真 {0}/{1} を開く"
 
-#: apps/web/src/pages/auth/Redeem.tsx
-msgid "Open Rakazo"
-msgstr "Rakazo を開く"
-
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
+#: apps/web/src/pages/auth/Redeem.tsx
 #: apps/web/src/pages/SharedPage.tsx
 msgid "Open RunTars"
 msgstr "RunTars を開く"

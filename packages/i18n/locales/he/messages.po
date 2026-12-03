@@ -9032,13 +9032,10 @@ msgstr "פתיחת הניווט"
 msgid "Open photo {0} of {1}"
 msgstr "פתיחת תמונה {0} מתוך {1}"
 
-#: apps/web/src/pages/auth/Redeem.tsx
-msgid "Open Rakazo"
-msgstr "פתיחת Rakazo"
-
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
+#: apps/web/src/pages/auth/Redeem.tsx
 #: apps/web/src/pages/SharedPage.tsx
 msgid "Open RunTars"
 msgstr "פתיחת RunTars"
