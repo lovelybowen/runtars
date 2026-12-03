@@ -60,3 +60,12 @@ Drop when the native stack supports setting the sheet's vertical bar behavior.
 SwiftUI bottom sheets request the same horizontal bars on the iPhone Duo
 outer display. Drop when Expo UI exposes the vertical bar behavior on the
 presented sheet content.
+
+## tar 8 compatibility
+
+The workspace uses tar 8 to pick up its archive extraction security fixes.
+The node-gyp patch passes the checksum pipeline's input to the extractor.
+The EAS CLI patch adapts streamed downloads, reads archive entries during the
+list callback and sets directory permissions on the outgoing entry. The Daytona
+SDK patch passes the archive stream to its upload client as a Node readable.
+Remove each patch once that dependency supports tar 8 directly.

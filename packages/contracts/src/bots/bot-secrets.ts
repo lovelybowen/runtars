@@ -349,14 +349,16 @@ export function authenticatorKey(text: string): AuthenticatorKey | undefined {
     if (![6, 8].includes(options.digits) || ![30, 60].includes(options.period)) return undefined;
   }
   secret = secret.replace(/[\s-]/g, "").toUpperCase();
-  const padding = secret.length - secret.replace(/=+$/, "").length;
-  secret = secret.slice(0, secret.length - padding);
+  const key = /^([A-Z2-7]{16,256})(={0,6})$/.exec(secret);
+  if (!key) return undefined;
+  secret = key[1]!;
+  const padding = key[2]!.length;
   // A key is whole bytes: 1, 3 or 6 characters past a group of eight never are, and padding,
   // when there is any, fills the last group exactly. Otherwise a mistyped key gives wrong codes.
   const remainder = secret.length % 8;
   if ([1, 3, 6].includes(remainder) || (padding > 0 && padding !== (8 - remainder) % 8))
     return undefined;
-  return /^[A-Z2-7]{16,256}$/.test(secret) ? { ...options, secret } : undefined;
+  return { ...options, secret };
 }
 
 export const LoginSecretValue = z

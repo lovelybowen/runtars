@@ -25,6 +25,10 @@ describe("searchHitPreview", () => {
     expect(searchHitPreview("keep metadata: label")).toBe("keep metadata: label");
   });
 
+  it("keeps the first image label when the next image is truncated", () => {
+    expect(searchHitPreview("![first](data:,ok) and ![second](data:,cut")).toBe("first and");
+  });
+
   it("joins the conversation name with the plain preview", () => {
     expect(
       searchHitRowPreview({
