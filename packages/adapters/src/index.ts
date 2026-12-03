@@ -76,6 +76,7 @@ export * from "./computers/screens/computer-screens.js";
 export * from "./computers/screens/computer-support.js";
 export { teamWorkspaceInstruction } from "./computers/screens/computer-support.prompt.js";
 export * from "./computers/screens/computer-tools.js";
+export * from "./computers/sign-in/computer-sign-in.js";
 export * from "./email/email-emulator.js";
 export * from "./email/email-provider.js";
 export * from "./email/inbound-email.js";
@@ -95,6 +96,7 @@ export * from "./integrations/plugin-connectors.js";
 export * from "./integrations/plugin-marketplace.js";
 export * from "./integrations/third-party-connector-emulator.js";
 export * from "./locks/advisory-lock.js";
+export * from "./mcp/events/event-client.js";
 export * from "./mcp/mcp-connector.js";
 export * from "./mcp/mcp-emulator.js";
 export * from "./mcp/mcp-oauth.js";
@@ -112,6 +114,8 @@ export * from "./meetings/calendar/calendar-notifications.js";
 export * from "./meetings/calendar/calendar-service.js";
 export * from "./meetings/meeting-provider.js";
 export * from "./meetings/meeting-service.js";
+export { MEETING_TRANSCRIPT_STORAGE_PREFIX } from "./meetings/meeting-transcript.js";
+export * from "./memory/account-memory-provider.js";
 export { purgeClearedConversationMemory } from "./memory/conversation-memory-cleanup.js";
 export { readAgentMemory } from "./memory/memory-context.js";
 export { AGENT_MEMORY_MAX_BYTES, buildAgentMemoryPrompt } from "./memory/memory-context.prompt.js";
@@ -144,6 +148,7 @@ export * from "./models/deployment-model.js";
 export { dataRetentionForConnect } from "./models/endpoints/data-retention.js";
 export * from "./models/endpoints/openai-compatible-url.js";
 export * from "./models/endpoints/openrouter-usage.js";
+export * from "./models/model-ai-recipient.js";
 export * from "./models/model-connect.js";
 export * from "./models/model-connect-check.js";
 export * from "./models/model-credential-list.js";
@@ -159,6 +164,7 @@ export { dispatcherFetch } from "./network/undici-fetch.js";
 export * from "./notifications/expo-push.js";
 export * from "./notifications/push-token-store.js";
 export * from "./notifications/realtime.js";
+export * from "./pages/page-app-icon.js";
 export * from "./pages/page-revision.js";
 export * from "./payments/paid-services-factory.js";
 export * from "./payments/payment-wallet-factory.js";
@@ -186,6 +192,7 @@ export * from "./providers/email/smtp/smtp-email.js";
 export * from "./providers/integration/composio/composio-catalog-cache.js";
 export * from "./providers/integration/composio/composio-connector.js";
 export * from "./providers/integration/composio/composio-fake.js";
+export * from "./providers/integration/digitalocean/digitalocean-connector.js";
 export * from "./providers/integration/pipedream/pipedream-connector.js";
 export * from "./providers/key/aws-kms/aws-kms-key-provider.js";
 export { HindsightMemoryProvider } from "./providers/memory/hindsight/hindsight-memory-provider.js";
@@ -265,6 +272,7 @@ export { serializeToolResult } from "./runtime/pi/tools/pi-runtime-tools.js";
 export { shutdownPiTelemetry } from "./runtime/pi/usage/pi-telemetry.js";
 export * from "./runtime/scripted-runtime.js";
 export {
+  accountVaultSpaces,
   defaultVaultItemTitle,
   forgetBotSecret,
   getBotSecretMetadata,
@@ -308,6 +316,7 @@ export { listVaultItemUses } from "./secrets/vault/vault-activity.js";
 export {
   migrateVaultValues,
   openSealedVaultValue,
+  openVaultValue,
   rotateVaultKeys,
   vaultItemsNotUnderKeys,
   vaultItemsUnderOlderKeys,
@@ -316,6 +325,7 @@ export * from "./secrets/wrapped-env.js";
 export * from "./server/server-foundation.js";
 export * from "./storage/artifact-store-factory.js";
 export * from "./storage/artifacts.js";
+export { createObjectStorage } from "./storage/create-object-storage.js";
 export * from "./storage/home.js";
 export * from "./storage/home-object-store.js";
 export { ObjectStorageUnavailableError } from "./storage/object-storage-common.js";

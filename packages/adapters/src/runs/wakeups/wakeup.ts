@@ -21,7 +21,7 @@ import { recordHistoryCompactAttemptsExhausted } from "../../runtime/context/his
 import { RunExecutionHost } from "../lifecycle/run-execution.js";
 import { dispatchJob } from "./in-memory-job-queue.js";
 import { INTERACTIVE_RUN_TASK, recordJobGaveUp } from "./job-give-up.js";
-import { PENDING_UNTIL_SQL, RELEASE_FOLLOWERS_SQL } from "./named-queue-order.js";
+import { LOCK_QUEUE_SQL, PENDING_UNTIL_SQL, RELEASE_FOLLOWERS_SQL } from "./named-queue-order.js";
 
 export { InMemoryJobQueue } from "./in-memory-job-queue.js";
 export {
@@ -175,7 +175,12 @@ export class GraphileJobPublisher implements JobPublisher, JobQueueOrder {
     });
   }
 
+  async lockQueueIn(tx: JobTransaction, queueName: string): Promise<void> {
+    await tx.$executeRawUnsafe(LOCK_QUEUE_SQL, `job-queue-order:${queueName}`);
+  }
+
   async releaseFollowersIn(tx: JobTransaction, queueName: string, exceptKey?: string) {
+    await this.lockQueueIn(tx, queueName);
     await tx.$executeRawUnsafe(RELEASE_FOLLOWERS_SQL, queueName, exceptKey ?? null);
   }
 
@@ -240,6 +245,8 @@ export async function migrateJobQueue(connectionString: string): Promise<void> {
 export function jobQueueLogger(outage: DatabaseOutage): Logger {
   return new Logger((scope) => (level, message, meta) => {
     const failure = (meta as { error?: unknown } | undefined)?.error;
+    // A held job did not run; the handler that held it logged why.
+    if (failure instanceof RetryJobLaterError && failure.held) return;
     const fromDatabaseConnection = !(meta as { failure?: unknown } | undefined)?.failure;
     if (
       (level === "error" || level === "warning") &&
@@ -481,9 +488,10 @@ export class GraphileJobWorkerHost implements JobWorkerHost {
                 await helpers.withPgClient((client) =>
                   client.query(
                     `update graphile_worker._private_jobs
-                     set run_at = greatest(run_at, now() + $2::int * interval '1 millisecond')
+                     set run_at = greatest(run_at, now() + $2::int * interval '1 millisecond'),
+                         attempts = case when $3::boolean then greatest(attempts - 1, 0) else attempts end
                      where id = $1::bigint`,
-                    [helpers.job.id, Math.ceil(error.delayMs)],
+                    [helpers.job.id, Math.ceil(error.delayMs), error.held],
                   ),
                 );
               throw error;

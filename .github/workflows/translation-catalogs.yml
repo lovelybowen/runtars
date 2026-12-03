@@ -22,14 +22,12 @@ permissions: {}
 
 # Each run rebuilds the branch from the main it ran on, so only the newest run matters.
 concurrency:
-  group: translation-catalogs
+  group: translation-catalogs-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   extract:
     name: Extract catalogs
-    # A manual run from another branch would base the sync PR on unmerged work.
-    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:
@@ -42,7 +40,14 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/setup-workspace
       - run: pnpm intl:extract
+      - name: Verify release branch catalogs
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git diff --exit-code -- packages/i18n/locales
+          node .agents/skills/translate/catalog-gaps.ts check
+          pnpm exec lingui compile --strict
       - name: Record catalog patch
+        if: github.ref == 'refs/heads/main'
         id: diff
         run: |
           git diff --binary -- packages/i18n/locales > "$RUNNER_TEMP/catalogs.patch"
@@ -61,6 +66,8 @@ jobs:
 
   publish:
     name: Update catalog PR
+    # Only main can publish a catalog patch or change the sync PR.
+    if: github.ref == 'refs/heads/main'
     needs: extract
     runs-on: ubuntu-latest
     timeout-minutes: 10

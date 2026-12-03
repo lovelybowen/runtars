@@ -162,7 +162,7 @@ async function runTurn(
   const savedEvents: AppendEventInput[] = [];
   let failMessage = options.failMessageOnce;
   const prisma = {
-    space: { findUnique: vi.fn(async () => null) },
+    space: { findUnique: vi.fn(async () => null), findFirst: vi.fn(async () => null) },
     spaceMember: { findUnique: vi.fn(async () => ({ id: "member-1" })) },
     user: { findUnique: vi.fn(async () => null) },
     run: {
@@ -230,6 +230,9 @@ async function runTurn(
         savedEvents.push(data);
         return { ...data, seq: savedEvents.length };
       }),
+    },
+    steeringMessage: {
+      findMany: vi.fn(async () => []),
     },
     message: {
       create: vi.fn(async ({ data }: { data: { blocks: MessageBlock[] } }) => {

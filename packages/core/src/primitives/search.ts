@@ -1,5 +1,16 @@
 import type { SearchHit } from "@rakazo/contracts";
-import { textBoundary, truncatePlainText } from "../messages/markdown-plain.js";
+import { SEARCH_QUERY_MAX_LENGTH } from "@rakazo/contracts";
+import {
+  plainTextFromMarkdown,
+  textBoundary,
+  truncatePlainText,
+} from "../messages/markdown-plain.js";
+import { sliceWellFormed } from "./slice-well-formed.js";
+
+/** The exact query the server receives after trimming and safely cutting the raw input. */
+export function normalizeSpaceSearchQuery(query: string): string {
+  return sliceWellFormed(query.trim(), SEARCH_QUERY_MAX_LENGTH);
+}
 
 // A bare link never contains CJK or typographic punctuation, or the quotes and guillemets that wrap
 // one. Ideographs, kana and hangul stay in the link: Wikipedia paths use them. A right single quote
@@ -163,4 +174,43 @@ export function dedupeSearchHits(hits: readonly SearchHit[]): SearchHit[] {
     unique.push(hit);
   }
   return unique;
+}
+
+/** Drop a final Markdown image whose data URL was cut off before its closing parenthesis. */
+function withoutTruncatedImage(snippet: string): string {
+  const lastClose = snippet.lastIndexOf(")");
+  const dataDestination = /\(\s*data:/iy;
+  let imageStart: number | undefined;
+  for (const match of snippet.matchAll(/!\[|\]/g)) {
+    if (match[0] === "![") {
+      imageStart ??= match.index;
+      continue;
+    }
+    if (imageStart !== undefined && match.index > lastClose) {
+      dataDestination.lastIndex = match.index + 1;
+      if (dataDestination.test(snippet)) return snippet.slice(0, imageStart);
+    }
+    imageStart = undefined;
+  }
+  return snippet;
+}
+
+/** One plain line for a search row: no markdown syntax, no data: URI text. */
+export function searchHitPreview(snippet: string): string {
+  const cleaned = withoutTruncatedImage(snippet).replace(/[^\s)]+/g, (token) => {
+    const start = token.search(/\bdata:/i);
+    return start >= 0 && token.includes(",", start + 5) ? `${token.slice(0, start)} ` : token;
+  });
+  return plainTextFromMarkdown(cleaned);
+}
+
+/** The snippet, after the chat it came from unless the row title already names that chat. */
+export function searchHitRowPreview(
+  hit: Pick<SearchHit, "title" | "groupName" | "botName" | "snippet">,
+): string {
+  const context = hit.groupName ?? hit.botName ?? "";
+  const preview = searchHitPreview(hit.snippet);
+  if (!context || context === hit.title) return preview;
+  if (!preview) return context;
+  return `${context}: ${preview}`;
 }
