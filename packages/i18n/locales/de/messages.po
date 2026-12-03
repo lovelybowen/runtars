@@ -9032,13 +9032,10 @@ msgstr "Navigation öffnen"
 msgid "Open photo {0} of {1}"
 msgstr "Foto {0} von {1} öffnen"
 
-#: apps/web/src/pages/auth/Redeem.tsx
-msgid "Open Rakazo"
-msgstr "Rakazo öffnen"
-
 #: apps/web/src/components/pages/PublicPageShell.tsx
 #: apps/web/src/pages/auth/Invite.tsx
 #: apps/web/src/pages/auth/JoinOrganization.tsx
+#: apps/web/src/pages/auth/Redeem.tsx
 #: apps/web/src/pages/SharedPage.tsx
 msgid "Open RunTars"
 msgstr "RunTars öffnen"
