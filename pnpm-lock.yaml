@@ -207,7 +207,7 @@ packageExtensionsChecksum: sha256-QRbB427jafr2uug/EWFsqEu7c3tQtQOSJcLU8vaXoEA=
 pnpmfileChecksum: sha256-0/o1fsg1StqT7+17Jt0fA3zT5bYbGfbPhE0+m8odZu8=
 
 patchedDependencies:
-  '@daytona/sdk@0.231.0': 00f33bc862ca20aae8654c785b24191064963ebe4894efe0e901919a8a586a42
+  '@daytona/sdk@0.231.0': be20f564803927f198847254014fd3feb6727d2d94242889a2448d753448dbb5
   '@expo/ui@58.0.29': fc26372aa5caa22e1c2d62c302cb62f39ad6093924396ae49d911b925f210541
   dockerode@5.0.1: 403e430f65af44de0d8ed7b581ae29cdd3430136633fc357769a9d8a0ce50810
   eas-cli@27.5.0: 484081394c43e54771eaba040ed0aab5ea06a0172ec5fe2a99658565cc54a40d
@@ -408,6 +408,9 @@ importers:
       '@rakazo/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@rakazo/logging':
+        specifier: workspace:*
+        version: link:../../packages/logging
       '@rakazo/ui-tokens':
         specifier: workspace:*
         version: link:../../packages/ui-tokens
@@ -1033,7 +1036,7 @@ importers:
         version: 1.0.6(supports-color@8.1.1)
       '@daytona/sdk':
         specifier: 0.231.0
-        version: 0.231.0(patch_hash=00f33bc862ca20aae8654c785b24191064963ebe4894efe0e901919a8a586a42)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        version: 0.231.0(patch_hash=be20f564803927f198847254014fd3feb6727d2d94242889a2448d753448dbb5)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@e2b/desktop':
         specifier: 2.5.0
         version: 2.5.0
@@ -15702,7 +15705,7 @@ snapshots:
       - debug
       - supports-color
 
-  '@daytona/sdk@0.231.0(patch_hash=00f33bc862ca20aae8654c785b24191064963ebe4894efe0e901919a8a586a42)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@daytona/sdk@0.231.0(patch_hash=be20f564803927f198847254014fd3feb6727d2d94242889a2448d753448dbb5)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@aws-sdk/client-s3': 3.1164.0
       '@aws-sdk/lib-storage': 3.1164.0(@aws-sdk/client-s3@3.1164.0)
