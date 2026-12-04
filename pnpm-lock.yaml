@@ -171,7 +171,7 @@ overrides:
   react: 19.3.1
   react-dom: 19.3.1
   proxy-addr@<2.0.8: 2.0.8
-  dompurify@<3.4.17: 3.4.17
+  dompurify@<3.5.0: 3.5.0
   ws@>=8 <8.23.0: 8.23.1
   ws@>=7 <7.5.14: 7.5.14
   '@grpc/grpc-js@<1.14.5': 1.14.7
@@ -207,7 +207,7 @@ packageExtensionsChecksum: sha256-QRbB427jafr2uug/EWFsqEu7c3tQtQOSJcLU8vaXoEA=
 pnpmfileChecksum: sha256-0/o1fsg1StqT7+17Jt0fA3zT5bYbGfbPhE0+m8odZu8=
 
 patchedDependencies:
-  '@daytona/sdk@0.231.0': 00f33bc862ca20aae8654c785b24191064963ebe4894efe0e901919a8a586a42
+  '@daytona/sdk@0.231.0': be20f564803927f198847254014fd3feb6727d2d94242889a2448d753448dbb5
   '@expo/ui@58.0.29': fc26372aa5caa22e1c2d62c302cb62f39ad6093924396ae49d911b925f210541
   dockerode@5.0.1: 403e430f65af44de0d8ed7b581ae29cdd3430136633fc357769a9d8a0ce50810
   eas-cli@27.5.0: 484081394c43e54771eaba040ed0aab5ea06a0172ec5fe2a99658565cc54a40d
@@ -408,6 +408,9 @@ importers:
       '@rakazo/core':
         specifier: workspace:*
         version: link:../../packages/core
+      '@rakazo/logging':
+        specifier: workspace:*
+        version: link:../../packages/logging
       '@rakazo/ui-tokens':
         specifier: workspace:*
         version: link:../../packages/ui-tokens
@@ -1033,7 +1036,7 @@ importers:
         version: 1.0.6(supports-color@8.1.1)
       '@daytona/sdk':
         specifier: 0.231.0
-        version: 0.231.0(patch_hash=00f33bc862ca20aae8654c785b24191064963ebe4894efe0e901919a8a586a42)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
+        version: 0.231.0(patch_hash=be20f564803927f198847254014fd3feb6727d2d94242889a2448d753448dbb5)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)
       '@e2b/desktop':
         specifier: 2.5.0
         version: 2.5.0
@@ -8679,8 +8682,8 @@ packages:
   domino@2.1.9:
     resolution: {integrity: sha512-i+SURbkJHKD/tGM87skRRVSf9vR9oXZSBqrDKVMvxIJDF7QJcimc/oHLWqcO0rhdk1Go6DZ//Wnfi7QhdeR2HA==}
 
-  dompurify@3.4.17:
-    resolution: {integrity: sha512-B/pSlYVHQ58kqISD/yDjuJ1yfzI34m1gF4lAod2bwSRhiN4K5Cl3H8Af7hqB2PmTL911tdEudnnXn5FnhRoz0w==}
+  dompurify@3.5.0:
+    resolution: {integrity: sha512-LYC0ZkE8P1V42JsRYTwMdme/2ET8SpOc5AA2eOFjP/IadvRd2fwiT4TVz5vkfy0XUx12aS2UaRkTnfVPNOv9vw==}
 
   domutils@3.2.2:
     resolution: {integrity: sha512-6kZKyUajlDuqlHKVX1w7gyslj9MPIXzIFiz/rGu35uC1wMi+kMhQwGhl4lt9unC9Vb9INnY9Z3/ZA3+FhASLaw==}
@@ -15702,7 +15705,7 @@ snapshots:
       - debug
       - supports-color
 
-  '@daytona/sdk@0.231.0(patch_hash=00f33bc862ca20aae8654c785b24191064963ebe4894efe0e901919a8a586a42)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)':
+  '@daytona/sdk@0.231.0(patch_hash=be20f564803927f198847254014fd3feb6727d2d94242889a2448d753448dbb5)(debug@4.4.3(supports-color@8.1.1))(supports-color@8.1.1)':
     dependencies:
       '@aws-sdk/client-s3': 3.1164.0
       '@aws-sdk/lib-storage': 3.1164.0(@aws-sdk/client-s3@3.1164.0)
@@ -18351,7 +18354,7 @@ snapshots:
     dependencies:
       '@posthog/core': 1.63.1
       '@posthog/types': 1.419.0
-      dompurify: 3.4.17
+      dompurify: 3.5.0
       preact: 10.29.8
     transitivePeerDependencies:
       - preact-render-to-string
@@ -22131,7 +22134,7 @@ snapshots:
 
   domino@2.1.9: {}
 
-  dompurify@3.4.17:
+  dompurify@3.5.0:
     optionalDependencies:
       '@types/trusted-types': 2.0.7
 
@@ -24602,7 +24605,7 @@ snapshots:
       d3-sankey: 0.12.3
       dagre-d3-es: 7.0.14
       dayjs: 1.11.23
-      dompurify: 3.4.17
+      dompurify: 3.5.0
       es-toolkit: 1.52.0
       fastdom: 1.0.12
       katex: 0.16.47
@@ -25954,7 +25957,7 @@ snapshots:
       '@posthog/core': 1.63.1
       '@posthog/types': 1.419.0
       core-js: 3.50.0
-      dompurify: 3.4.17
+      dompurify: 3.5.0
       fflate: 0.4.9
       preact: 10.29.8
       query-selector-shadow-dom: 1.0.1
