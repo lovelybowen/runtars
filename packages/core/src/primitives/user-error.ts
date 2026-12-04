@@ -121,14 +121,23 @@ export function userErrorMessage(error: unknown, copy: UserErrorCopy): string {
 
 export type CredentialField = "email" | "password";
 
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
 /** Catches empty or malformed credentials before they round-trip to the server. */
 export function credentialIssue(input: {
   email: string;
   password?: string;
 }): CredentialField | null {
-  if (!EMAIL.test(input.email.trim())) return "email";
+  const email = input.email.trim();
+  const at = email.indexOf("@");
+  const dot = email.indexOf(".", at + 2);
+  if (
+    at < 1 ||
+    at !== email.lastIndexOf("@") ||
+    dot < 0 ||
+    dot === email.length - 1 ||
+    /\s/.test(email)
+  ) {
+    return "email";
+  }
   if (input.password !== undefined && !input.password) return "password";
   return null;
 }
