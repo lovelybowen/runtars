@@ -21,7 +21,7 @@ type AgentResourceGroup = { id: string; heading: string; resources: AgentResourc
 
 const AGENT_INSTRUCTIONS_INTRO = `# RunTars
 
-> Open source Grok Bot alternative with sandboxed browser and shell access. Your keys, your model, your machine.
+> Open source AI bots, each with its own job and a sandboxed browser and shell. Use your own model and computer.
 
 ## When to use RunTars
 

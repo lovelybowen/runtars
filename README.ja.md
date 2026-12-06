@@ -9,7 +9,7 @@
 
 RunTars は、Grok Bot のオープンソースかつセルフホスト可能な代替ツールです。
 
-メモリ、ルーティン、アプリ、コンピューターを持つ常駐型の AI チームメイト。自分のマシンで、自分のモデルを使って動かせます。
+AI ボットごとに仕事を任せましょう。それぞれがメモリ、ルーティン、アプリ、コンピューターを持ちます。自分のマシンで、好きなモデルを使って動かせます。
 
 [Web](https://app.runtars.com)、[デスクトップ](https://runtars.com/download/)、
 [Android](https://github.com/lovelybowen/runtars/releases/download/android/runtars.apk) で利用できます。

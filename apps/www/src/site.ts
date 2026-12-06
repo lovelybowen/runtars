@@ -1,7 +1,7 @@
 export const SITE_NAME = "RunTars";
 export const SITE_URL = "https://runtars.com";
 export const SITE_DESCRIPTION =
-  "RunTars is an open source Grok Bot alternative for persistent AI teammates that do real work. Your keys, your model, your machine.";
+  "RunTars is the open source Grok Bot alternative. Give each AI bot a job. It works on its own computer, remembers what it learns, and runs on the model you choose.";
 
 export const APP_URL = "https://app.runtars.com";
 // These catalog services remain operated by upstream.

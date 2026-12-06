@@ -3,7 +3,7 @@ import { readFile } from "node:fs/promises";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 import { DOCS_SLUGS } from "./docs";
-import { rewriteDocsLinks } from "./docs-links";
+import { rewriteDocsLinks, rewriteRepoLinks } from "./docs-links";
 
 const blog = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/blog" }),
@@ -75,4 +75,18 @@ const docs = defineCollection({
   },
 });
 
-export const collections = { blog, docs };
+/** The repository's own release notes, served as markdown for bots that answer what changed. */
+const changelog = defineCollection({
+  loader: {
+    name: "repo-changelog",
+    async load({ store, watcher }) {
+      store.clear();
+      const url = new URL("../../../CHANGELOG.md", import.meta.url);
+      const body = rewriteRepoLinks(await readFile(url, "utf8"), "CHANGELOG.md");
+      store.set({ id: "changelog", data: {}, body });
+      watcher?.add(url.pathname);
+    },
+  },
+});
+
+export const collections = { blog, docs, changelog };

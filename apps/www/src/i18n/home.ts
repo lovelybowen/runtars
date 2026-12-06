@@ -68,7 +68,6 @@ export type HomeCopy = {
     mobile: string;
   };
   roster: {
-    eyebrow: string;
     heading: string;
     copy: string;
     bots: RosterBot[];
@@ -106,7 +105,6 @@ export type HomeCopy = {
     starOnGithub: string;
     readTheDocs: string;
     cloudTitle: string;
-    cloudBadge: string;
   };
   cta: {
     heading: string;
@@ -125,6 +123,8 @@ export type HomeCopy = {
       submitPlugin: string;
       enterprise: string;
       alternatives: string;
+      marketplaces: string;
+      resources: string;
       sandboxes: string;
       integrationPlatforms: string;
       voiceProviders: string;
@@ -156,7 +156,7 @@ const EN_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "Review applications and shortlist candidates.",
   },
@@ -168,7 +168,7 @@ const EN_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "Make code changes on your computer.",
   },
@@ -186,7 +186,7 @@ const EN_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "Prepare briefings and coordinate your bots.",
   },
@@ -207,7 +207,7 @@ const DE_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "Prüft Bewerbungen und wählt Kandidaten aus.",
   },
@@ -219,7 +219,7 @@ const DE_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "Ändert Code auf deinem Computer.",
   },
@@ -237,7 +237,7 @@ const DE_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "Erstellt Briefings und koordiniert deine Bots.",
   },
@@ -258,7 +258,7 @@ const KO_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "지원서를 검토하고 후보를 추립니다.",
   },
@@ -270,7 +270,7 @@ const KO_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "내 컴퓨터에서 코드를 수정합니다.",
   },
@@ -288,7 +288,7 @@ const KO_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "브리핑을 준비하고 봇을 조율합니다.",
   },
@@ -309,7 +309,7 @@ const ZH_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "审核简历，筛选候选人。",
   },
@@ -321,7 +321,7 @@ const ZH_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "在你的电脑上修改代码。",
   },
@@ -339,7 +339,7 @@ const ZH_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "准备简报，协调 Bot。",
   },
@@ -360,7 +360,7 @@ const JA_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "応募書類を確認して、候補者を絞り込みます。",
   },
@@ -372,7 +372,7 @@ const JA_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "あなたのコンピューターでコードを変更します。",
   },
@@ -390,7 +390,7 @@ const JA_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "ブリーフィングを準備して、ボットたちを取りまとめます。",
   },
@@ -411,7 +411,7 @@ const ES_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "Revisa solicitudes y preselecciona candidatos.",
   },
@@ -423,7 +423,7 @@ const ES_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "Hace cambios en el código en tu computadora.",
   },
@@ -441,7 +441,7 @@ const ES_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "Prepara resúmenes y coordina a tus bots.",
   },
@@ -462,7 +462,7 @@ const FR_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "Examine les candidatures et présélectionne les candidats.",
   },
@@ -474,7 +474,7 @@ const FR_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "Modifie le code sur votre ordinateur.",
   },
@@ -492,7 +492,7 @@ const FR_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "Prépare des briefings et coordonne vos bots.",
   },
@@ -513,7 +513,7 @@ const PT_BR_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "Analisa candidaturas e pré-seleciona candidatos.",
   },
@@ -525,7 +525,7 @@ const PT_BR_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "Faz alterações no código no seu computador.",
   },
@@ -543,7 +543,7 @@ const PT_BR_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "Prepara resumos e coordena seus bots.",
   },
@@ -564,7 +564,7 @@ const NL_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "Beoordeelt sollicitaties en maakt een shortlist.",
   },
@@ -576,7 +576,7 @@ const NL_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "Past code aan op je computer.",
   },
@@ -594,7 +594,7 @@ const NL_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "Maakt briefings en coördineert je bots.",
   },
@@ -615,7 +615,7 @@ const RU_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "Разбирает отклики и отбирает кандидатов.",
   },
@@ -627,7 +627,7 @@ const RU_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "Вносит изменения в код на вашем компьютере.",
   },
@@ -645,7 +645,7 @@ const RU_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "Готовит сводки и координирует ваших ботов.",
   },
@@ -666,7 +666,7 @@ const TR_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "Başvuruları inceler ve adayları kısa listeye alır.",
   },
@@ -678,7 +678,7 @@ const TR_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "Bilgisayarınızda kod değişiklikleri yapar.",
   },
@@ -696,7 +696,7 @@ const TR_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "Brifingler hazırlar ve botlarınızı koordine eder.",
   },
@@ -717,7 +717,7 @@ const HE_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "בודק מועמדויות ובוחר מועמדים לשלב הבא.",
   },
@@ -729,7 +729,7 @@ const HE_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "מבצע שינויים בקוד במחשב שלך.",
   },
@@ -747,7 +747,7 @@ const HE_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "מכין תדריכים ומתאם את הבוטים שלך.",
   },
@@ -768,7 +768,7 @@ const HI_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "आवेदनों की समीक्षा करता है और उम्मीदवारों को शॉर्टलिस्ट करता है।",
   },
@@ -780,7 +780,7 @@ const HI_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "आपके कंप्यूटर पर कोड में बदलाव करता है।",
   },
@@ -798,7 +798,7 @@ const HI_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "ब्रीफ़िंग तैयार करता है और आपके बॉट्स के बीच तालमेल बिठाता है।",
   },
@@ -819,7 +819,7 @@ const ZH_TW_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "審閱履歷，篩選候選人。",
   },
@@ -831,7 +831,7 @@ const ZH_TW_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "在你的電腦上修改程式碼。",
   },
@@ -849,7 +849,7 @@ const ZH_TW_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "準備簡報，協調你的機器人。",
   },
@@ -870,7 +870,7 @@ const PL_ROSTER: RosterBot[] = [
   },
   {
     name: "Talent Scout",
-    color: "#3B82F6",
+    color: "#F2B820",
     slug: "rakazo/talent-scout",
     desc: "Przegląda zgłoszenia i wybiera kandydatów.",
   },
@@ -882,7 +882,7 @@ const PL_ROSTER: RosterBot[] = [
   },
   {
     name: "Coding Agent",
-    color: "#5B6EE1",
+    color: "#D9508A",
     slug: "rakazo/coding-agent",
     desc: "Wprowadza zmiany w kodzie na Twoim komputerze.",
   },
@@ -900,7 +900,7 @@ const PL_ROSTER: RosterBot[] = [
   },
   {
     name: "Chief of Staff",
-    color: "#8B93A8",
+    color: "#3BAA45",
     slug: "rakazo/chief-of-staff",
     desc: "Przygotowuje podsumowania i koordynuje pracę botów.",
   },
@@ -942,7 +942,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   pl: {
     title: "RunTars | Otwarta alternatywa dla Grok Bot",
     description:
-      "RunTars to otwarta alternatywa dla Grok Bot. Boty AI z własną pamięcią wykonują zadania na Twoim komputerze, z wybranym przez Ciebie modelem.",
+      "RunTars to otwarta alternatywa dla Grok Bot. Daj każdemu botowi AI zadanie. Pracuje na własnym komputerze, pamięta, czego się nauczył, i działa na wybranym przez Ciebie modelu.",
     ogImageAlt: "RunTars. Twój zespół AI na Twoim komputerze, z Twoimi kluczami i modelem.",
     availableLanguage: "Polish",
     skipToContent: "Przejdź do treści",
@@ -962,7 +962,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "Otwarty kod źródłowy",
       heading: "Otwarta alternatywa dla Grok Bot pod Twoją kontrolą",
-      lead: "Zleć botom zadanie. Śledź ich pracę z dowolnego urządzenia.",
+      lead: "Twój zespół botów AI. Pracują na własnych komputerach, uczą się, jak pracujesz, i działają dalej, gdy Cię nie ma.",
       getStarted: "Zacznij",
       download: {
         mac: "Pobierz na macOS",
@@ -1003,7 +1003,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "Telefon",
     },
     roster: {
-      eyebrow: "Twój zespół botów",
       heading: "Przydziel każdemu botowi zadanie",
       copy: "Zacznij od szablonu i dostosuj go do siebie.",
       bots: PL_ROSTER,
@@ -1085,7 +1084,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "Dodaj gwiazdkę na GitHubie",
       readTheDocs: "Przeczytaj dokumentację",
       cloudTitle: "Chmura",
-      cloudBadge: "Beta",
     },
     cta: {
       heading: "Poznaj swojego pierwszego bota",
@@ -1109,6 +1107,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "Zgłoś wtyczkę",
         enterprise: "Dla firm",
         alternatives: "Alternatywy",
+        marketplaces: "Platformy zakupowe",
+        resources: "Zasoby",
         sandboxes: "Piaskownice",
         integrationPlatforms: "Platformy integracyjne",
         voiceProviders: "Dostawcy głosu",
@@ -1146,7 +1146,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "Open source",
       heading: "The open source Grok Bot alternative you actually own",
-      lead: "Give your bots a job. Check in from any device.",
+      lead: "Your team of AI bots. They work on their own computers, learn how you work, and keep going while you're away.",
       getStarted: "Get started",
       download: {
         mac: "Download for macOS",
@@ -1163,7 +1163,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Self-hosted",
-      copy: "Your machine, your models, your control.",
+      copy: "Run RunTars on your own computer or server, with any model.",
       worksWith: "Works with",
       mock: {
         weekdays: "Weekdays at 9:00",
@@ -1184,7 +1184,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "Mobile",
     },
     roster: {
-      eyebrow: "Your bot team",
       heading: "Give each bot a job",
       copy: "Start with a template. Make it yours.",
       bots: EN_ROSTER,
@@ -1262,7 +1261,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "Star on GitHub",
       readTheDocs: "Read the docs",
       cloudTitle: "Cloud",
-      cloudBadge: "Beta",
     },
     cta: {
       heading: "Meet your first bot",
@@ -1286,6 +1284,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "Submit a plugin",
         enterprise: "Enterprise",
         alternatives: "Alternatives",
+        marketplaces: "Marketplaces",
+        resources: "Resources",
         sandboxes: "Sandboxes",
         integrationPlatforms: "Integration platforms",
         voiceProviders: "Voice providers",
@@ -1304,7 +1304,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   de: {
     title: "RunTars | Open-Source-Alternative zu Grok Bot",
     description:
-      "RunTars ist eine Open-Source-Alternative zu Grok Bot für persistente KI-Teamkollegen, die echte Arbeit erledigen. Deine Keys, dein Modell, deine Maschine.",
+      "RunTars ist die Open-Source-Alternative zu Grok Bot. Gib jedem KI-Bot eine Aufgabe. Er arbeitet auf seinem eigenen Computer, merkt sich, was er lernt, und läuft mit dem Modell deiner Wahl.",
     ogImageAlt:
       "RunTars. KI-Teamkollegen, die dir wirklich gehören. Deine Keys, dein Modell, deine Maschine.",
     availableLanguage: "German",
@@ -1325,7 +1325,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "Open Source",
       heading: "Die Open-Source-Alternative zu Grok Bot, die dir wirklich gehört",
-      lead: "Gib deinen Bots eine Aufgabe. Schau von jedem Gerät nach.",
+      lead: "Dein Team aus KI-Bots. Sie arbeiten auf eigenen Computern, lernen, wie du arbeitest, und machen weiter, während du weg bist.",
       getStarted: "Loslegen",
       download: {
         mac: "Für macOS laden",
@@ -1342,7 +1342,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Self-hosted",
-      copy: "Deine Maschine, deine Modelle, deine Kontrolle.",
+      copy: "Betreibe RunTars auf deinem eigenen Computer oder Server, mit jedem Modell.",
       worksWith: "Funktioniert mit",
       mock: {
         weekdays: "Mo–Fr um 9:00",
@@ -1369,7 +1369,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "Mobil",
     },
     roster: {
-      eyebrow: "Dein Bot-Team",
       heading: "Gib jedem Bot eine Aufgabe",
       copy: "Wähle eine Vorlage und passe sie an.",
       bots: DE_ROSTER,
@@ -1451,7 +1450,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "Auf GitHub mit Stern markieren",
       readTheDocs: "Docs lesen",
       cloudTitle: "Cloud",
-      cloudBadge: "Beta",
     },
     cta: {
       heading: "Triff deinen ersten Bot",
@@ -1475,6 +1473,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "Plugin einreichen",
         enterprise: "Enterprise",
         alternatives: "Alternativen",
+        marketplaces: "Marktplätze",
+        resources: "Ressourcen",
         sandboxes: "Sandboxes",
         integrationPlatforms: "Integrationsplattformen",
         voiceProviders: "Sprachanbieter",
@@ -1493,7 +1493,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   ko: {
     title: "RunTars | 오픈소스 Grok Bot 대안",
     description:
-      "RunTars는 실제 업무를 수행하는 지속형 AI 팀원을 위한 오픈소스 Grok Bot 대안입니다. 키, 모델, 머신, 모두 당신 것.",
+      "RunTars는 오픈소스 Grok Bot 대안입니다. AI 봇마다 일을 맡기세요. 봇은 자기 컴퓨터에서 일하고, 배운 것을 기억하며, 원하는 모델로 실행됩니다.",
     ogImageAlt: "RunTars. 진짜로 내 것인 AI 팀원. 키, 모델, 머신, 모두 당신 것.",
     availableLanguage: "Korean",
     skipToContent: "본문으로 건너뛰기",
@@ -1513,7 +1513,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "오픈 소스",
       heading: "진짜로 내 것인 오픈소스 Grok Bot 대안",
-      lead: "봇에게 일을 맡기세요. 어떤 기기에서든 확인하세요.",
+      lead: "내 AI 봇 팀. 봇은 각자의 컴퓨터에서 일하고, 내 일하는 방식을 배우며, 내가 자리를 비워도 계속 일합니다.",
       getStarted: "시작하기",
       download: {
         mac: "macOS용 다운로드",
@@ -1530,7 +1530,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "셀프 호스트",
-      copy: "컴퓨터도, 모델도, 제어권도 내 손에.",
+      copy: "내 컴퓨터나 서버에서 원하는 모델로 RunTars를 실행하세요.",
       worksWith: "지원 모델·서비스",
       mock: { weekdays: "평일 9:00", approval: "승인 필요", approve: "승인", deny: "거부" },
       features: [
@@ -1546,7 +1546,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "모바일",
     },
     roster: {
-      eyebrow: "나만의 봇 팀",
       heading: "봇마다 역할을 주세요",
       copy: "템플릿을 골라 내 일에 맞추세요.",
       bots: KO_ROSTER,
@@ -1622,7 +1621,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "GitHub에서 Star",
       readTheDocs: "문서 읽기",
       cloudTitle: "Cloud",
-      cloudBadge: "베타",
     },
     cta: {
       heading: "첫 봇을 만나보세요",
@@ -1646,6 +1644,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "플러그인 제출",
         enterprise: "엔터프라이즈",
         alternatives: "대안",
+        marketplaces: "마켓플레이스",
+        resources: "리소스",
         sandboxes: "샌드박스",
         integrationPlatforms: "통합 플랫폼",
         voiceProviders: "음성 제공업체",
@@ -1664,7 +1664,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   zh: {
     title: "RunTars | 开源 Grok Bot 替代品",
     description:
-      "RunTars 是一个开源 Grok Bot 替代品，用于运行真正干活的持久化 AI 队友。密钥、模型、机器，都归你所有。",
+      "RunTars 是开源的 Grok Bot 替代品。给每个 AI Bot 分配一份工作。它在自己的电脑上干活，记住学到的东西，模型由你选。",
     ogImageAlt: "RunTars：真正属于你的 AI 队友。密钥、模型、机器，都归你所有。",
     availableLanguage: "Chinese",
     skipToContent: "跳到主要内容",
@@ -1684,7 +1684,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "开源",
       heading: "真正属于你的开源 Grok Bot 替代品",
-      lead: "把工作交给 Bot，随时用任意设备查看。",
+      lead: "你的 AI Bot 团队。它们在各自的电脑上干活，了解你的工作方式，你不在时也会继续工作。",
       getStarted: "开始使用",
       download: {
         mac: "下载 macOS 版",
@@ -1701,7 +1701,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "自托管",
-      copy: "电脑、模型、控制权，都归你。",
+      copy: "在你自己的电脑或服务器上运行 RunTars，模型随你选。",
       worksWith: "支持",
       mock: { weekdays: "工作日 9:00", approval: "需要审批", approve: "批准", deny: "拒绝" },
       features: [
@@ -1717,7 +1717,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "移动端",
     },
     roster: {
-      eyebrow: "你的 Bot 团队",
       heading: "给每个 Bot 分配工作",
       copy: "选个模板，按你的需求调整。",
       bots: ZH_ROSTER,
@@ -1784,7 +1783,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "在 GitHub 上点星",
       readTheDocs: "阅读文档",
       cloudTitle: "云端",
-      cloudBadge: "测试版",
     },
     cta: {
       heading: "认识你的第一个 Bot",
@@ -1808,6 +1806,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "提交插件",
         enterprise: "企业版",
         alternatives: "替代方案",
+        marketplaces: "云市场",
+        resources: "资源",
         sandboxes: "沙箱",
         integrationPlatforms: "集成平台",
         voiceProviders: "语音服务商",
@@ -1826,7 +1826,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   ja: {
     title: "RunTars | オープンソースの Grok Bot 代替ツール",
     description:
-      "RunTars は、実際の仕事をこなす常駐型 AI チームメイトのための、オープンソースの Grok Bot 代替ツールです。キーもモデルもマシンも、すべてあなたのものです。",
+      "RunTars はオープンソースの Grok Bot 代替ツールです。AI ボットごとに仕事を任せましょう。ボットは自分のコンピューターで作業し、学んだことを覚え、好きなモデルで動きます。",
     ogImageAlt:
       "RunTars。本当に自分のものにできる AI チームメイト。キーもモデルもマシンも、すべてあなたのもの。",
     availableLanguage: "Japanese",
@@ -1847,7 +1847,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "オープンソース",
       heading: "本当に自分のものにできる、オープンソースの Grok Bot 代替ツール",
-      lead: "ボットに仕事を任せて、どのデバイスからでも確認できます。",
+      lead: "あなたの AI ボットチーム。それぞれが自分のコンピューターで働き、あなたの仕事のやり方を覚え、あなたが離れている間も作業を続けます。",
       getStarted: "はじめる",
       download: {
         mac: "macOS 版をダウンロード",
@@ -1864,7 +1864,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "セルフホスト",
-      copy: "マシンもモデルも、コントロールもあなたの手に。",
+      copy: "自分のパソコンやサーバーで、好きなモデルを使って RunTars を動かせます。",
       worksWith: "対応サービス",
       mock: { weekdays: "平日 9:00", approval: "承認が必要", approve: "承認", deny: "拒否" },
       features: [
@@ -1883,7 +1883,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "モバイル",
     },
     roster: {
-      eyebrow: "あなたのボットチーム",
       heading: "ボットごとに仕事を任せましょう",
       copy: "テンプレートから始めて、自分好みに。",
       bots: JA_ROSTER,
@@ -1959,7 +1958,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "GitHub で Star する",
       readTheDocs: "ドキュメントを読む",
       cloudTitle: "クラウド",
-      cloudBadge: "ベータ",
     },
     cta: {
       heading: "最初のボットを迎えましょう",
@@ -1983,6 +1981,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "プラグインを申請",
         enterprise: "エンタープライズ",
         alternatives: "代替ツール",
+        marketplaces: "マーケットプレイス",
+        resources: "リソース",
         sandboxes: "サンドボックス",
         integrationPlatforms: "連携プラットフォーム",
         voiceProviders: "音声プロバイダー",
@@ -2001,7 +2001,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   es: {
     title: "RunTars | Alternativa de código abierto a Grok Bot",
     description:
-      "RunTars es una alternativa de código abierto a Grok Bot para compañeros de IA persistentes que hacen trabajo real. Tus claves, tu modelo, tu máquina.",
+      "RunTars es la alternativa de código abierto a Grok Bot. Dale un trabajo a cada bot de IA. Trabaja en su propio ordenador, recuerda lo que aprende y usa el modelo que elijas.",
     ogImageAlt:
       "RunTars. Compañeros de IA que de verdad son tuyos. Tus claves, tu modelo, tu máquina.",
     availableLanguage: "Spanish",
@@ -2022,7 +2022,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "Código abierto",
       heading: "La alternativa de código abierto a Grok Bot que de verdad es tuya",
-      lead: "Dale un trabajo a tus bots. Síguelos desde cualquier dispositivo.",
+      lead: "Tu equipo de bots de IA. Trabajan en sus propios ordenadores, aprenden cómo trabajas y siguen adelante mientras no estás.",
       getStarted: "Empezar",
       download: {
         mac: "Descargar para macOS",
@@ -2039,7 +2039,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Autoalojado",
-      copy: "Tu máquina, tus modelos, tu control.",
+      copy: "Ejecuta RunTars en tu propio ordenador o servidor, con el modelo que quieras.",
       worksWith: "Funciona con",
       mock: {
         weekdays: "Días laborables a las 9:00",
@@ -2060,7 +2060,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "Móvil",
     },
     roster: {
-      eyebrow: "Tu equipo de bots",
       heading: "Dale un trabajo a cada bot",
       copy: "Empieza con una plantilla. Hazla tuya.",
       bots: ES_ROSTER,
@@ -2142,7 +2141,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "Dar una estrella en GitHub",
       readTheDocs: "Leer la documentación",
       cloudTitle: "Cloud",
-      cloudBadge: "Beta",
     },
     cta: {
       heading: "Conoce a tu primer bot",
@@ -2166,6 +2164,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "Enviar un plugin",
         enterprise: "Empresas",
         alternatives: "Alternativas",
+        marketplaces: "Marketplaces",
+        resources: "Recursos",
         sandboxes: "Sandboxes",
         integrationPlatforms: "Plataformas de integración",
         voiceProviders: "Proveedores de voz",
@@ -2184,7 +2184,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   fr: {
     title: "RunTars | Alternative open source à Grok Bot",
     description:
-      "RunTars est une alternative open source à Grok Bot pour des coéquipiers IA persistants qui font un vrai travail. Vos clés, votre modèle, votre machine.",
+      "RunTars est l’alternative open source à Grok Bot. Confiez une mission à chaque bot IA. Il travaille sur son propre ordinateur, retient ce qu’il apprend et fonctionne avec le modèle de votre choix.",
     ogImageAlt:
       "RunTars. Des coéquipiers IA qui vous appartiennent vraiment. Vos clés, votre modèle, votre machine.",
     availableLanguage: "French",
@@ -2205,7 +2205,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "Open source",
       heading: "L’alternative open source à Grok Bot qui vous appartient vraiment",
-      lead: "Confiez une mission à vos bots. Suivez-les depuis n’importe quel appareil.",
+      lead: "Votre équipe de bots IA. Ils travaillent sur leurs propres ordinateurs, apprennent votre façon de travailler et continuent pendant votre absence.",
       getStarted: "Commencer",
       download: {
         mac: "Télécharger pour macOS",
@@ -2222,7 +2222,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Auto-hébergé",
-      copy: "Votre machine, vos modèles, votre contrôle.",
+      copy: "Exécutez RunTars sur votre propre ordinateur ou serveur, avec le modèle de votre choix.",
       worksWith: "Fonctionne avec",
       mock: {
         weekdays: "Jours ouvrés à 9:00",
@@ -2249,7 +2249,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "Mobile",
     },
     roster: {
-      eyebrow: "Votre équipe de bots",
       heading: "Confiez une mission à chaque bot",
       copy: "Partez d’un modèle. Adaptez-le à vos besoins.",
       bots: FR_ROSTER,
@@ -2331,7 +2330,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "Ajouter une étoile sur GitHub",
       readTheDocs: "Lire la documentation",
       cloudTitle: "Cloud",
-      cloudBadge: "Bêta",
     },
     cta: {
       heading: "Rencontrez votre premier bot",
@@ -2355,6 +2353,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "Proposer un plugin",
         enterprise: "Entreprise",
         alternatives: "Alternatives",
+        marketplaces: "Places de marché",
+        resources: "Ressources",
         sandboxes: "Sandbox",
         integrationPlatforms: "Plateformes d'intégration",
         voiceProviders: "Fournisseurs de voix",
@@ -2373,7 +2373,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   "pt-br": {
     title: "RunTars | Alternativa de código aberto ao Grok Bot",
     description:
-      "RunTars é uma alternativa de código aberto ao Grok Bot para colegas de IA persistentes que fazem trabalho de verdade. Suas chaves, seu modelo, sua máquina.",
+      "RunTars é a alternativa de código aberto ao Grok Bot. Dê um trabalho a cada bot de IA. Ele trabalha no próprio computador, lembra do que aprende e roda com o modelo que você escolher.",
     ogImageAlt:
       "RunTars. Colegas de IA que são realmente seus. Suas chaves, seu modelo, sua máquina.",
     availableLanguage: "Portuguese",
@@ -2394,7 +2394,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "Código aberto",
       heading: "A alternativa de código aberto ao Grok Bot que é realmente sua",
-      lead: "Dê um trabalho aos seus bots. Acompanhe de qualquer dispositivo.",
+      lead: "Sua equipe de bots de IA. Eles trabalham nos próprios computadores, aprendem como você trabalha e continuam enquanto você está fora.",
       getStarted: "Começar",
       download: {
         mac: "Baixar para macOS",
@@ -2411,7 +2411,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Auto-hospedado",
-      copy: "Sua máquina, seus modelos, seu controle.",
+      copy: "Rode o RunTars no seu computador ou servidor, com o modelo que quiser.",
       worksWith: "Funciona com",
       mock: {
         weekdays: "Dias úteis às 9:00",
@@ -2435,7 +2435,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "Celular",
     },
     roster: {
-      eyebrow: "Sua equipe de bots",
       heading: "Dê um trabalho a cada bot",
       copy: "Comece com um template. Deixe do seu jeito.",
       bots: PT_BR_ROSTER,
@@ -2517,7 +2516,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "Dar estrela no GitHub",
       readTheDocs: "Ler a documentação",
       cloudTitle: "Cloud",
-      cloudBadge: "Beta",
     },
     cta: {
       heading: "Conheça seu primeiro bot",
@@ -2541,6 +2539,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "Enviar um plugin",
         enterprise: "Empresas",
         alternatives: "Alternativas",
+        marketplaces: "Marketplaces",
+        resources: "Recursos",
         sandboxes: "Sandboxes",
         integrationPlatforms: "Plataformas de integração",
         voiceProviders: "Provedores de voz",
@@ -2559,7 +2559,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   nl: {
     title: "RunTars | Open source alternatief voor Grok Bot",
     description:
-      "RunTars is een open source alternatief voor Grok Bot voor blijvende AI-teamgenoten die echt werk doen. Jouw keys, jouw model, jouw machine.",
+      "RunTars is het open source alternatief voor Grok Bot. Geef elke AI-bot een taak. Hij werkt op zijn eigen computer, onthoudt wat hij leert en draait op het model dat jij kiest.",
     ogImageAlt:
       "RunTars. AI-teamgenoten die echt van jou zijn. Jouw keys, jouw model, jouw machine.",
     availableLanguage: "Dutch",
@@ -2580,7 +2580,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "Open source",
       heading: "Het open source alternatief voor Grok Bot dat echt van jou is",
-      lead: "Geef je bots een taak. Kijk mee vanaf elk apparaat.",
+      lead: "Je team van AI-bots. Ze werken op hun eigen computers, leren hoe jij werkt en gaan door terwijl je weg bent.",
       getStarted: "Aan de slag",
       download: {
         mac: "Downloaden voor macOS",
@@ -2597,7 +2597,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Zelf gehost",
-      copy: "Jouw machine, jouw modellen, jouw controle.",
+      copy: "Draai RunTars op je eigen computer of server, met elk model.",
       worksWith: "Werkt met",
       mock: {
         weekdays: "Werkdagen om 9:00",
@@ -2621,7 +2621,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "Mobiel",
     },
     roster: {
-      eyebrow: "Je botteam",
       heading: "Geef elke bot een taak",
       copy: "Begin met een sjabloon. Maak het je eigen.",
       bots: NL_ROSTER,
@@ -2700,7 +2699,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "Ster geven op GitHub",
       readTheDocs: "Lees de docs",
       cloudTitle: "Cloud",
-      cloudBadge: "Bèta",
     },
     cta: {
       heading: "Maak kennis met je eerste bot",
@@ -2724,6 +2722,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "Plugin indienen",
         enterprise: "Enterprise",
         alternatives: "Alternatieven",
+        marketplaces: "Marktplaatsen",
+        resources: "Bronnen",
         sandboxes: "Sandboxes",
         integrationPlatforms: "Integratieplatforms",
         voiceProviders: "Spraakproviders",
@@ -2742,7 +2742,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   ru: {
     title: "RunTars | Альтернатива Grok Bot с открытым исходным кодом",
     description:
-      "RunTars — альтернатива Grok Bot с открытым исходным кодом: постоянные ИИ-коллеги, которые выполняют реальную работу. Ваши ключи, ваша модель, ваш компьютер.",
+      "RunTars: альтернатива Grok Bot с открытым исходным кодом. Дайте каждому ИИ-боту работу. Он работает на своём компьютере, запоминает то, чему научился, и использует выбранную вами модель.",
     ogImageAlt:
       "RunTars. ИИ-коллеги, которые действительно принадлежат вам. Ваши ключи, ваша модель, ваш компьютер.",
     availableLanguage: "Russian",
@@ -2763,7 +2763,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "Открытый исходный код",
       heading: "Альтернатива Grok Bot с открытым исходным кодом, которая действительно ваша",
-      lead: "Дайте ботам работу. Следите за ней с любого устройства.",
+      lead: "Ваша команда ИИ-ботов. Они работают на своих компьютерах, учатся тому, как работаете вы, и продолжают, пока вас нет.",
       getStarted: "Начать",
       download: {
         mac: "Скачать для macOS",
@@ -2780,7 +2780,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "На своём сервере",
-      copy: "Ваш компьютер, ваши модели, ваш контроль.",
+      copy: "Запускайте RunTars на своём компьютере или сервере с любой моделью.",
       worksWith: "Работает с",
       mock: {
         weekdays: "По будням в 9:00",
@@ -2801,7 +2801,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "Телефон",
     },
     roster: {
-      eyebrow: "Ваша команда ботов",
       heading: "Дайте каждому боту работу",
       copy: "Начните с шаблона. Настройте под себя.",
       bots: RU_ROSTER,
@@ -2883,7 +2882,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "Поставить звезду на GitHub",
       readTheDocs: "Читать документацию",
       cloudTitle: "Облако",
-      cloudBadge: "Бета",
     },
     cta: {
       heading: "Познакомьтесь с первым ботом",
@@ -2907,6 +2905,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "Предложить плагин",
         enterprise: "Для бизнеса",
         alternatives: "Альтернативы",
+        marketplaces: "Маркетплейсы",
+        resources: "Ресурсы",
         sandboxes: "Песочницы",
         integrationPlatforms: "Платформы интеграций",
         voiceProviders: "Голосовые провайдеры",
@@ -2925,7 +2925,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   tr: {
     title: "RunTars | Açık kaynaklı Grok Bot alternatifi",
     description:
-      "RunTars, gerçek işler yapan kalıcı yapay zekâ ekip arkadaşları için açık kaynaklı bir Grok Bot alternatifidir. Sizin anahtarlarınız, sizin modeliniz, sizin makineniz.",
+      "RunTars, açık kaynaklı Grok Bot alternatifidir. Her yapay zekâ botuna bir iş verin. Kendi bilgisayarında çalışır, öğrendiklerini hatırlar ve seçtiğiniz modeli kullanır.",
     ogImageAlt:
       "RunTars. Gerçekten size ait yapay zekâ ekip arkadaşları. Sizin anahtarlarınız, sizin modeliniz, sizin makineniz.",
     availableLanguage: "Turkish",
@@ -2946,7 +2946,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "Açık kaynak",
       heading: "Gerçekten size ait, açık kaynaklı Grok Bot alternatifi",
-      lead: "Botlarınıza bir iş verin. Her cihazdan takip edin.",
+      lead: "Yapay zekâ bot ekibiniz. Kendi bilgisayarlarında çalışır, nasıl çalıştığınızı öğrenir ve siz yokken de devam ederler.",
       getStarted: "Başlayın",
       download: {
         mac: "macOS için indir",
@@ -2964,7 +2964,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "Kendi sunucunuzda",
-      copy: "Sizin makineniz, sizin modelleriniz, sizin kontrolünüz.",
+      copy: "RunTars'yu kendi bilgisayarınızda veya sunucunuzda, istediğiniz modelle çalıştırın.",
       worksWith: "Şunlarla çalışır",
       mock: {
         weekdays: "Hafta içi 9:00'da",
@@ -2988,7 +2988,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "Mobil",
     },
     roster: {
-      eyebrow: "Bot ekibiniz",
       heading: "Her bota bir iş verin",
       copy: "Bir şablonla başlayın. Size göre uyarlayın.",
       bots: TR_ROSTER,
@@ -3067,7 +3066,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "GitHub'da yıldız verin",
       readTheDocs: "Belgeleri okuyun",
       cloudTitle: "Bulut",
-      cloudBadge: "Beta",
     },
     cta: {
       heading: "İlk botunuzla tanışın",
@@ -3091,6 +3089,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "Eklenti gönder",
         enterprise: "Kurumsal",
         alternatives: "Alternatifler",
+        marketplaces: "Pazar yerleri",
+        resources: "Kaynaklar",
         sandboxes: "Sandbox'lar",
         integrationPlatforms: "Entegrasyon platformları",
         voiceProviders: "Ses sağlayıcıları",
@@ -3109,7 +3109,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   he: {
     title: "RunTars | חלופת קוד פתוח ל-Grok Bot",
     description:
-      "RunTars היא חלופת קוד פתוח ל-Grok Bot לעמיתי AI קבועים שעושים עבודה אמיתית. המפתחות שלך, המודל שלך, המכונה שלך.",
+      "RunTars היא חלופת קוד פתוח ל-Grok Bot. נותנים לכל בוט AI משימה. הוא עובד על מחשב משלו, זוכר מה שלמד ורץ על המודל שבחרת.",
     ogImageAlt: "RunTars. עמיתי AI ששייכים לך באמת. המפתחות שלך, המודל שלך, המכונה שלך.",
     availableLanguage: "Hebrew",
     skipToContent: "דילוג לתוכן",
@@ -3129,7 +3129,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "קוד פתוח",
       heading: "חלופת הקוד הפתוח ל-Grok Bot ששייכת לך באמת",
-      lead: "נותנים לבוטים משימה. מתעדכנים מכל מכשיר.",
+      lead: "צוות בוטי ה-AI שלך. הם עובדים על מחשבים משלהם, לומדים איך אתה עובד וממשיכים גם כשאתה לא שם.",
       getStarted: "להתחיל",
       download: {
         mac: "הורדה ל-macOS",
@@ -3146,7 +3146,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "באירוח עצמי",
-      copy: "המכונה שלך, המודלים שלך, השליטה שלך.",
+      copy: "מריצים את RunTars על המחשב או השרת שלך, עם כל מודל.",
       worksWith: "עובד עם",
       mock: {
         weekdays: "שני עד שישי ב-9:00",
@@ -3167,7 +3167,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "מובייל",
     },
     roster: {
-      eyebrow: "צוות הבוטים שלך",
       heading: "לכל בוט תפקיד משלו",
       copy: "מתחילים מתבנית ומתאימים אותה.",
       bots: HE_ROSTER,
@@ -3243,7 +3242,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "סימון בכוכב ב-GitHub",
       readTheDocs: "לקריאת התיעוד",
       cloudTitle: "ענן",
-      cloudBadge: "בטא",
     },
     cta: {
       heading: "הכירו את הבוט הראשון שלכם",
@@ -3267,6 +3265,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "הגשת תוסף",
         enterprise: "ארגונים",
         alternatives: "חלופות",
+        marketplaces: "זירות מסחר",
+        resources: "משאבים",
         sandboxes: "ארגזי חול",
         integrationPlatforms: "פלטפורמות אינטגרציה",
         voiceProviders: "ספקי קול",
@@ -3285,7 +3285,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   hi: {
     title: "RunTars | Grok Bot का ओपन सोर्स विकल्प",
     description:
-      "RunTars, Grok Bot का ओपन सोर्स विकल्प है, ऐसे स्थायी AI साथियों के लिए जो असली काम करते हैं। आपकी कुंजियाँ, आपका मॉडल, आपकी मशीन।",
+      "RunTars, Grok Bot का ओपन सोर्स विकल्प है। हर AI बॉट को एक काम दें। वह अपने कंप्यूटर पर काम करता है, जो सीखता है उसे याद रखता है, और आपके चुने हुए मॉडल पर चलता है।",
     ogImageAlt: "RunTars. ऐसे AI साथी जो सच में आपके अपने हैं। आपकी कुंजियाँ, आपका मॉडल, आपकी मशीन।",
     availableLanguage: "Hindi",
     skipToContent: "सामग्री पर जाएं",
@@ -3305,7 +3305,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "ओपन सोर्स",
       heading: "Grok Bot का ओपन सोर्स विकल्प, जो सच में आपका अपना है",
-      lead: "अपने बॉट्स को काम दें। किसी भी डिवाइस से हाल देखें।",
+      lead: "AI बॉट्स की आपकी टीम। वे अपने कंप्यूटर पर काम करते हैं, सीखते हैं कि आप कैसे काम करते हैं, और आपके न होने पर भी काम जारी रखते हैं।",
       getStarted: "शुरू करें",
       download: {
         mac: "macOS के लिए डाउनलोड करें",
@@ -3322,7 +3322,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "सेल्फ़-होस्टेड",
-      copy: "आपकी मशीन, आपके मॉडल, आपका नियंत्रण।",
+      copy: "RunTars को अपने कंप्यूटर या सर्वर पर, किसी भी मॉडल के साथ चलाएँ।",
       worksWith: "इनके साथ काम करता है",
       mock: {
         weekdays: "कार्यदिवस, 9:00 बजे",
@@ -3343,7 +3343,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "मोबाइल",
     },
     roster: {
-      eyebrow: "आपकी बॉट टीम",
       heading: "हर बॉट को एक काम दें",
       copy: "किसी टेम्पलेट से शुरू करें। उसे अपने हिसाब से बनाएं।",
       bots: HI_ROSTER,
@@ -3425,7 +3424,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "GitHub पर स्टार करें",
       readTheDocs: "दस्तावेज़ पढ़ें",
       cloudTitle: "क्लाउड",
-      cloudBadge: "बीटा",
     },
     cta: {
       heading: "अपने पहले बॉट से मिलें",
@@ -3449,6 +3447,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "प्लगइन सबमिट करें",
         enterprise: "एंटरप्राइज़",
         alternatives: "विकल्प",
+        marketplaces: "मार्केटप्लेस",
+        resources: "संसाधन",
         sandboxes: "सैंडबॉक्स",
         integrationPlatforms: "इंटीग्रेशन प्लेटफ़ॉर्म",
         voiceProviders: "वॉइस प्रदाता",
@@ -3467,7 +3467,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
   "zh-tw": {
     title: "RunTars | 開源 Grok Bot 替代方案",
     description:
-      "RunTars 是開源的 Grok Bot 替代方案，讓常駐的 AI 隊友幫你完成實際工作。金鑰、模型、機器，全都屬於你。",
+      "RunTars 是開源的 Grok Bot 替代方案。給每個 AI 機器人一份工作。它在自己的電腦上工作，記住學到的東西，並使用你選擇的模型。",
     ogImageAlt: "RunTars：真正屬於你的 AI 隊友。金鑰、模型、機器，全都屬於你。",
     availableLanguage: "Chinese (Traditional)",
     skipToContent: "跳至主要內容",
@@ -3487,7 +3487,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     hero: {
       eyebrow: "開源",
       heading: "真正屬於你的開源 Grok Bot 替代方案",
-      lead: "把工作交給機器人，用任何裝置隨時查看。",
+      lead: "你的 AI 機器人團隊。它們在各自的電腦上工作，學會你的工作方式，你不在時也會繼續進行。",
       getStarted: "開始使用",
       download: {
         mac: "下載 macOS 版",
@@ -3504,7 +3504,7 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
     },
     selfHost: {
       heading: "自行託管",
-      copy: "機器、模型、控制權，都由你掌握。",
+      copy: "在你自己的電腦或伺服器上執行 RunTars，模型由你選。",
       worksWith: "支援",
       mock: { weekdays: "工作日 9:00", approval: "需要核准", approve: "核准", deny: "拒絕" },
       features: [
@@ -3520,7 +3520,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       mobile: "行動版",
     },
     roster: {
-      eyebrow: "你的機器人團隊",
       heading: "為每個機器人分配工作",
       copy: "從範本開始，調整成你要的樣子。",
       bots: ZH_TW_ROSTER,
@@ -3587,7 +3586,6 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
       starOnGithub: "在 GitHub 上加星號",
       readTheDocs: "閱讀說明文件",
       cloudTitle: "雲端",
-      cloudBadge: "Beta 版",
     },
     cta: {
       heading: "認識你的第一個機器人",
@@ -3611,6 +3609,8 @@ const HOME_COPY: Record<Locale, HomeCopy> = {
         submitPlugin: "提交外掛",
         enterprise: "企業版",
         alternatives: "替代方案",
+        marketplaces: "雲端市集",
+        resources: "資源",
         sandboxes: "沙箱",
         integrationPlatforms: "整合平台",
         voiceProviders: "語音服務商",

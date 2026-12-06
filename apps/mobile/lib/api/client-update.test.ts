@@ -29,7 +29,7 @@ vi.mock("expo-updates", () => updates);
 vi.mock("react-native", () => rn);
 vi.mock("./api", () => ({ configureClientBuild: vi.fn() }));
 
-import { IOS_APP_STORE_URL } from "@rakazo/contracts";
+import { ANDROID_APK_URL, IOS_APP_STORE_URL } from "@rakazo/contracts";
 import {
   clientBuildHeaders,
   FOREGROUND_UPDATE_CHECK_MS,
@@ -39,6 +39,7 @@ import {
 } from "./client-update";
 
 afterEach(() => {
+  rn.Platform.OS = "ios";
   updates.isEnabled = true;
   updates.createdAt = new Date("2026-10-22T09:30:15Z");
   vi.clearAllMocks();
@@ -77,6 +78,14 @@ describe("update required", () => {
     expect(updates.fetchUpdateAsync).toHaveBeenCalledOnce();
     expect(updates.reloadAsync).toHaveBeenCalledOnce();
     expect(rn.Linking.openURL).not.toHaveBeenCalled();
+  });
+
+  it("opens the RunTars APK when Android has no over-the-air update", async () => {
+    rn.Platform.OS = "android";
+    noteClientUpdateRequired();
+    pressUpdate();
+    await flush();
+    expect(rn.Linking.openURL).toHaveBeenCalledExactlyOnceWith(ANDROID_APK_URL);
   });
 
   it("opens the store when no over-the-air update can fix it, and asks again next time", async () => {

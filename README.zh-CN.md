@@ -9,7 +9,7 @@
 
 RunTars 是 Grok Bot 的开源、自托管替代方案。
 
-长期在线的 AI 队友，各自拥有记忆、例行任务、应用和计算机。在自己的机器上运行，使用自己的模型。
+给每个 AI Bot 分配一份工作。每个 Bot 都有自己的记忆、例行任务、应用和计算机。在自己的机器上运行，模型随你选。
 
 可在[网页](https://app.runtars.com)、[桌面端](https://runtars.com/download/) 和
 [Android](https://github.com/lovelybowen/runtars/releases/download/android/runtars.apk) 上使用。
