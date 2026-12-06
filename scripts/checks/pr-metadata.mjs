@@ -29,7 +29,8 @@ export function titleProblems(title) {
 }
 
 export function bodyProblems(body) {
-  const text = body.replace(/<!--[\s\S]*?-->/g, "").replace(/```[\s\S]*?```/g, "");
+  // Keep adjacent visible fragments separate when ignoring comments and code examples.
+  const text = body.replace(/<!--[\s\S]*?-->/g, " ").replace(/```[\s\S]*?```/g, " ");
   const found = sections(text);
   const names = found.map((section) => section.name);
   const missing = REQUIRED_SECTIONS.filter((name) => !names.includes(name));
