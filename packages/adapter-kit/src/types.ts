@@ -337,6 +337,8 @@ export interface SandboxKindCapabilities {
   offersHostComputer?: boolean;
   /** Deleting a computer's home is shown to leave nothing behind, so a strict login bot may use it. */
   homeDeletionLeavesNothing?: boolean;
+  /** No sandbox host backs this kind, so every computer operation fails closed. */
+  unavailable?: boolean;
 }
 
 export interface SandboxCapabilities {
@@ -386,6 +388,15 @@ export interface ToolBatch {
   items: string;
   action: string;
   arguments: string;
+  /** The same wrapper may accept one action object in place of an array. */
+  acceptsSingle?: boolean;
+  /** Resolve exact actions before approval and scope saved rules to this connection. */
+  approvalScope?: {
+    connectionId: string;
+    connectionName: string;
+    connectionRevision?: number;
+    resolve: (paths: readonly string[], signal: AbortSignal) => Promise<object | undefined>;
+  };
   outgoingDrafts?: Readonly<Record<string, OutgoingDraftDescriptor>>;
 }
 
@@ -408,6 +419,8 @@ export interface ConnectorCall {
   connectionId?: string;
   executionId: string;
   route?: ConnectorRoute;
+  /** Opaque adapter binding for the connection that resolved the approved actions. */
+  approvalBinding?: object;
   /** Read the tool's app after a successful call. Only a caller that shows it asks. */
   withApp?: boolean;
   /** Include selected schemas in an internal catalog search. */
@@ -673,6 +686,8 @@ export interface AgentRunModel {
   id: string;
   /** Opaque id of the stored connection serving it, so a model can fall back to another account. */
   connectionId?: string;
+  /** The bot explicitly chose this personal connection, disabling account backups. */
+  fixedPersonalConnection?: boolean;
   apiKey?: string;
   /** Cloudflare account id stored with a gateway BYOK credential. */
   accountId?: string;
@@ -1113,8 +1128,8 @@ export interface BackgroundJobPayloads {
   "approval.expire": { runId: string; effectId: string };
   /** A paired device did not answer an invocation by its deadline. */
   "device.invocation-expire": { invocationId: string };
-  /** The bot's call rang out: mark it missed if nobody answered. */
-  "call.expire": { threadId: string; callId: string };
+  /** Expire a call which rang out or a pickup which was never confirmed. */
+  "call.expire": { threadId: string; callId: string; releaseAnswerKey?: string };
   "history.compact": { threadId: string; userId?: string };
   /** Retry a failed post-clear purge without relying on deleted thread/run rows. */
   "memory.purge-history": {

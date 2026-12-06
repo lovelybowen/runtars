@@ -6,6 +6,7 @@ import {
   formatClientBuild,
   IOS_APP_STORE_URL,
 } from "@rakazo/contracts";
+import { bestEffort } from "@rakazo/logging/best-effort";
 import * as Updates from "expo-updates";
 import type { AppStateStatus } from "react-native";
 import { Alert, AppState, Linking, Platform } from "react-native";
@@ -52,9 +53,8 @@ export async function applyRequiredUpdate(): Promise<void> {
   } catch {
     // An unreachable update server falls through to the store.
   }
-  await Linking.openURL(Platform.OS === "ios" ? IOS_APP_STORE_URL : ANDROID_APK_URL).catch(
-    () => undefined,
-  );
+  const url = Platform.OS === "ios" ? IOS_APP_STORE_URL : ANDROID_APK_URL;
+  await bestEffort("open required update", Linking.openURL(url));
 }
 
 let prompting = false;

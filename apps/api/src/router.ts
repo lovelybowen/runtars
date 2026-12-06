@@ -19,11 +19,13 @@ import type {
   ConnectorRegistry,
   createPageRevisions,
   EncryptedSecretStore,
+  Experiments,
   FaviconResolver,
   IntegrationProviderSettings,
   McpConnector,
   McpEventClient,
   McpOAuthBroker,
+  McpOAuthDefaultClientSettings,
   MeetingCalendarService,
   MeetingService,
   MemoryProviderResolver,
@@ -97,6 +99,7 @@ export interface RouterDeps {
   /** Stops a call's ring on the owner's other devices once it is settled. */
   notifications?: NotificationProvider;
   analytics?: ProductAnalytics;
+  experiments?: Experiments;
   cloudAgent?: CloudAgentConnection | null;
   userCloudAgents?: UserCloudAgents;
   /** The deployment's wallet provider; absent hides purchases. */
@@ -141,6 +144,8 @@ export interface RouterDeps {
   ) => void;
   integrationSettings?: IntegrationProviderSettings;
   mcpOAuth?: McpOAuthBroker;
+  /** The default OAuth clients `mcpOAuth` reads, which admins edit. */
+  mcpOAuthDefaults?: McpOAuthDefaultClientSettings;
   /** Probes MCP server health; without it servers are never probed from here. */
   mcp?: Pick<McpConnector, "probe">;
   mcpEvents?: Pick<McpEventClient, "servers" | "types" | "validate">;

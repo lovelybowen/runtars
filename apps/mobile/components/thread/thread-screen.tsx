@@ -15,13 +15,16 @@ import {
   workingRoutineName,
 } from "@rakazo/core";
 import { cronLabels } from "@rakazo/i18n/cron";
-import { useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
+import { imageSkipFailedLabel } from "@rakazo/i18n/image-skip";
+import { bestEffort } from "@rakazo/logging/best-effort";
+import { Stack, useFocusEffect, useIsFocused, useLocalSearchParams, useRouter } from "expo-router";
 import { useHeaderHeight } from "expo-router/react-navigation";
 import { useCallback, useContext, useMemo, useRef, useState } from "react";
-import { I18nManager, Platform, View } from "react-native";
+import { Alert, I18nManager, Platform, View } from "react-native";
 import { KeyboardAvoidingView } from "react-native-keyboard-controller";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useLiveStream } from "../../lib/api/roster-signals";
+import { errorText } from "../../lib/api/user-error";
 import { mobileTokens } from "../../lib/appearance/appearance";
 import type { MobileArtifactTarget } from "../../lib/artifacts/artifact-open";
 import { CallKeyboardContext } from "../../lib/calls/call-keyboard-context";
@@ -37,7 +40,7 @@ import { NewestPageCards } from "../../lib/pages/page-card";
 import { useChatOnScreen } from "../../lib/pages/page-card-detail";
 import { useDeviceCalendar } from "../../lib/personal-calendar/use-device-calendar";
 import { useAppForeground } from "../../lib/platform/app-foreground";
-import { rpcQuery } from "../../lib/query/query";
+import { rpcQuery, useSave } from "../../lib/query/query";
 import { useScreenQuery } from "../../lib/query/screen-query";
 import { useInboxBot } from "../../lib/search/search-inbox";
 import {
@@ -89,6 +92,7 @@ import { ThreadErrorNotice, ThreadFetchErrorNotice } from "./thread-error-notice
 import { useThreadHeader } from "./thread-header";
 import { LoadEarlierButton, ThreadWorkingFooter } from "./thread-list-controls";
 import { ThreadMessageList } from "./thread-message-list";
+import { useThreadPins } from "./thread-pins";
 import { useLatestRowActions, useThreadRows } from "./thread-rows";
 import { useThreadRunError } from "./thread-run-error";
 
@@ -338,20 +342,6 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
     ),
   });
 
-  useThreadHeader({
-    botId,
-    groupId,
-    inGroup,
-    readOnly,
-    displayName,
-    titleBot,
-    titleName,
-    groupMembers,
-    currentBotStatus,
-    composingBots,
-    onCleared: history.clear,
-  });
-
   useThreadFocus({
     botId,
     readOnly,
@@ -457,7 +447,49 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
     useThreadRunError(snap?.run, { botId, groupId, userId, isCurrentTarget });
 
   // Event actions read the latest committed screen state without invalidating settled rows.
+  const jump = useCallback(
+    (id: string) => {
+      void bestEffort(
+        "jump to thread message",
+        applyMessageJump({
+          botId,
+          groupId,
+          messageId: reactionView.foldedInto.get(id) ?? id,
+        }),
+      );
+    },
+    [applyMessageJump, botId, groupId, reactionView.foldedInto],
+  );
+  const pins = useThreadPins({
+    target: groupId ? { groupId } : { botId },
+    enabled: Boolean(botId || groupId),
+    focused,
+    readOnly,
+    jump,
+  });
+
+  const headerOptions = useThreadHeader({
+    botId,
+    groupId,
+    inGroup,
+    readOnly,
+    displayName,
+    titleBot,
+    titleName,
+    groupMembers,
+    currentBotStatus,
+    composingBots,
+    onShowPins: pins.show,
+    onCleared: history.clear,
+  });
+
+  const skipImage = useSave<{ messageId: string; artifactId: string }>({
+    save: (input, send) =>
+      send("threads/skipImage", { ...(groupId ? { groupId } : { botId }), ...input }),
+    onFailed: (error) => Alert.alert(imageSkipFailedLabel(), errorText(error, t`Try again.`)),
+  });
   const rowActions = useLatestRowActions({
+    skipImage: skipImage.run,
     helperToggle: scroll.helperToggle,
     reply: replyToMessage,
     quote: setQuoteTarget,
@@ -490,13 +522,8 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
             : {}),
         },
       }),
-    jump: (messageId) => {
-      void applyMessageJump({
-        botId,
-        groupId,
-        messageId: reactionView.foldedInto.get(messageId) ?? messageId,
-      }).catch(() => undefined);
-    },
+    jump,
+    setPin: pins.set,
     dismissChoice: transcript.dismissChoice,
     openPeerChat: (peer) => {
       if (!botId) return;
@@ -519,6 +546,7 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
     userId,
     transcript,
     rowActions,
+    pinnedIds: pins.ids,
     botId,
     groupId,
     inGroup,
@@ -591,6 +619,7 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
 
   // Fetch failures stay visible at either paging edge; provider recovery belongs to the live end.
   const visibleRunError = liveEndRunError(normalizedRunError, scroll.pinnedNewerCursor);
+  const visibleRetry = visibleRunError && !readOnly ? retry : null;
   const errorNotice = (
     <ThreadErrorNotice
       error={null}
@@ -598,12 +627,13 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
       resetAt={visibleRunError?.resetAt}
       onDetails={() => setDetailsOpen(true)}
       action={visibleRunError ? runErrorAction : null}
-      retry={visibleRunError && !readOnly ? retry : null}
+      retry={visibleRetry}
     />
   );
 
   return (
     <View style={{ flex: 1 }}>
+      <Stack.Screen options={headerOptions} />
       <ThreadKeyboardView
         {...(Platform.OS !== "android" && {
           enabled: !rootAvoidsKeyboard && keyboard.avoiding,
@@ -720,6 +750,7 @@ export function Thread({ sessionEpoch, userId }: { sessionEpoch: number; userId:
           summary={normalizedRunError?.summary}
           onClose={() => setDetailsOpen(false)}
           action={runErrorAction}
+          retry={visibleRetry}
         />
         {quoteTarget ? (
           <QuoteSheet

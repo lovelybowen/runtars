@@ -134,18 +134,26 @@ export async function loadAllMessages(
   prisma: PrismaClient,
   threadId: string,
   pageSize: number,
+  { includePeerRuns = true }: { includePeerRuns?: boolean } = {},
 ): Promise<ThreadMessage[]> {
   const pages: ThreadMessage[][] = [];
   let before: number | undefined;
   do {
-    const page = await loadMessagePage(prisma, threadId, before, pageSize, undefined, true);
+    const page = await loadMessagePage(
+      prisma,
+      threadId,
+      before,
+      pageSize,
+      undefined,
+      includePeerRuns,
+    );
     pages.push(page.messages);
     before = page.olderCursor ?? undefined;
   } while (before !== undefined);
   return pages.reverse().flat();
 }
 
-async function withoutPeerRunMessages<
+export async function withoutPeerRunMessages<
   T extends {
     id: string;
     runId: string | null;
