@@ -172,6 +172,20 @@ it("offers the RunTars APK on Android", async () => {
   );
 });
 
+it.each(["iPhone", "iPad", "Windows NT", "Electron"])(
+  "opens the Android release page in a new window on %s",
+  async (userAgent) => {
+    vi.spyOn(navigator, "userAgent", "get").mockReturnValue(userAgent);
+    if (userAgent === "Electron") bridge("idle");
+    await render();
+    const mobile = [...document.querySelectorAll("a")].find(
+      (link) => link.textContent === "Get the mobile app",
+    )!;
+    expect(mobile.href).toBe("https://github.com/lovelybowen/runtars/releases/tag/android");
+    expect(mobile.target).toBe("_blank");
+  },
+);
+
 it("falls back when app artwork fails and accepts replacement artwork", async () => {
   await render("Demo User", undefined, undefined, undefined, [
     { name: "Slack", logo: "https://example.test/slack.svg" },
