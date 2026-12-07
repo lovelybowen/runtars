@@ -14,7 +14,7 @@ describe("logo-derived avatar prototype", () => {
       );
       expect(
         renderToString(<BotAvatar color="" identity={identity} avatarSet="rakazo" />),
-      ).toContain(`data-color="${expected}"`);
+      ).toContain("rakazo-organic-avatar");
     }
   });
   it("renders the eye-free brand body with vector eyes and an accessible name", () => {

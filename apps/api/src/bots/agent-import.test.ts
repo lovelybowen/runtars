@@ -299,7 +299,7 @@ describe("a Rakazo bot's export", () => {
         description: "",
         instructions: "Check the forecast first.",
         color: "#22C55E::shape_2",
-        avatarSet: "organic",
+        avatarSet: "rakazo",
       },
       memory: [],
       routines: [
@@ -329,8 +329,8 @@ describe("a Rakazo bot's export", () => {
     expect(createBot.mock.calls[0]![1]).toMatchObject({
       name: "Juniper",
       color: "#22C55E::shape_2",
-      avatarSet: "organic",
     });
+    expect(createBot.mock.calls[0]![1]).not.toHaveProperty("avatarSet");
     expect(rows).toMatchObject([
       {
         name: "Watering",
@@ -516,7 +516,7 @@ describe("an imported server asked for twice", () => {
 
 describe("portable avatar appearance on import", () => {
   it.each([undefined, "organic", "rakazo"] as const)(
-    "preserves explicit sets and leaves the rest to the owner's default (set=%s)",
+    "keeps the chosen shape and ignores the archived style (set=%s)",
     async (avatarSet) => {
       const createBot = vi.fn<AgentImportServices["createBot"]>(async (_actor, request) => {
         await request.seed(fakeDb(), bot.id);
@@ -528,7 +528,7 @@ describe("portable avatar appearance on import", () => {
         avatarSet,
       });
       expect(createBot.mock.calls[0]![1]).toMatchObject({ color: "#8B5CF6::shape_3" });
-      expect(createBot.mock.calls[0]![1].avatarSet).toBe(avatarSet);
+      expect(createBot.mock.calls[0]![1]).not.toHaveProperty("avatarSet");
     },
   );
 });

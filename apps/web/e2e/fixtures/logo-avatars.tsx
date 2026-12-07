@@ -2,14 +2,13 @@ import type { ProductEvent } from "@rakazo/contracts";
 import { BOT_COLOR_LIST } from "@rakazo/contracts";
 import type { LogoAvatarActivity } from "@rakazo/core";
 import {
-  createLogoAvatarActivityStore,
   initialLogoAvatarSignals,
   logoAvatarActivity,
   logoAvatarTraits,
   reduceLogoAvatarSignals,
   seededLogoAvatarColor,
 } from "@rakazo/core";
-import { BotAvatar, BotAvatarActivityProvider, Button, LogoAvatar } from "@rakazo/ui-web";
+import { BotAvatar, Button, LogoAvatar } from "@rakazo/ui-web";
 import { Fragment, useMemo, useState } from "react";
 import { createRoot } from "react-dom/client";
 import "../../src/styles.css";
@@ -508,95 +507,81 @@ function SeededFleet() {
       }),
     [count],
   );
-  const source = useMemo(() => createLogoAvatarActivityStore(), []);
   return (
-    <BotAvatarActivityProvider source={source}>
-      <main className="mx-auto max-w-[1140px] p-6 text-foreground" data-renders={renders}>
-        <header className="mb-6 flex items-center justify-between gap-4">
-          <div>
-            <h1 className="text-heading2 font-semibold">Seeded Rakazo colours</h1>
-            <p className="mt-1 text-label text-muted-foreground">
-              {compact
-                ? "Live status fallback · compact list"
-                : "Persistent identity · stable colour and independent motion"}{" "}
-              · {theme}
-            </p>
-          </div>
-          <Button variant="outline" onClick={() => setShowFleet((value) => !value)}>
-            {showFleet ? "Hide fleet" : "Show fleet"}
-          </Button>
-          <Button variant="outline" onClick={() => setRenders((value) => value + 1)}>
-            Rerender fleet
-          </Button>
-        </header>
-        {!compact ? (
-          <nav className="mb-5 flex gap-2" aria-label="Fixture state">
-            {poses.map((pose) => (
-              <Button
-                key={pose.activity}
-                variant={activity === pose.activity ? "secondary" : "ghost"}
-                onClick={() => setActivity(pose.activity)}
-              >
-                {pose.name}
-              </Button>
-            ))}
-          </nav>
-        ) : null}
-        <section
-          data-testid="seeded-fleet"
-          className={compact ? "space-y-2" : "grid grid-cols-6 gap-3"}
-        >
-          {(showFleet ? bots : []).map((bot) =>
-            compact ? (
-              <article
-                key={bot.id}
-                className="flex h-11 items-center gap-3 rounded-lg bg-card px-3"
-              >
-                <BotAvatar
-                  color={bot.color}
-                  identity={bot.id}
-                  avatarSet="rakazo"
-                  status="running"
-                  size={32}
-                />
-                <span className="text-label">{bot.id}</span>
-                <span className="text-caption text-muted-foreground">{bot.color}</span>
-              </article>
-            ) : (
-              <article
-                key={bot.id}
-                className="rounded-2xl border border-border bg-card p-3 text-center"
-              >
-                <BotAvatar
-                  color={bot.color}
-                  identity={bot.id}
-                  avatarSet="rakazo"
-                  activity={activity}
-                  size={88}
-                  className="mx-auto"
-                />
-                <p className="mt-2 text-label">{bot.id}</p>
-                <p className="text-caption text-muted-foreground">{bot.color}</p>
-                <div className="mt-3 flex items-end justify-center gap-2">
-                  {[24, 32, 38].map((size) => (
-                    <div key={size}>
-                      <BotAvatar
-                        color={bot.color}
-                        identity={bot.id}
-                        avatarSet="rakazo"
-                        activity={activity}
-                        size={size}
-                      />
-                      <p className="mt-1 text-caption text-muted-foreground">{size}</p>
-                    </div>
-                  ))}
-                </div>
-              </article>
-            ),
-          )}
-        </section>
-      </main>
-    </BotAvatarActivityProvider>
+    <main className="mx-auto max-w-[1140px] p-6 text-foreground" data-renders={renders}>
+      <header className="mb-6 flex items-center justify-between gap-4">
+        <div>
+          <h1 className="text-heading2 font-semibold">Seeded Rakazo colours</h1>
+          <p className="mt-1 text-label text-muted-foreground">
+            {compact
+              ? "Live status fallback · compact list"
+              : "Persistent identity · stable colour and independent motion"}{" "}
+            · {theme}
+          </p>
+        </div>
+        <Button variant="outline" onClick={() => setShowFleet((value) => !value)}>
+          {showFleet ? "Hide fleet" : "Show fleet"}
+        </Button>
+        <Button variant="outline" onClick={() => setRenders((value) => value + 1)}>
+          Rerender fleet
+        </Button>
+      </header>
+      {!compact ? (
+        <nav className="mb-5 flex gap-2" aria-label="Fixture state">
+          {poses.map((pose) => (
+            <Button
+              key={pose.activity}
+              variant={activity === pose.activity ? "secondary" : "ghost"}
+              onClick={() => setActivity(pose.activity)}
+            >
+              {pose.name}
+            </Button>
+          ))}
+        </nav>
+      ) : null}
+      <section
+        data-testid="seeded-fleet"
+        className={compact ? "space-y-2" : "grid grid-cols-6 gap-3"}
+      >
+        {(showFleet ? bots : []).map((bot) =>
+          compact ? (
+            <article key={bot.id} className="flex h-11 items-center gap-3 rounded-lg bg-card px-3">
+              <LogoAvatar avatarValue={bot.color} identity={bot.id} activity="working" size={32} />
+              <span className="text-label">{bot.id}</span>
+              <span className="text-caption text-muted-foreground">{bot.color}</span>
+            </article>
+          ) : (
+            <article
+              key={bot.id}
+              className="rounded-2xl border border-border bg-card p-3 text-center"
+            >
+              <LogoAvatar
+                avatarValue={bot.color}
+                identity={bot.id}
+                activity={activity}
+                size={88}
+                className="mx-auto"
+              />
+              <p className="mt-2 text-label">{bot.id}</p>
+              <p className="text-caption text-muted-foreground">{bot.color}</p>
+              <div className="mt-3 flex items-end justify-center gap-2">
+                {[24, 32, 38].map((size) => (
+                  <div key={size}>
+                    <LogoAvatar
+                      avatarValue={bot.color}
+                      identity={bot.id}
+                      activity={activity}
+                      size={size}
+                    />
+                    <p className="mt-1 text-caption text-muted-foreground">{size}</p>
+                  </div>
+                ))}
+              </div>
+            </article>
+          ),
+        )}
+      </section>
+    </main>
   );
 }
 

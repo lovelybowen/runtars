@@ -361,27 +361,6 @@ async function saveDraftChanges(
   }
 }
 
-/** A new bot's first message waits as a draft even if the person closes the screen that created it. */
-export async function keepNewBotDraft(
-  storage: Storage,
-  botId: string,
-  text: string,
-  isCurrent: () => boolean,
-): Promise<void> {
-  const local = await loaded(storage);
-  const key = chatKey("bot", botId);
-  if (!isCurrent() || local.drafts.has(key)) return;
-  const draft = { ...EMPTY, text };
-  local.drafts.set(key, draft);
-  try {
-    await writeDrafts(storage, local, { key });
-  } catch (error) {
-    if (local.drafts.get(key) === draft) local.drafts.delete(key);
-    rethrowBake(error);
-    throw new Refusal("Could not save the photo request. Try again.");
-  }
-}
-
 /** A message that went out leaves its chat's draft empty, unless it was changed meanwhile. */
 export async function sentDraft(
   storage: Storage,

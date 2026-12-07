@@ -15,7 +15,6 @@ import {
   avatarSchedulePose,
   avatarThinkingDot,
   avatarWorkingDot,
-  botAvatarActivity,
   botEyeInk,
   isRunWorking,
   ORGANIC_AVATAR_EYES,
@@ -24,9 +23,8 @@ import {
   organicAvatarPath,
   SHIPPED_BOT_AVATAR_EYES,
   SHIPPED_BOT_AVATAR_VIEWBOX,
-  usesLogoAvatar,
 } from "@rakazo/core";
-import { memo, useSyncExternalStore } from "react";
+import { memo } from "react";
 import { Image, Pressable, View } from "react-native";
 import Animated, {
   useAnimatedProps,
@@ -37,10 +35,8 @@ import Svg, { G, Path, Rect } from "react-native-svg";
 import type { AvatarLife } from "../../lib/bots/avatar-life";
 import { useAvatarOnScreen, useLife, usePoke, useSettling } from "../../lib/bots/avatar-life";
 import { mobileBotAvatarPresentation } from "../../lib/bots/bot-avatar";
-import { mobileLogoAvatarActivity } from "../../lib/bots/logo-avatar-activity";
 import { useMobileTokens } from "../../lib/native/native";
 import { NativeSymbol } from "../native/native-symbol";
-import { LogoAvatar } from "./logo-avatar";
 
 const AnimatedRect = Animated.createAnimatedComponent(Rect);
 
@@ -130,54 +126,6 @@ export interface BotAvatarProps {
   pokeable?: boolean;
 }
 
-/** Missing set metadata deliberately preserves every existing avatar. */
-export const BotAvatar = memo(function BotAvatar(props: BotAvatarProps) {
-  if (usesLogoAvatar(props)) {
-    return <RakazoBotAvatar {...props} />;
-  }
-  return <LegacyBotAvatar {...props} />;
-});
-
-function RakazoBotAvatar({
-  color,
-  identity,
-  size = 54,
-  status,
-  activity,
-  composing = false,
-  muted = false,
-  motion = "static",
-  pokeable = false,
-}: BotAvatarProps) {
-  const liveActivity = useSyncExternalStore(
-    mobileLogoAvatarActivity.subscribe,
-    () => mobileLogoAvatarActivity.getActivity(identity ?? "", status),
-    (): LogoAvatarActivity => "idle",
-  );
-  const resolved = botAvatarActivity(
-    { color, avatarSet: "rakazo" },
-    activity ??
-      (composing && (liveActivity === "working" || liveActivity === "idle")
-        ? "writing"
-        : liveActivity),
-  );
-  const working = isRunWorking(status) && resolved !== "writing" && motion !== "running";
-  return (
-    <View style={{ width: size, height: size }}>
-      <LogoAvatar
-        color={color}
-        identity={identity}
-        size={size}
-        activity={resolved}
-        motion={motion}
-        pokeable={pokeable}
-      />
-      {working ? <WorkingDot size={size} muted={muted} /> : null}
-      {muted ? <MutedBadge size={size} /> : null}
-    </View>
-  );
-}
-
 function WorkingDot({ size, muted }: { size: number; muted: boolean }) {
   const tokens = useMobileTokens();
   const { t } = useLingui();
@@ -244,7 +192,7 @@ function MutedBadge({ size }: { size: number }) {
   );
 }
 
-function LegacyBotAvatar({
+export const BotAvatar = memo(function BotAvatar({
   color,
   size = 54,
   status,
@@ -253,26 +201,7 @@ function LegacyBotAvatar({
   motion = "static",
   composing = false,
   pokeable = false,
-}: {
-  color: string;
-  size?: number;
-  status?: string;
-  identity?: string;
-  muted?: boolean;
-  /**
-   * How the avatar may move: still (the default), lazy (inbox rows and pinned chats: still
-   * at rest, moving while the bot is busy), live (the call card: also blinks at rest) or
-   * running (the activity mark in a chat).
-   */
-  motion?: AvatarMotionMode;
-  /**
-   * The bot is writing its reply: a moving avatar turns into the typing dots, and no avatar
-   * shows the working dot.
-   */
-  composing?: boolean;
-  /** A tap plays a little reaction (the activity mark). */
-  pokeable?: boolean;
-}) {
+}: BotAvatarProps) {
   const tokens = useMobileTokens();
   const state = avatarLifeState(status, composing);
   // The working dot marks a bot at work, not one writing its reply; a running avatar is
@@ -347,7 +276,7 @@ function LegacyBotAvatar({
   ) : (
     avatar
   );
-}
+});
 
 /** The three typing dots a writing bot's avatar turns into; the middle one is its body. */
 function ThinkingDots({ color, size, life }: { color: string; size: number; life: AvatarLife }) {

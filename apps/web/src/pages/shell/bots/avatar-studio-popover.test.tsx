@@ -1,7 +1,6 @@
 // @vitest-environment jsdom
 
 import type { BotAvatarSet } from "@rakazo/contracts";
-import { DEFAULT_BOT_AVATAR_COLOR } from "@rakazo/ui-web";
 import type { ReactNode } from "react";
 import { act, useState } from "react";
 import type { Root } from "react-dom/client";
@@ -18,24 +17,15 @@ let container: HTMLDivElement;
 let root: Root;
 const changed = vi.fn<(value: string, avatarSet?: BotAvatarSet) => void>();
 
-function Harness({
-  value: initial,
-  avatarSet: initialSet,
-}: {
-  value: string;
-  avatarSet?: BotAvatarSet;
-}) {
+function Harness({ value: initial }: { value: string }) {
   const [value, setValue] = useState(initial);
-  const [avatarSet, setAvatarSet] = useState(initialSet);
   return (
     <AvatarStudioPopover
       value={value}
       identity="sample-bot"
-      avatarSet={avatarSet}
-      onChange={(next, nextSet) => {
-        changed(next, nextSet);
+      onChange={(next) => {
+        changed(next);
         setValue(next);
-        if (nextSet !== undefined) setAvatarSet(nextSet);
       }}
     />
   );
@@ -68,49 +58,30 @@ function button(name: string) {
 async function click(name: string) {
   await act(async () => button(name).click());
 }
-async function render(value: string, avatarSet?: BotAvatarSet, key = "initial") {
-  await act(async () => root.render(<Harness key={key} value={value} avatarSet={avatarSet} />));
+async function render(value: string) {
+  await act(async () => root.render(<Harness value={value} />));
 }
 
-describe("selectable bot icon sets", () => {
-  it("keeps a legacy appearance on open, saves a RunTars switch, and restores the saved set on reload", async () => {
+describe("original bot appearance", () => {
+  it("opens an old logo avatar with its original shape and color controls", async () => {
     await render("#10B981");
     await click("Customize bot avatar");
-    expect(button("Original").getAttribute("aria-selected")).toBe("true");
     expect(document.querySelector(".rakazo-organic-avatar")).not.toBeNull();
-    expect(changed).not.toHaveBeenCalled();
-    await click("RunTars");
-    expect(changed).toHaveBeenLastCalledWith("#10B981", "rakazo");
-    expect(document.querySelector(".rakazo-logo-avatar")).not.toBeNull();
-    await render("#10B981", "rakazo", "reload");
-    await click("Customize bot avatar");
-    expect(button("RunTars").getAttribute("aria-selected")).toBe("true");
-    await click("Original");
-    expect(changed).toHaveBeenLastCalledWith("#10B981", "organic");
-    expect(document.querySelector(".rakazo-organic-avatar")).not.toBeNull();
+    expect(document.querySelector('[aria-label="Icon set"]')).toBeNull();
     expect(button("wedge")).toBeDefined();
+    expect(changed).not.toHaveBeenCalled();
   });
-
-  it("leaves a photo intact until the user explicitly selects another set", async () => {
+  it("keeps a photo assigned before the upgrade", async () => {
     const photo = "data:image/png;base64,abc";
     await render(photo);
-    expect(document.querySelector(`img[src="${photo}"]`)).not.toBeNull();
     await click("Customize bot avatar");
-    expect(changed).not.toHaveBeenCalled();
     expect(document.querySelector(`img[src="${photo}"]`)).not.toBeNull();
-    await click("RunTars");
-    expect(changed).toHaveBeenLastCalledWith(DEFAULT_BOT_AVATAR_COLOR, "rakazo");
-    expect(document.querySelector(`img[src="${photo}"]`)).toBeNull();
+    expect(changed).not.toHaveBeenCalled();
   });
-
-  it("keeps explicit original shapes and their chosen set while changing colour", async () => {
-    await render("#8B5CF6::shape_2", "organic");
+  it("keeps the chosen shape while changing colour", async () => {
+    await render("#8B5CF6::shape_2");
     await click("Customize bot avatar");
-    expect(changed).not.toHaveBeenCalled();
     await click("Color #00C972");
-    expect(changed).toHaveBeenLastCalledWith("#00C972::shape_2", undefined);
-    expect(button("Original").getAttribute("aria-selected")).toBe("true");
-    await click("RunTars");
-    expect(changed).toHaveBeenLastCalledWith("#00C972", "rakazo");
+    expect(changed).toHaveBeenLastCalledWith("#00C972::shape_2");
   });
 });

@@ -1140,6 +1140,34 @@ describe("bot model auth on save", () => {
     };
   }
 
+  it("accepts a legacy avatar set alongside a rename and a color edit", async () => {
+    const { botUpdate, handler } = saveDeps({ modelId: spark, preferences: () => null });
+    const response = await call(handler, "bots/update", {
+      botId: "bot-1",
+      name: "Scout",
+      color: "#00C972::shape_2",
+      avatarSet: "rakazo",
+      expectedAvatarSet: "rakazo",
+      followDefaultAvatarSet: true,
+    });
+    expect(response.status).toBe(200);
+    expect(botUpdate).toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ name: "Scout", color: "#00C972::shape_2" }),
+      }),
+    );
+    expect(botUpdate).not.toHaveBeenCalledWith(
+      expect.objectContaining({
+        data: expect.objectContaining({ avatarSet: expect.anything() }),
+      }),
+    );
+    expect(botUpdate).not.toHaveBeenCalledWith(
+      expect.objectContaining({
+        where: expect.objectContaining({ avatarSet: expect.anything() }),
+      }),
+    );
+  });
+
   it("persists the daily check-in preference through the bot update route", async () => {
     const { botUpdate, handler } = saveDeps({ modelId: spark, preferences: () => null });
     const response = await call(handler, "bots/update", { botId: "bot-1", dailyCheckIns: false });

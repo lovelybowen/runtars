@@ -67,7 +67,7 @@ describe("per-bot avatar sets", () => {
     expect(resolveBotAvatarSet(null)).toBe("organic");
     expect(resolveBotAvatarSet("future-set")).toBe("organic");
     expect(resolveBotAvatarSet("organic")).toBe("organic");
-    expect(resolveBotAvatarSet("rakazo")).toBe("rakazo");
+    expect(resolveBotAvatarSet("rakazo")).toBe("organic");
     expect(DEFAULT_NEW_BOT_AVATAR_SET).toBe("organic");
   });
 

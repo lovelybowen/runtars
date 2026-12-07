@@ -1,13 +1,12 @@
 import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   Bot,
-  BotAvatarSet,
   ComputerMode,
   ModelCatalogEntry,
   ReplyMode,
   ThinkingLevel,
 } from "@rakazo/contracts";
-import { BOT_NAME_MAX_LENGTH, isBuiltinToolName, resolveBotAvatarSet } from "@rakazo/contracts";
+import { BOT_NAME_MAX_LENGTH, isBuiltinToolName } from "@rakazo/contracts";
 import { botModelKey, botModelState } from "@rakazo/core";
 import { localizeModelEntry } from "@rakazo/i18n/model-provider";
 import {
@@ -98,7 +97,6 @@ export function BotSettings({
     description?: string;
     instructions?: string;
     color?: string;
-    avatarSet?: BotAvatarSet;
     notifyOnFinish?: boolean;
     computerMode?: ComputerMode;
     autoSpeak?: boolean;
@@ -136,14 +134,12 @@ export function BotSettings({
   // voice change treats that stale text as an edit and overwrites instructions.
   const savedDescriptionRef = useRef(bot.description ?? "");
   const [color, setColor] = useState(bot.color);
-  const [avatarSet, setAvatarSet] = useState(() => resolveBotAvatarSet(bot.avatarSet));
   const [notifyOnFinish, setNotifyOnFinish] = useState(bot.notifyOnFinish ?? true);
   const acceptedAutomatic = useRef({
     color: bot.color,
-    avatarSet: resolveBotAvatarSet(bot.avatarSet),
     notifyOnFinish: bot.notifyOnFinish ?? true,
   });
-  const automaticRevision = useRef({ color: 0, avatarSet: 0, notifyOnFinish: 0 });
+  const automaticRevision = useRef({ color: 0, notifyOnFinish: 0 });
   const [computerMode, setComputerMode] = useState(bot.computerMode);
   const [autoSpeak, setAutoSpeak] = useState(bot.autoSpeak);
   const [crossSpaceCommunication, setCrossSpaceCommunication] = useState(
@@ -243,7 +239,6 @@ export function BotSettings({
         name?: string;
         description?: string;
         color?: string;
-        avatarSet?: BotAvatarSet;
         notifyOnFinish?: boolean;
         fleetManagement?: boolean;
         crossSpaceCommunication?: boolean;
@@ -252,7 +247,7 @@ export function BotSettings({
         disabledBuiltinTools?: string[];
         baseDisabledBuiltinTools?: string[];
       },
-      revisions?: { color: number; avatarSet: number; notifyOnFinish: number },
+      revisions?: { color: number; notifyOnFinish: number },
     ) => Promise<void>
   >(async () => undefined);
   // The panel can open on a cached bot. When a newer copy arrives, every field not edited since
@@ -269,12 +264,9 @@ export function BotSettings({
     const accepted = acceptedAutomatic.current;
     const nextNotify = bot.notifyOnFinish ?? true;
     if (color === accepted.color) setColor(bot.color);
-    const nextAvatarSet = resolveBotAvatarSet(bot.avatarSet);
-    if (avatarSet === accepted.avatarSet) setAvatarSet(nextAvatarSet);
     if (notifyOnFinish === accepted.notifyOnFinish) setNotifyOnFinish(nextNotify);
     acceptedAutomatic.current = {
       color: bot.color,
-      avatarSet: nextAvatarSet,
       notifyOnFinish: nextNotify,
     };
     const saved = JSON.parse(savedAdvanced) as unknown[];
@@ -307,7 +299,6 @@ export function BotSettings({
       name?: string;
       description?: string;
       color?: string;
-      avatarSet?: BotAvatarSet;
       notifyOnFinish?: boolean;
       fleetManagement?: boolean;
       crossSpaceCommunication?: boolean;
@@ -316,7 +307,7 @@ export function BotSettings({
       disabledBuiltinTools?: string[];
       baseDisabledBuiltinTools?: string[];
     },
-    revisions?: { color: number; avatarSet: number; notifyOnFinish: number },
+    revisions?: { color: number; notifyOnFinish: number },
   ) {
     try {
       setSaving(true);
@@ -343,7 +334,6 @@ export function BotSettings({
         patchOverrides?.description !== undefined ? patchOverrides.description : description
       ).trim();
       const nextColor = patchOverrides?.color !== undefined ? patchOverrides.color : color;
-      const nextAvatarSet = patchOverrides?.avatarSet ?? avatarSet;
       const nextNotify =
         patchOverrides?.notifyOnFinish !== undefined
           ? patchOverrides.notifyOnFinish
@@ -357,10 +347,6 @@ export function BotSettings({
         ...botProfilePatch(savedDescriptionRef.current, nextDescription),
         // Unchanged color stays off the wire so a legacy named value cannot fail a name save.
         ...(nextColor !== acceptedAutomatic.current.color ? { color: nextColor } : {}),
-        ...(patchOverrides?.avatarSet !== undefined ||
-        nextAvatarSet !== acceptedAutomatic.current.avatarSet
-          ? { avatarSet: nextAvatarSet }
-          : {}),
         notifyOnFinish: nextNotify,
         computerMode,
         autoSpeak,
@@ -414,7 +400,6 @@ export function BotSettings({
       }
       acceptedAutomatic.current = {
         color: nextColor,
-        avatarSet: nextAvatarSet,
         notifyOnFinish: nextNotify,
       };
       if (nextName) savedNameRef.current = nextName;
@@ -426,11 +411,6 @@ export function BotSettings({
         revisions?.color === automaticRevision.current.color
       )
         setColor(acceptedAutomatic.current.color);
-      if (
-        patchOverrides?.avatarSet !== undefined &&
-        revisions?.avatarSet === automaticRevision.current.avatarSet
-      )
-        setAvatarSet(acceptedAutomatic.current.avatarSet);
       if (
         patchOverrides?.notifyOnFinish !== undefined &&
         revisions?.notifyOnFinish === automaticRevision.current.notifyOnFinish
@@ -479,7 +459,6 @@ export function BotSettings({
     name?: string;
     description?: string;
     color?: string;
-    avatarSet?: BotAvatarSet;
     notifyOnFinish?: boolean;
     fleetManagement?: boolean;
     crossSpaceCommunication?: boolean;
@@ -492,7 +471,6 @@ export function BotSettings({
     // queued work reads the latest field values, not a stale render closure.
     pendingSavesRef.current += 1;
     if (patchOverrides?.color !== undefined) automaticRevision.current.color += 1;
-    if (patchOverrides?.avatarSet !== undefined) automaticRevision.current.avatarSet += 1;
     if (patchOverrides?.notifyOnFinish !== undefined) automaticRevision.current.notifyOnFinish += 1;
     const revisions = { ...automaticRevision.current };
     const queuedPatch =
@@ -590,13 +568,10 @@ export function BotSettings({
               status={bot.status}
               size={76}
               onGenerate={canGenerateAvatar ? askForPictures : undefined}
-              avatarSet={avatarSet}
-              onChange={(newColor, nextAvatarSet) => {
+              onChange={(newColor) => {
                 setColor(newColor);
-                if (nextAvatarSet !== undefined) setAvatarSet(nextAvatarSet);
                 void enqueueSave({
                   color: newColor,
-                  ...(nextAvatarSet !== undefined ? { avatarSet: nextAvatarSet } : {}),
                 });
               }}
             />

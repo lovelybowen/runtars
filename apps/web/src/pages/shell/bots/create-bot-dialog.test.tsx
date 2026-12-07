@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 
-import type { BotAvatarSet, Space } from "@rakazo/contracts";
+import type { Space } from "@rakazo/contracts";
 import { ORGANIC_AVATAR_LOOKS } from "@rakazo/core";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import type { ReactNode } from "react";
@@ -40,14 +40,12 @@ afterEach(() => {
 
 async function render(
   onCreate: (input: CreateBotDialogInput) => Promise<void>,
-  avatarSet: BotAvatarSet = "organic",
   spaces: Space[] = [],
   currentSpaceId: string | null = spaces[0]?.id ?? null,
 ) {
   await act(async () => {
     root.render(
       <CreateBotDialog
-        avatarSet={avatarSet}
         spaces={spaces}
         currentSpaceId={currentSpaceId}
         onCancel={() => undefined}
@@ -109,24 +107,11 @@ describe("CreateBotDialog", () => {
     expect(onCreate.mock.lastCall?.[0]).not.toHaveProperty("id");
   });
 
-  it("sends the Rakazo preview id without an organic family", async () => {
-    const onCreate = vi.fn(async (_input: CreateBotDialogInput) => undefined);
-    await render(onCreate, "rakazo");
-    await typeName("Scout");
-    await click(button("Create"));
-    const input = onCreate.mock.lastCall![0];
-    const preview = document.querySelector(".rakazo-logo-avatar")!;
-    expect(input).toMatchObject({ name: "Scout" });
-    expect(input).not.toHaveProperty("avatarFamily");
-    expect(input.id).toMatch(/^c[a-z0-9]{24}$/);
-    expect(input.color?.toUpperCase()).toBe(preview.getAttribute("data-color")?.toUpperCase());
-  });
-
-  it("preserves an explicitly chosen Rakazo colour through a failed create and retry", async () => {
+  it("preserves an explicitly chosen colour through a failed create and retry", async () => {
     const onCreate = vi
       .fn(async (_input: CreateBotDialogInput) => undefined)
       .mockRejectedValueOnce(new Error("Try again"));
-    await render(onCreate, "rakazo");
+    await render(onCreate);
     await click(button("Color #00C972"));
     await typeName("Scout");
     await click(button("Create"));
@@ -172,13 +157,13 @@ describe("CreateBotDialog", () => {
   });
 
   it("hides the space selector when the account has one space", async () => {
-    await render(async () => undefined, "organic", [twoSpaces[0]!]);
+    await render(async () => undefined, [twoSpaces[0]!]);
     expect(document.querySelector('[data-testid="create-bot-space"]')).toBeNull();
   });
 
   it("offers a space selector and creates in the current space by default", async () => {
     const onCreate = vi.fn(async (_input: CreateBotDialogInput) => undefined);
-    await render(onCreate, "organic", twoSpaces, "space-b");
+    await render(onCreate, twoSpaces, "space-b");
     expect(document.querySelector('[data-testid="create-bot-space"]')?.textContent).toBe("Beta");
     await typeName("Scout");
     await click(button("Create"));
@@ -198,24 +183,27 @@ describe("CreateBotDialog", () => {
   });
 });
 
-it("retains the preview identity and colour through rerenders and a retry", async () => {
+it("retains the preview family and colour through rerenders and a retry", async () => {
   const onCreate = vi
     .fn(async (_input: CreateBotDialogInput) => undefined)
     .mockRejectedValueOnce(new Error("Try again"));
-  await render(onCreate, "rakazo");
-  const colour = document.querySelector(".rakazo-logo-avatar")!.getAttribute("data-color");
+  await render(onCreate);
+  const family = document
+    .querySelector(".rakazo-organic-avatar")!
+    .getAttribute("data-shape-family");
   await typeName("First name");
-  await render(onCreate, "rakazo");
-  expect(document.querySelector(".rakazo-logo-avatar")!.getAttribute("data-color")).toBe(colour);
+  await render(onCreate);
+  expect(document.querySelector(".rakazo-organic-avatar")!.getAttribute("data-shape-family")).toBe(
+    family,
+  );
   await click(button("Create"));
   const first = onCreate.mock.lastCall![0];
   await typeName("Retry name");
   await click(button("Create"));
   const second = onCreate.mock.lastCall![0];
-  expect(first.id).toMatch(/^c[a-z0-9]{24}$/);
-  expect(second.id).toBe(first.id);
+  expect(second.avatarFamily).toBe(first.avatarFamily);
+  expect(second.avatarFamily).toBe(Number(family));
   expect(second.color).toBe(first.color);
-  expect(second.color?.toUpperCase()).toBe(colour?.toUpperCase());
 });
 
 /** Saves need a query client; each root gets its own. */

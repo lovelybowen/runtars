@@ -22,6 +22,7 @@ describe("incoming-call stream snapshots", () => {
     expect(await loadUserIncomingCalls(prisma, "user-1")).toEqual([
       {
         ...bot,
+        avatarSet: "organic",
         incomingCall: {
           callId: call.callId,
           reason: call.reason,

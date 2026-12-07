@@ -48,8 +48,8 @@ function reposFor(memoryScope: string | null) {
 }
 
 describe("createRepos.listBots", () => {
-  it.each([undefined, "rakazo"])(
-    "preserves appearance metadata on reload (set=%s)",
+  it.each([undefined, "organic", "rakazo"])(
+    "uses the original style and preserves the saved color, shape or photo on reload (set=%s)",
     async (avatarSet) => {
       const rows = ["#8B5CF6", "#8B5CF6::shape_3", "data:image/png;base64,aGVsbG8="].map(
         (color, index) => ({ ...baseBot, id: `bot-${index}`, color, avatarSet }),
@@ -62,9 +62,7 @@ describe("createRepos.listBots", () => {
       const bots = await createRepos(prisma as unknown as PrismaClient).listBots(actor);
       expect(
         bots.map((bot) => ({ id: bot.id, color: bot.color, avatarSet: bot.avatarSet })),
-      ).toEqual(
-        rows.map((row) => ({ id: row.id, color: row.color, avatarSet: avatarSet ?? "organic" })),
-      );
+      ).toEqual(rows.map((row) => ({ id: row.id, color: row.color, avatarSet: "organic" })));
     },
   );
 

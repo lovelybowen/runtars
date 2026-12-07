@@ -6,7 +6,6 @@ import {
   BOT_INSTRUCTIONS_MAX_LENGTH,
   BOT_NAME_MAX_LENGTH,
   hasLab,
-  resolveBotAvatarSet,
 } from "@rakazo/contracts";
 import {
   botLookState,
@@ -89,7 +88,6 @@ function BotSettings() {
   const [instructions, setInstructions] = useState("");
   const [color, setColor] = useState<string>(DEFAULT_BOT_AVATAR_COLOR);
   const [computerMode, setComputerMode] = useState<ComputerMode>("team");
-  const [avatarSet, setAvatarSet] = useState<BotAvatarSet>("organic");
   const [avatarOpen, setAvatarOpen] = useState(false);
   const [advancedOpen, setAdvancedOpen] = useState(focus === "model" || pickedModel !== undefined);
   const [modelKey, setModelKey] = useState("");
@@ -173,7 +171,6 @@ function BotSettings() {
     follow(setDescription, (from) => from.description ?? "");
     follow(setInstructions, (from) => from.instructions ?? "");
     follow(setColor, (from) => from.color);
-    follow(setAvatarSet, (from) => resolveBotAvatarSet(from.avatarSet));
     follow(setComputerMode, (from) => from.computerMode);
     follow(setModelKey, botModelKey);
     follow<string>(setThinkingLevel, (from) => from.thinkingLevel ?? "");
@@ -355,7 +352,6 @@ function BotSettings() {
         update.expectedInstructions = bot.instructions;
       }
       if (color !== bot.color) update.color = color;
-      if (avatarSet !== resolveBotAvatarSet(bot.avatarSet)) update.avatarSet = avatarSet;
       const modelChanged =
         (selected?.provider ?? null) !== (bot.modelProvider ?? null) ||
         (selected?.modelId ?? null) !== (bot.modelId ?? null) ||
@@ -420,7 +416,6 @@ function BotSettings() {
     (description.trim() !== (bot.description ?? "") ||
       instructions !== (bot.instructions ?? "") ||
       color !== bot.color ||
-      avatarSet !== resolveBotAvatarSet(bot.avatarSet) ||
       computerMode !== bot.computerMode ||
       autoSpeak !== bot.autoSpeak ||
       (selectedModel?.provider ?? null) !== (bot.modelProvider ?? null) ||
@@ -490,13 +485,7 @@ function BotSettings() {
               onPress={() => setAvatarOpen(true)}
               style={{ padding: 4 }}
             >
-              <BotAvatar
-                color={color}
-                avatarSet={avatarSet}
-                identity={bot.id}
-                size={64}
-                status={bot.status}
-              />
+              <BotAvatar color={color} identity={bot.id} size={64} status={bot.status} />
               <View
                 style={{
                   position: "absolute",
@@ -821,26 +810,8 @@ function BotSettings() {
                 </Text>
               </Pressable>
             ) : null}
-            <MenuPicker
-              label={t`Icon set`}
-              choices={[
-                { key: "organic", label: t`Original` },
-                { key: "rakazo", label: t`RunTars` },
-              ]}
-              value={avatarSet}
-              onChange={(next) => {
-                setAvatarSet(resolveBotAvatarSet(next));
-                setColor((current) => botLookState(current).color);
-              }}
-              plain
-            />
             {bot ? (
-              <BotLookPicker
-                value={color}
-                identity={bot.id}
-                avatarSet={avatarSet}
-                onChange={(next) => setColor(next)}
-              />
+              <BotLookPicker value={color} identity={bot.id} onChange={(next) => setColor(next)} />
             ) : null}
           </ScrollView>
         </Modal>

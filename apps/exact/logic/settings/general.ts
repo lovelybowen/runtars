@@ -2,7 +2,6 @@ import type {
   AccountChatPreferencesPatch,
   AiDataUse,
   AiRecipient,
-  BotAvatarSet,
   LabFeature,
   Me,
   RpcInput,
@@ -19,7 +18,6 @@ type Preferences = Result<"preferences">;
 
 const NO_PREFERENCES: Preferences = {
   loaded: false,
-  botStyle: "",
   locale: "en",
   locales: [],
   timezone: "",
@@ -120,7 +118,6 @@ function preferencesOf(me: Me, deviceZone: string): Preferences {
   const timezone = me.timezone ?? "";
   return {
     loaded: true,
-    botStyle: me.botAvatarSet ?? "",
     locale: me.locale ?? "en",
     locales: Object.entries(APP_LOCALE_LABELS).map(([key, label]) => ({ key, label })),
     timezone,
@@ -146,7 +143,6 @@ export const generalSources: Pick<
   Sources,
   | "preferences"
   | "briefUpdatesLab"
-  | "setBotStyle"
   | "setLocale"
   | "setTimezone"
   | "setChatPreference"
@@ -168,11 +164,6 @@ export const generalSources: Pick<
     const me = await rpc(store, "me", {}, { space: null });
     return { enabled: hasLab(me.labs, "brief_updates") };
   },
-
-  setBotStyle: ([style], store) =>
-    reply(async () => {
-      await update(store, { botAvatarSet: style as BotAvatarSet });
-    }),
 
   setLocale: ([locale], store) =>
     reply(async () => {

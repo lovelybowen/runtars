@@ -149,7 +149,7 @@ export const CreateBotInput = z.object({
   dailyCheckIns: z.boolean().optional(),
   fleetManagement: z.boolean().optional(),
   color: BotAvatarValueSchema.optional(),
-  /** Ignored: a new bot takes its owner's set. Older apps still send one. */
+  /** Compatibility field for older clients. New bots use the original style. */
   avatarSet: BotAvatarSetSchema.optional(),
   /** Organic body family (0-9); the server picks a matching id unless one is reserved. */
   avatarFamily: z.number().int().min(0).max(9).optional(),
@@ -173,6 +173,7 @@ export const UpdateBotInput = z
     color: BotAvatarValueSchema.optional(),
     /** The exact stored value the avatar editor opened, including older encodings. */
     expectedColor: z.string().max(BOT_AVATAR_VALUE_MAX_LENGTH).optional(),
+    /** Legacy style controls are accepted alongside edits from earlier clients. */
     expectedAvatarSet: BotAvatarSetSchema.optional(),
     followDefaultAvatarSet: z.boolean().optional(),
     avatarSet: BotAvatarSetSchema.optional(),

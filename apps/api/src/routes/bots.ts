@@ -40,13 +40,12 @@ import type {
   VaultPutInput,
 } from "@rakazo/contracts";
 import {
-  BotAvatarSetSchema,
   BotSecretAuth,
   botInboundPath,
   botInboundUrl,
+  DEFAULT_NEW_BOT_AVATAR_SET,
   disabledBuiltinToolSet,
   noneSkipped,
-  resolveBotAvatarSet,
   VaultPolicy,
   vaultImportLogin,
   vaultImportOrigin,
@@ -400,8 +399,6 @@ export function botsRoutes(ctx: RouterContext) {
           notifyOnFinish: source.notifyOnFinish,
           dailyCheckIns: source.dailyCheckIns,
           color: source.color,
-          avatarSet: resolveBotAvatarSet(source.avatarSet),
-          avatarSetPinned: source.avatarSetPinned,
           computerMode: source.computer?.scope === "dedicated" ? "dedicated" : "team",
           ...carriedBotModelPin(source),
           disabledBuiltinTools: source.disabledBuiltinTools,
@@ -476,18 +473,7 @@ export function botsRoutes(ctx: RouterContext) {
         });
         if (!modelChange.ok) throw new ORPCError("BAD_REQUEST", { message: modelChange.error });
         if (!existing.thread) throw new IsolationError();
-        const owner =
-          input.avatarSet || input.followDefaultAvatarSet
-            ? await deps.prisma.user.findUniqueOrThrow({
-                where: { id: existing.userId },
-                select: { botAvatarSet: true },
-              })
-            : undefined;
-        const avatarSet = input.followDefaultAvatarSet
-          ? resolveBotAvatarSet(owner?.botAvatarSet)
-          : input.avatarSet;
-        const compareAvatar =
-          input.expectedColor !== undefined || input.expectedAvatarSet !== undefined;
+        const compareAvatar = input.expectedColor !== undefined;
         const updated = await commitBotUpdate({
           prisma: deps.prisma,
           notify: (threadId, seq) => deps.events.notify(threadId, seq),
@@ -495,7 +481,7 @@ export function botsRoutes(ctx: RouterContext) {
           threadId: existing.thread.id,
           botId: input.botId,
           emitBotUpdated:
-            botProfileLabelsChanged({ ...input, avatarSet }) ||
+            botProfileLabelsChanged(input) ||
             input.expectedSettings !== undefined ||
             input.dailyCheckIns !== undefined ||
             input.replyMode !== undefined,
@@ -503,11 +489,7 @@ export function botsRoutes(ctx: RouterContext) {
           expectedSettings: {
             ...input.expectedSettings,
             color: input.expectedColor,
-            avatarSet: input.expectedAvatarSet,
           },
-          expectedUserAvatarSet: owner
-            ? { userId: existing.userId, botAvatarSet: owner.botAvatarSet }
-            : undefined,
           expectedDisabledBuiltinTools: expectedTools ? existing.disabledBuiltinTools : undefined,
           data: {
             name: input.name,
@@ -515,8 +497,6 @@ export function botsRoutes(ctx: RouterContext) {
             instructions: input.instructions,
             notifyOnFinish: input.notifyOnFinish,
             color: input.color,
-            avatarSet,
-            avatarSetPinned: owner && avatarSet !== resolveBotAvatarSet(owner.botAvatarSet),
             pinned: input.pinned,
             memoryScope: input.memoryScope,
             sectionId: input.sectionId,
@@ -918,7 +898,7 @@ export function botsRoutes(ctx: RouterContext) {
         return spaces.flatMap((space) =>
           space.bots.map((bot) => ({
             ...bot,
-            avatarSet: BotAvatarSetSchema.safeParse(bot.avatarSet).data,
+            avatarSet: DEFAULT_NEW_BOT_AVATAR_SET,
             spaceName: space.name,
           })),
         );

@@ -1,14 +1,6 @@
 // @vitest-environment jsdom
 
-import {
-  avatarIdentitySeed,
-  LOGO_BODY_PATH,
-  logoAvatarFrame,
-  logoAvatarTraits,
-  organicAvatarPath,
-  seededLogoAvatarColor,
-  shippedBotAvatarShapePath,
-} from "@rakazo/core";
+import { avatarIdentitySeed, organicAvatarPath, shippedBotAvatarShapePath } from "@rakazo/core";
 import type { ColorTokens } from "@rakazo/ui-tokens";
 import { tokensForAppearance } from "@rakazo/ui-tokens";
 import type { ReactNode } from "react";
@@ -146,43 +138,6 @@ vi.mock("../../lib/native/native", () => ({
 }));
 
 describe("BotAvatar", () => {
-  it("renders the thinking pose only while the production mobile store has a genuine marker", () => {
-    mobileLogoAvatarActivity.hydrate("native-test", {
-      threadId: "native-thread",
-      cursor: 0,
-      botId: "bot-1",
-      run: { id: "native-run", botId: "bot-1", status: "running", trigger: "user" },
-    });
-    render("#10B981", "rakazo");
-    const latestEye = () =>
-      nativeProps
-        .map((sample) => sample())
-        .filter((props) => typeof props.cx === "number")
-        .slice(-2)[0]!;
-    const send = (seq: number, thinking: boolean) =>
-      act(() =>
-        mobileLogoAvatarActivity.apply("native-test", {
-          threadId: "native-thread",
-          seq,
-          botId: "bot-1",
-          runId: "native-run",
-          type: "thread.meta",
-          payload: { activity: { thinking } },
-        }),
-      );
-    send(1, true);
-    const frame = logoAvatarFrame("thinking", logoAvatarTraits("bot-1", "#10B981"), 0, true);
-    expect(latestEye()).toMatchObject({ cx: 40.5 + frame.eyeX, cy: 49 + frame.eyeY });
-    send(2, false);
-    expect(latestEye()).toMatchObject({ cx: 40.5, cy: 49 });
-  });
-
-  it("uses the same shared seed colour as SSR for a bot without a saved colour", () => {
-    const node = render("", "rakazo");
-    expect(
-      node.querySelector(`stop[data-stop-color="${seededLogoAvatarColor("bot-1").toLowerCase()}"]`),
-    ).not.toBeNull();
-  });
   let root: Root | undefined;
   let container: HTMLDivElement | undefined;
 
@@ -230,50 +185,6 @@ describe("BotAvatar", () => {
   const bodies = (view: HTMLElement) =>
     Array.from(view.querySelectorAll("path"), (path) => path.dataset.d);
 
-  it("preserves the shared native tap reactions on the Rakazo set", () => {
-    nativeMotion.reduced = false;
-    const view = render("#3EC5A8", "rakazo", { pokeable: true, motion: "running" });
-    const button = view.querySelector("button");
-    expect(button).not.toBeNull();
-    expect(button!.dataset.accessible).toBe("false");
-    act(() => button!.click());
-    expect(nativeMotion.timings.filter((ms) => ms < 1000)).toEqual([800]);
-    expect(nativeMotion.styles.at(-1)!().transform).not.toEqual([
-      { translateY: 0 },
-      { rotate: "0deg" },
-      { scaleY: 1 },
-    ]);
-    act(() => button!.click());
-    expect(nativeMotion.timings.filter((ms) => ms < 1000)).toEqual([800, 700]);
-    // The taps reuse the one long avatar clock instead of starting another.
-    expect(nativeMotion.timings.filter((ms) => ms >= 1000)).toEqual([24 * 60 * 60 * 1000]);
-  });
-
-  it("settles an active tap when reduced motion becomes enabled", () => {
-    nativeMotion.reduced = false;
-    const view = render("#3EC5A8", "rakazo", { pokeable: true, motion: "running" });
-    act(() => view.querySelector("button")!.click());
-    nativeMotion.reduced = true;
-    act(() =>
-      root?.render(
-        <BotAvatar
-          color="#3EC5A8"
-          avatarSet="rakazo"
-          identity="bot-1"
-          size={42}
-          status="running"
-          pokeable
-          motion="running"
-        />,
-      ),
-    );
-    expect(nativeMotion.styles.at(-1)!().transform).toEqual([
-      { translateY: 0 },
-      { rotate: "0deg" },
-      { scaleY: 1 },
-    ]);
-  });
-
   it.each(["reduced", "offscreen", "static"])("keeps tap motion still when %s", (condition) => {
     nativeMotion.reduced = condition === "reduced";
     const view = render(
@@ -284,8 +195,9 @@ describe("BotAvatar", () => {
     );
     const button = view.querySelector("button");
     expect(button).not.toBeNull();
+    const before = [...nativeMotion.timings];
     act(() => button!.click());
-    expect(nativeMotion.timings.filter((ms) => ms > 0 && ms < 1000)).toEqual([]);
+    expect(nativeMotion.timings).toEqual(before);
   });
 
   it("draws a plain-colour bot with the organic body for its identity", () => {
@@ -313,13 +225,10 @@ describe("BotAvatar", () => {
     expect(view.querySelectorAll("rect")).toHaveLength(2);
     expect(view.querySelector("ellipse")).toBeNull();
   });
-  it("draws the explicitly selected Rakazo set as paths and gradients without a raster image", () => {
-    const view = render("#3EC5A8", "rakazo");
-    expect(bodies(view)).toContain(LOGO_BODY_PATH);
-    expect(bodies(view)).not.toContain(organicAvatarPath(avatarIdentitySeed("bot-1")));
-    expect(view.querySelector("img, image")).toBeNull();
-    expect(view.querySelectorAll("ellipse")).toHaveLength(2);
-    expect(view.querySelector("radialGradient")).not.toBeNull();
+  it("draws the original body for a previously selected logo style", () => {
+    expect(bodies(render("#3EC5A8", "rakazo"))).toEqual([
+      organicAvatarPath(avatarIdentitySeed("bot-1")),
+    ]);
   });
 
   it("keeps a custom picture when the stored set is Rakazo", () => {
@@ -332,28 +241,6 @@ describe("BotAvatar", () => {
     const view = render("#8B5CF6::shape_3", "rakazo");
     expect(bodies(view)).toEqual([shippedBotAvatarShapePath(3)]);
   });
-  it("updates native SVG hosts with finite six-value matrices and numeric eye props", () => {
-    render("#3EC5A8", "rakazo");
-    const updates = nativeProps.map((sample) => sample());
-    const matrices = updates.flatMap((update) =>
-      Array.isArray(update.matrix) ? [update.matrix] : [],
-    );
-    expect(matrices).toHaveLength(5);
-    for (const matrix of matrices) {
-      expect(matrix).toHaveLength(6);
-      expect(matrix.every(Number.isFinite)).toBe(true);
-    }
-    expect(updates.filter((update) => "cx" in update)).toHaveLength(2);
-    expect(updates.every((update) => !("transform" in update))).toBe(true);
-  });
-
-  it("keeps eyes legible on a saved dark body in the light theme", () => {
-    const view = render("#101014", "rakazo");
-    expect(
-      Array.from(view.querySelectorAll("ellipse"), (eye) => eye.getAttribute("data-fill")),
-    ).toEqual(["#FFF", "#FFF"]);
-  });
-
   it.each([
     ["light", "data:image/png;base64,abc"],
     ["dark", "data:image/png;base64,abc"],

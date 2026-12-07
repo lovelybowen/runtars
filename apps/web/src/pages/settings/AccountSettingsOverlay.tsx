@@ -2,8 +2,6 @@ import { Trans, useLingui } from "@lingui/react/macro";
 import type {
   AccountChatPreferencesPatch,
   AccountSecurity,
-  Bot,
-  BotAvatarSet,
   SignInProvider,
 } from "@rakazo/contracts";
 import {
@@ -70,8 +68,6 @@ import { getUiAppearancePreference, setUiAppearance } from "../../lib/preference
 import { useQueryUserId, useSave, useSpaceQueries } from "../../lib/query/query";
 import type { RpcClient } from "../../lib/query/rpc";
 import { authErrorText } from "../../lib/query/user-error";
-import { CustomAvatarsOption } from "../shell/bots/custom-avatars-option";
-import { AppIconPicker } from "./AppIconPicker";
 
 export type SettingsGeneralProps = {
   email?: string | null;
@@ -80,13 +76,8 @@ export type SettingsGeneralProps = {
   /** The user's saved IANA timezone, or null before one is set. */
   timezone?: string | null;
   onTimezoneChange?: (timezone: string, client: RpcClient) => Promise<void>;
-  /** The icon set new and unpinned bots wear; absent from servers that predate it. */
-  botAvatarSet?: BotAvatarSet;
-  onBotAvatarSetChange?: (set: BotAvatarSet) => Promise<void>;
   onAccountImported?: () => Promise<void>;
   onImportAgent?: () => void;
-  /** Opens a bot's chat, such as the one that makes a set of avatars. */
-  onOpenBot?: (bot: Bot) => void;
 };
 
 export function GeneralSettingsPanels({
@@ -95,11 +86,8 @@ export function GeneralSettingsPanels({
   onNameSaved,
   timezone = null,
   onTimezoneChange,
-  botAvatarSet,
-  onBotAvatarSetChange,
   onAccountImported,
   onImportAgent,
-  onOpenBot,
 }: SettingsGeneralProps) {
   const { t } = useLingui();
   const account = accountDisplay({ name, email }, t`You`);
@@ -148,7 +136,6 @@ export function GeneralSettingsPanels({
   );
   const sidebarDensity = botsSidebarDensityPreference.use();
   const sidebarDensityLabelId = useId();
-  const botStyleLabelId = useId();
   const showToolActivity = toolActivityPreference.use();
   const enterToSend = composerEnterToSendPreference.use();
   const loadRemoteImages = remoteImagesPreference.use();
@@ -324,40 +311,6 @@ export function GeneralSettingsPanels({
             />
           }
         />
-        {onBotAvatarSetChange ? (
-          <SettingsRow
-            label={
-              <span id={botStyleLabelId}>
-                <Trans>Bot style</Trans>
-              </span>
-            }
-            control={
-              <ToggleGroup
-                aria-labelledby={botStyleLabelId}
-                data-testid="bot-style-select"
-                value={botAvatarSet ? [botAvatarSet] : []}
-                onValueChange={([next]) => {
-                  if (!next || next === botAvatarSet || next === "custom") return;
-                  onBotAvatarSetChange(next as BotAvatarSet).catch(() =>
-                    toast.error(t`Couldn't update bot style`),
-                  );
-                }}
-                spacing={1}
-                variant="segmented"
-                className="grid min-w-0 auto-cols-fr grid-flow-col"
-              >
-                <ToggleGroupItem value="organic">
-                  <Trans>Original</Trans>
-                </ToggleGroupItem>
-                <ToggleGroupItem value="rakazo">
-                  <Trans>RunTars</Trans>
-                </ToggleGroupItem>
-                {onOpenBot ? <CustomAvatarsOption onOpenBot={onOpenBot} /> : null}
-              </ToggleGroup>
-            }
-          />
-        ) : null}
-        <AppIconPicker />
         <SettingsRow
           label={
             <span id={sidebarDensityLabelId}>

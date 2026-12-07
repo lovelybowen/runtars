@@ -1,4 +1,5 @@
 // The root file: the routes, who is signed in, and the signed-in app's navigation.
+use RestorePrimaryIcon from "./src/settings/app-icon.contract"
 use Page, Viewport, Session, Reply, Time from "./src/shapes.contract"
 use WebhookReturnRetry from "./src/vault/vault-identity.contract"
 use SignInOptions, SignInReply, SessionCheck, ProviderStart from "./src/auth/shapes.contract"
@@ -139,13 +140,7 @@ component App
   members "./src/thread/incoming-call.contract"
   members "./src/thread/hands-free.contract"
   members "./src/bots/bot-creation.contract"
-  members "./src/bots/avatar-designer.contract"
   provide
-    avatarDesignerSpace = inbox.spaceId
-    avatarDesignerBusy = pending(avatarDesigner)
-    avatarDesignerError
-    avatarDesignerLink
-    createAvatarSet
     accountSessionRevision = sessionEpoch
     accountLinkRevision
     vaultIdentity = identityForVaultVisit
@@ -783,6 +778,8 @@ component App
   view
     main navigationKey=`${top(nav).id}` navigationBack="back" navigate=follow interactive-widget="resizes-content"
       viewport-fit="cover" width="100%" height="100%" testId="home"
+      if page.name == "main" and page.platform == "ios" and page.visibilityState == "visible"
+        RestorePrimaryIcon()
       input id="organization-activity-save" display="none" change=auditSaved cancel=discardAuditExport
       for e in stack(nav) key=e.id
         if e.name == "inbox"

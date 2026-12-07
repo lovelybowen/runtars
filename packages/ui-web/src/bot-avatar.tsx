@@ -20,13 +20,11 @@ import {
   SHIPPED_BOT_AVATAR_VIEWBOX,
   shippedBotAvatarShapePath,
 } from "@rakazo/core";
-import type { ComponentProps, CSSProperties } from "react";
+import type { CSSProperties } from "react";
 import { memo, useLayoutEffect, useMemo, useState, useSyncExternalStore } from "react";
-import { useBotAvatarActivity } from "./bot-avatar-activity.js";
 import { useAvatarMotionVisibility } from "./hooks/use-avatar-motion-visibility.js";
 import { syncAvatarAnimations } from "./lib/sync-avatar-animations.js";
 import { cn } from "./lib/utils.js";
-import { LogoAvatar } from "./logo-avatar.js";
 import "./styles.css";
 
 export type { BotColorDef };
@@ -90,8 +88,6 @@ export interface BotAvatarProps {
 
 export const BotAvatar = memo(function BotAvatar({
   color,
-  avatarSet,
-  activity,
   size = 36,
   status,
   identity = "",
@@ -152,21 +148,6 @@ export const BotAvatar = memo(function BotAvatar({
     );
   }
 
-  if (shapeIndex === undefined && avatarSet === "rakazo") {
-    const Avatar = activity === undefined ? LiveLogoAvatar : LogoAvatar;
-    return (
-      <Avatar
-        // Another bot brings new CSS loops; a fresh avatar joins them to the shared clock.
-        key={effectiveId}
-        avatarValue={color ? colorDef.hex : undefined}
-        identity={effectiveId}
-        size={size}
-        activity={activity}
-        status={status}
-        className={className}
-      />
-    );
-  }
   if (shapeIndex === undefined) {
     return (
       <OrganicAvatar
@@ -192,15 +173,6 @@ export const BotAvatar = memo(function BotAvatar({
     />
   );
 });
-
-/** Only live Rakazo consumers subscribe to public activity updates. */
-function LiveLogoAvatar({
-  status,
-  ...props
-}: ComponentProps<typeof LogoAvatar> & { status?: string }) {
-  const activity = useBotAvatarActivity(props.identity ?? "", status);
-  return <LogoAvatar {...props} activity={activity} />;
-}
 
 function OrganicAvatar({
   color,

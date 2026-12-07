@@ -335,7 +335,7 @@ export const areas = [
         mobile: ["bot-profile"],
         exact: ["route:botSettings"],
         status: "partial",
-        gap: "Exact can choose the icon set, color or shape and upload or remove a photo. The editor accepts pasted or dropped photos where the host supplies files. A bot can draft a chat request to generate its own photo when image generation is available. General can also draft a request for a matching set for the current Space.",
+        gap: "Exact can choose a color or shape and upload or remove a photo. The editor accepts pasted or dropped photos where the host supplies files. A bot can draft a chat request to generate its own photo when image generation is available.",
       },
       {
         id: "bot-instructions",
@@ -654,7 +654,7 @@ export const areas = [
         mobile: ["(settings)/general", "(settings)/language", "(settings)/app-icon"],
         exact: ["pane:general"],
         status: "partial",
-        gap: "Appearance, bot style, language, timezone and the account's chat and sound preferences. The language is saved for the account, but Exact itself shows English. Desktop sidebar density is saved per device. iPhone and iPad can change the installed app icon. Haptics and remote image switches remain.",
+        gap: "Appearance, language, timezone and the account's chat and sound preferences. The language is saved for the account, but Exact itself shows English. Desktop sidebar density is saved per device. The former app icon link opens General settings. Haptics and remote image switches remain.",
       },
       {
         id: "space-settings",

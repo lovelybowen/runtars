@@ -337,29 +337,13 @@ describe("account preferences", () => {
     });
   });
 
-  it("saves the bot style and restyles only bots not pinned to another set", async () => {
-    const { update, botFindMany, actor, handler } = preferencesDeps("organic");
-
-    const response = await handle(
-      handler,
-      new Request("http://127.0.0.1/rpc/preferences/update", {
-        method: "POST",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ json: { botAvatarSet: "rakazo" } }),
-      }),
-      { prefix: "/rpc", context: { actor } },
-    );
-
+  it("ignores a retired bot style while saving other preferences", async () => {
+    const setup = preferencesDeps("organic");
+    const response = await updatePreferences(setup, { botAvatarSet: "rakazo", locale: "de" });
     expect(response.status).toBe(200);
-    expect(update).toHaveBeenCalledWith({
-      where: { id: "user-1" },
-      data: { botAvatarSet: "rakazo" },
-    });
-    expect(botFindMany).toHaveBeenCalledWith(
-      expect.objectContaining({
-        where: { userId: "user-1", avatarSetPinned: false, avatarSet: { not: "rakazo" } },
-      }),
-    );
+    expect(await response.json()).toMatchObject({ json: { botAvatarSet: "organic" } });
+    expect(setup.update).toHaveBeenCalledWith({ where: { id: "user-1" }, data: { locale: "de" } });
+    expect(setup.botFindMany).not.toHaveBeenCalled();
   });
 
   it("rejects avatar styles outside robot|organic", async () => {
@@ -1246,7 +1230,7 @@ describe("export.bot", () => {
         color,
         avatarSet: "rakazo",
       });
-      expect(manifest.bot).toMatchObject({ color, avatarSet: "rakazo" });
+      expect(manifest.bot).toMatchObject({ color, avatarSet: "organic" });
     },
   );
 

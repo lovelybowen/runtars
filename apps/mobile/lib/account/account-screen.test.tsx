@@ -317,9 +317,6 @@ vi.mock("../platform/store-update", () => ({
   openStoreListing: storeUpdate.open,
   useStoreUpdateAvailable: () => storeUpdate.available,
 }));
-vi.mock("../appearance/app-icon", () => ({
-  appIconRead: { queryKey: ["device", "app-icon"], queryFn: async () => ({ supported: false }) },
-}));
 vi.mock("../appearance/appearance", () => ({
   getCachedAppearancePreference: () => "system",
   mobileTokens: () => ({}),
@@ -455,19 +452,12 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
-it("keeps bot style visible when the account has no saved style", async () => {
-  vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);
-  container = document.createElement("div");
-  document.body.append(container);
-  root = createRoot(container);
-  await act(async () => root?.render(<General />));
-
-  expect(container.querySelector('[aria-label="Appearance"]')).not.toBeNull();
-  expect(container.textContent).toContain("Language");
-  expect(container.querySelector('[aria-label="Bot style"]')).not.toBeNull();
-  expect(container.textContent).not.toContain("Avatars");
-  expect(container.textContent).not.toContain("Robot");
-  expect(container.textContent).not.toContain("Organic");
+it("shows general preferences without the retired appearance pickers", async () => {
+  account.me = { ...account.me, botAvatarSet: "rakazo" };
+  const { screen } = await renderAccount(General);
+  expect(screen.textContent).toContain("Language");
+  expect(screen.querySelector('[aria-label="Bot style"]')).toBeNull();
+  expect(screen.querySelector('[aria-label="App icon"]')).toBeNull();
 });
 
 it("reads and saves the account's model picker preference", async () => {
@@ -508,56 +498,6 @@ function holdPreferenceSave() {
   vi.mocked(rpc).mockImplementationOnce(async () => saving.promise as never);
   return { saving, reads };
 }
-
-function botStyleButton(screen: HTMLElement, label: string) {
-  const picker = screen.querySelector('[aria-label="Bot style"]')!;
-  return Array.from(picker.querySelectorAll("button")).find((node) => node.textContent === label)!;
-}
-
-it("saves an Original choice even when the saved style is absent", async () => {
-  const { screen } = await renderAccount(General);
-  const original = () => botStyleButton(screen, "Original");
-  expect(original().getAttribute("aria-pressed")).toBe("false");
-  const { saving, reads } = holdPreferenceSave();
-  const before = reads();
-  await act(async () => original().click());
-  expect(rpc).toHaveBeenCalledWith(
-    "preferences/update",
-    { botAvatarSet: "organic" },
-    expect.anything(),
-  );
-  expect(original().getAttribute("aria-pressed")).toBe("true");
-  expect(
-    screen.querySelector('[aria-label="Bot style"][data-disabled]')?.getAttribute("data-disabled"),
-  ).toBe("true");
-  account.me = { ...account.me, botAvatarSet: "organic" };
-  await act(async () => saving.resolve({}));
-  await act(flush);
-  expect(reads()).toBe(before + 1);
-  expect(original().getAttribute("aria-pressed")).toBe("true");
-  expect(
-    screen.querySelector('[aria-label="Bot style"][data-disabled]')?.getAttribute("data-disabled"),
-  ).toBe("false");
-});
-
-it("puts the bot style back and releases it when the save fails", async () => {
-  account.me = { ...account.me, botAvatarSet: "rakazo" };
-  const { screen } = await renderAccount(General);
-  const { saving } = holdPreferenceSave();
-  await act(async () => botStyleButton(screen, "Original").click());
-  // A second choice while the first is saving is not sent.
-  await act(async () => botStyleButton(screen, "RunTars").click());
-  expect(
-    vi.mocked(rpc).mock.calls.filter(([method]) => method === "preferences/update"),
-  ).toHaveLength(1);
-  await act(async () => saving.reject(new Error("offline")));
-  await act(flush);
-  expect(Alert.alert).toHaveBeenCalledWith("Couldn't update bot style");
-  expect(botStyleButton(screen, "RunTars").getAttribute("aria-pressed")).toBe("true");
-  expect(
-    screen.querySelector('[aria-label="Bot style"][data-disabled]')?.getAttribute("data-disabled"),
-  ).toBe("false");
-});
 
 async function renderAccount(Screen: () => ReactNode = Account) {
   vi.stubGlobal("IS_REACT_ACT_ENVIRONMENT", true);

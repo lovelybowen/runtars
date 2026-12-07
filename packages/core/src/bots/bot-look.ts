@@ -1,4 +1,3 @@
-import type { BotAvatarSet } from "@rakazo/contracts";
 import { BOT_COLORS, parseBotAvatarValue } from "@rakazo/contracts";
 import {
   ORGANIC_AVATAR_HEART_FAMILY,
@@ -18,7 +17,7 @@ function pick<T>(options: readonly T[]): T {
 
 /** The look a bot being created starts with, before anyone picks. */
 export interface NewBotLook {
-  /** Reserved bot id; logo avatars draw from it, so creation keeps it. Never a heart body. */
+  /** Exact reserves the final id when it previews a new bot. */
   id: string;
   color: string;
   /** The organic body the preview draws. */
@@ -33,18 +32,11 @@ export function newBotLook(): NewBotLook {
   return { id, color: pick(BOT_COLORS), identity: pick(ORGANIC_PREVIEW_IDENTITIES) };
 }
 
-/** The identity the creation preview draws for the account's avatar set. */
-export function newBotPreviewIdentity(avatarSet: BotAvatarSet, look: NewBotLook): string {
-  return avatarSet === "rakazo" ? look.id : look.identity;
-}
-
 /** What `bots/create` needs so the new bot looks like its preview. */
-export function newBotLookInput(
-  avatarSet: BotAvatarSet,
-  look: NewBotLook,
-): { color: string; id?: string; avatarFamily?: number } {
-  // The logo has no studio shapes, so a shape picked before the set was known is dropped.
-  if (avatarSet === "rakazo") return { color: botLookState(look.color).color, id: look.id };
+export function newBotLookInput(look: NewBotLook): {
+  color: string;
+  avatarFamily?: number;
+} {
   // A studio shape replaces the organic body, so the family would mean nothing.
   if (botLookState(look.color).shapeIndex !== null) return { color: look.color };
   return { color: look.color, avatarFamily: organicAvatarFamily(look.identity) };

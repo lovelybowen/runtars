@@ -1,6 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import { useTimeout } from "@rakazo/chat-ui/hooks";
-import type { Bot, BotAvatarSet, LabFeature } from "@rakazo/contracts";
+import type { LabFeature } from "@rakazo/contracts";
 import {
   Button,
   Dialog,
@@ -68,11 +68,8 @@ export function SettingsOverlay({
   onNameSaved,
   timezone,
   onTimezoneChange,
-  botAvatarSet,
-  onBotAvatarSetChange,
   onAccountImported,
   onImportAgent,
-  onOpenBot,
   labs,
   labsAvailable,
   onLabsChange,
@@ -101,11 +98,8 @@ export function SettingsOverlay({
   onNameSaved?: () => Promise<void>;
   timezone: string | null;
   onTimezoneChange: (timezone: string, client: RpcClient) => Promise<void>;
-  botAvatarSet?: BotAvatarSet;
-  onBotAvatarSetChange?: (set: BotAvatarSet) => Promise<void>;
   onAccountImported?: () => Promise<void>;
   onImportAgent?: () => void;
-  onOpenBot?: (bot: Bot) => void;
   labs: readonly LabFeature[];
   /** The Labs features this account can switch; Labs is hidden when there are none. */
   labsAvailable: readonly LabFeature[];
@@ -421,11 +415,8 @@ export function SettingsOverlay({
                       onNameSaved={onNameSaved}
                       timezone={timezone}
                       onTimezoneChange={onTimezoneChange}
-                      botAvatarSet={botAvatarSet}
-                      onBotAvatarSetChange={onBotAvatarSetChange}
                       onAccountImported={onAccountImported}
                       onImportAgent={onImportAgent}
-                      onOpenBot={onOpenBot}
                     />
                   ) : null}
                   {section === "spaces" ? (
