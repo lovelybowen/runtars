@@ -1849,13 +1849,6 @@ msgstr "Токен API"
 msgid "API URL"
 msgstr "URL API"
 
-#: apps/mobile/app/(settings)/_layout.tsx
-#: apps/mobile/app/(settings)/app-icon.tsx
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AppIconPicker.tsx
-msgid "App icon"
-msgstr "Значок застосунку"
-
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Appearance"
@@ -2211,10 +2204,6 @@ msgstr "Базова автентифікація"
 msgid "Basic auth ({username})"
 msgstr "Базова автентифікація ({username})"
 
-#: packages/i18n/src/app-icon.ts
-msgid "Beanie"
-msgstr "Шапочка"
-
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "Bearer"
 msgstr "Bearer"
@@ -2360,11 +2349,6 @@ msgstr "Екран бота"
 msgid "Bot screen preview"
 msgstr "Перегляд екрана бота"
 
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-msgid "Bot style"
-msgstr "Стиль бота"
-
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -2431,10 +2415,6 @@ msgstr "Боти з власною моделлю"
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Bound to bots"
 msgstr "Прив'язано до ботів"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Bow tie"
-msgstr "Метелик"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Brain label"
@@ -2698,10 +2678,6 @@ msgstr "Скасовано"
 #: apps/web/src/pages/shell/composer/composer-error.tsx
 msgid "Cancelled trials have no computer hours."
 msgstr "Скасовані пробні періоди не мають годин комп'ютера."
-
-#: packages/i18n/src/app-icon.ts
-msgid "Cap"
-msgstr "Ліміт"
 
 #: apps/mobile/lib/vault/secret-destination.ts
 #: apps/mobile/lib/vault/vault.ts
@@ -5103,11 +5079,6 @@ msgstr "Не вдалося оновити гаманець"
 msgid "Could not verify computer setup ({failureMessage}). Fix the connection, then check again."
 msgstr "Не вдалося перевірити налаштування комп'ютера ({failureMessage}). Виправте з'єднання й перевірте ще раз."
 
-#: apps/mobile/app/(settings)/app-icon.tsx
-#: apps/web/src/pages/settings/AppIconPicker.tsx
-msgid "Couldn't change the app icon"
-msgstr "Не вдалося змінити значок застосунку"
-
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Couldn't copy. Select the link and copy it."
 msgstr "Не вдалося скопіювати. Виберіть посилання й скопіюйте його."
@@ -5144,10 +5115,6 @@ msgstr "Не вдалося завантажити ваш гаманець"
 msgid "Couldn't refresh. Showing the last loaded messages."
 msgstr "Не вдалося оновити. Показано останні завантажені повідомлення."
 
-#: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
-msgid "Couldn't start generating avatars"
-msgstr "Не вдалося почати генерацію аватарів"
-
 #: apps/mobile/app/computer.tsx
 msgid "Couldn't start the computer"
 msgstr "Не вдалося запустити комп'ютер"
@@ -5156,11 +5123,6 @@ msgstr "Не вдалося запустити комп'ютер"
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 msgid "Couldn’t submit the draft"
 msgstr "Не вдалося надіслати чернетку"
-
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-msgid "Couldn't update bot style"
-msgstr "Не вдалося оновити стиль бота"
 
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Couldn't update Labs"
@@ -5339,10 +5301,6 @@ msgstr "Поточний пароль"
 #: apps/mobile/app/paywall.tsx
 msgid "Current plan"
 msgstr "Поточний тариф"
-
-#: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
-msgid "Custom"
-msgstr "Власне"
 
 #: apps/mobile/components/integrations/use-custom-source-form.ts
 msgid "Custom connector"
@@ -6494,10 +6452,6 @@ msgstr "Не вдалося."
 msgid "Feedback sent"
 msgstr "Відгук надіслано"
 
-#: packages/i18n/src/app-icon.ts
-msgid "Feet"
-msgstr "Фути"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Fields to compare (optional)"
 msgstr "Поля для порівняння (необов'язково)"
@@ -6605,10 +6559,6 @@ msgstr "Завершено."
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Finishing MCP connection…"
 msgstr "Завершуємо з'єднання MCP…"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Flower"
-msgstr "Квітка"
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -6894,10 +6844,6 @@ msgstr "Заголовки"
 msgid "Heading after sign-in"
 msgstr "Заголовок після входу"
 
-#: packages/i18n/src/app-icon.ts
-msgid "Headphones"
-msgstr "Навушники"
-
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Hear a sample"
@@ -7073,11 +7019,6 @@ msgstr "https://example.com/openapi.json"
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "I’m done"
 msgstr "Я закінчив"
-
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "Icon set"
-msgstr "Набір значків"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"
@@ -7921,10 +7862,6 @@ msgstr "Основна модель"
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Make a copy"
 msgstr "Зробити копію"
-
-#: packages/i18n/src/avatar-set-request.prompt.ts
-msgid "Make a matching set of profile pictures for every other bot in this space. Ask me what style I'd like first. Then make one picture per bot, all at once, and show me the set. Once I'm happy, set each one as that bot's picture. Keep them here so I can swap one later."
-msgstr "Зробіть узгоджений набір аватарок для всіх інших ботів цього простору. Спершу запитайте мене, який стиль я хочу. Потім зробіть по одному зображенню для кожного бота одразу й покажіть набір. Коли мені сподобається, поставте кожне як аватар відповідного бота. Тримайте їх тут, щоб я міг пізніше замінити одне."
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
@@ -9575,14 +9512,6 @@ msgstr "Параметри організації"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "Налаштування організації"
-
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-#: packages/i18n/src/app-icon.ts
-msgid "Original"
-msgstr "Оригінал"
 
 #: apps/mobile/components/thread/reply-line.tsx
 #: apps/web/src/pages/shell/chat/chat-context.tsx
@@ -11296,10 +11225,6 @@ msgid "Runs when this bot receives a verified message from this provider."
 msgstr "Запускається, коли цей бот отримує перевірене повідомлення від цього постачальника."
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "RunTars"
 msgstr "RunTars"
 
@@ -11514,10 +11439,6 @@ msgstr "Зберігаємо…"
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Say yes or no, or answer in a sentence."
 msgstr "Скажіть «так» або «ні» чи дайте відповідь реченням."
-
-#: packages/i18n/src/app-icon.ts
-msgid "Scarf"
-msgstr "Шарф"
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -12516,10 +12437,6 @@ msgstr "Модель мовлення"
 msgid "Spending limit"
 msgstr "Ліміт витрат"
 
-#: packages/i18n/src/app-icon.ts
-msgid "Sprout"
-msgstr "Паросток"
-
 #: apps/mobile/app/(settings)/profile.tsx
 #: apps/web/src/components/account/AccountAccess.tsx
 msgid "SSO"
@@ -12746,10 +12663,6 @@ msgstr "Зведення й факти"
 #: packages/i18n/src/cron.ts
 msgid "Sunday"
 msgstr "Неділя"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Sunglasses"
-msgstr "Окуляри"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
 msgid "Support for $25 / month"
@@ -13507,10 +13420,6 @@ msgstr "Заявка"
 #: apps/mobile/lib/board/board-list.tsx
 msgid "Ticket actions"
 msgstr "Дії із заявкою"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Tie"
-msgstr "Краватка"
 
 #: apps/mobile/components/routines/routine-schedule-editor.tsx
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
