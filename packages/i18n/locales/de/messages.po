@@ -66,6 +66,11 @@ msgstr "{0, plural, one {# Skill} other {# Skills}}"
 msgid "{0, plural, one {# space} other {# spaces}}"
 msgstr "{0, plural, one {# Space} other {# Spaces}}"
 
+#. placeholder {0}: ticked.length
+#: apps/web/src/pages/settings/ExportBotsDialog.tsx
+msgid "{0, plural, one {Export # bot} other {Export # bots}}"
+msgstr "{0, plural, one {# Bot exportieren} other {# Bots exportieren}}"
+
 #. placeholder {0}: picked.length
 #: apps/web/src/pages/shell/bots/bot-export-picker.tsx
 msgid "{0, plural, one {Import # bot} other {Import # bots}}"
@@ -1275,6 +1280,10 @@ msgstr "Weiteres {name}-Konto hinzufügen"
 msgid "Add calendar event?"
 msgstr "Kalendertermin hinzufügen?"
 
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
+msgid "Add client"
+msgstr "Client hinzufügen"
+
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Add credits"
@@ -1445,6 +1454,7 @@ msgstr "Admin"
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
 #: apps/mobile/components/routines/routine-schedule-editor.tsx
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/lib/routines/cron.ts
 #: apps/web/src/pages/integrations/McpServerForm.tsx
@@ -2062,10 +2072,12 @@ msgid "Authenticator key"
 msgstr "Authenticator-Schlüssel"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Authorization parameters (optional)"
 msgstr "Autorisierungsparameter (optional)"
 
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Authorization server"
 msgstr "Autorisierungsserver"
@@ -2378,6 +2390,8 @@ msgstr "Beides"
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/vault/VaultItemAccess.tsx
 #: apps/web/src/components/vault/VaultItemDetail.tsx
+#: apps/web/src/pages/settings/ExportBotsDialog.tsx
+#: apps/web/src/pages/settings/SpaceSettingsPanel.tsx
 msgid "Bots"
 msgstr "Bots"
 
@@ -2619,6 +2633,7 @@ msgstr "Kann keine Bilder lesen"
 #: apps/web/src/components/ConfirmDialog.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/integrations/plugin-marketplace.tsx
 #: apps/web/src/components/messages/AskCard.tsx
 #: apps/web/src/components/messages/markdown-link-prompt.tsx
@@ -2943,6 +2958,10 @@ msgstr "Ereignis auswählen"
 msgid "Choose an MCP server"
 msgstr "MCP-Server auswählen"
 
+#: apps/web/src/pages/settings/ExportBotsDialog.tsx
+msgid "Choose at most {max} bots at a time."
+msgstr "Wähle höchstens {max} Bots auf einmal."
+
 #: apps/web/src/pages/shell/bots/use-agent-import-source.ts
 msgid "Choose at most {max} exports at a time."
 msgstr "Wähle höchstens {max} Exporte auf einmal."
@@ -2968,10 +2987,6 @@ msgstr "Ordner wählen"
 #: apps/web/src/components/billing/SubscriptionGate.tsx
 msgid "Choose how to use RunTars"
 msgstr "Wähle, wie du RunTars nutzen möchtest"
-
-#: apps/mobile/lib/api/client-update.ts
-msgid "Choose where you installed Rakazo."
-msgstr "Wähle aus, wo du Rakazo installiert hast."
 
 #: apps/web/src/pages/shell/bots/agent-import.tsx
 msgid "Choose your {home} folder, or a backup of it."
@@ -3053,6 +3068,14 @@ msgstr "Filter zurücksetzen"
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 msgid "Clearing…"
 msgstr "Wird geleert…"
+
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
+msgid "Client ID"
+msgstr "Client-ID"
+
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
+msgid "Client secret (optional)"
+msgstr "Client-Secret (optional)"
 
 #: apps/mobile/app/new-group.tsx
 #: apps/mobile/app/page.tsx
@@ -4154,6 +4177,11 @@ msgstr "Bot konnte nicht dupliziert werden"
 msgid "Could not enable tools"
 msgstr "Tools konnten nicht aktiviert werden"
 
+#: apps/mobile/lib/thread/chat-export.ts
+#: apps/web/src/pages/shell/chat/chat-context-menu.tsx
+msgid "Could not export chat"
+msgstr "Chat konnte nicht exportiert werden"
+
 #: apps/web/src/components/audit/AuditLog.tsx
 msgid "Could not export the log."
 msgstr "Protokoll konnte nicht exportiert werden."
@@ -4341,6 +4369,10 @@ msgstr "Gedächtnis konnte nicht geladen werden"
 #: apps/web/src/pages/model-settings/use-model-settings.ts
 msgid "Could not load model settings"
 msgstr "Modelleinstellungen konnten nicht geladen werden"
+
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
+msgid "Could not load OAuth clients"
+msgstr "OAuth-Clients konnten nicht geladen werden"
 
 #: apps/mobile/components/models/model-role-settings.tsx
 #: apps/web/src/pages/model-settings/ModelRoleSettings.tsx
@@ -4617,6 +4649,10 @@ msgstr "Skills konnten nicht entfernt werden"
 msgid "Could not remove source"
 msgstr "Quelle konnte nicht entfernt werden"
 
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
+msgid "Could not remove the client"
+msgstr "Client konnte nicht entfernt werden"
+
 #: apps/web/src/components/vault/VaultSettings.tsx
 msgid "Could not remove the credential"
 msgstr "Zugangsdaten konnten nicht entfernt werden"
@@ -4806,6 +4842,10 @@ msgstr "Sprachmodell konnte nicht gespeichert werden"
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Could not save that voice"
 msgstr "Stimme konnte nicht gespeichert werden"
+
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
+msgid "Could not save the client"
+msgstr "Client konnte nicht gespeichert werden"
 
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
 #: apps/web/src/components/vault/VaultSettings.tsx
@@ -6038,6 +6078,11 @@ msgstr "Bearbeiten"
 msgid "Edit avatar"
 msgstr "Avatar bearbeiten"
 
+#. placeholder {0}: host(client.issuer)
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
+msgid "Edit client for {0}"
+msgstr "Client für {0} bearbeiten"
+
 #: apps/mobile/app/(settings)/profile.tsx
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/ui/name-dialog-compose.tsx
@@ -6363,6 +6408,7 @@ msgstr "Ablaufdatum"
 #: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/components/audit/AuditLog.tsx
 #: apps/web/src/components/settings/AccountDataSettings.tsx
+#: apps/web/src/pages/settings/SpaceSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Export"
 msgstr "Exportieren"
@@ -6371,6 +6417,16 @@ msgstr "Exportieren"
 msgid "Export account data"
 msgstr "Kontodaten exportieren"
 
+#: apps/web/src/pages/settings/ExportBotsDialog.tsx
+#: apps/web/src/pages/settings/SpaceSettingsPanel.tsx
+msgid "Export bots"
+msgstr "Bots exportieren"
+
+#: apps/mobile/lib/thread/chat-export.ts
+#: apps/web/src/pages/shell/chat/bot-context-menu.tsx
+msgid "Export chat"
+msgstr "Chat exportieren"
+
 #: apps/web/src/components/settings/AccountDataSettings.tsx
 msgid "Export data"
 msgstr "Daten exportieren"
@@ -6378,6 +6434,11 @@ msgstr "Daten exportieren"
 #: apps/web/src/components/teach/TeachComputerOverlay.tsx
 msgid "Export this week's list from the CRM and drop it in the shared folder"
 msgstr "Exportiere die Liste dieser Woche aus dem CRM und lege sie im freigegebenen Ordner ab"
+
+#: apps/mobile/lib/thread/chat-export.ts
+#: apps/web/src/pages/shell/chat/chat-context-menu.tsx
+msgid "Exporting chat…"
+msgstr "Chat wird exportiert…"
 
 #: apps/mobile/app/space-members.tsx
 #: apps/web/src/components/spaces/SpaceMembersSettings.tsx
@@ -6701,10 +6762,6 @@ msgstr "Wird vorbereitet"
 msgid "Git event"
 msgstr "Git-Ereignis"
 
-#: apps/mobile/lib/api/client-update.ts
-msgid "GitHub APK"
-msgstr "GitHub APK"
-
 #: apps/mobile/app/invite.tsx
 #: apps/web/src/components/spaces/InviteDialog.tsx
 msgid "Give a friend {weeks} weeks free"
@@ -6717,10 +6774,6 @@ msgstr "Zur Startseite"
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Go to bot"
 msgstr "Zu Bot wechseln"
-
-#: apps/mobile/lib/api/client-update.ts
-msgid "Google Play"
-msgstr "Google Play"
 
 #: apps/web/src/pages/auth/AdminAccessPage.tsx
 msgid "Grant"
@@ -6771,6 +6824,10 @@ msgstr "Gruppeneinstellungen"
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 msgid "Group updates"
 msgstr "Gruppen-Updates"
+
+#: apps/web/src/pages/settings/ExportBotsDialog.tsx
+msgid "Groups"
+msgstr "Gruppen"
 
 #: packages/i18n/src/bot-removal.ts
 msgid "Groups left with fewer than two bots are deleted too, including their messages, files, and pages."
@@ -7870,7 +7927,7 @@ msgstr "Hauptmodell"
 msgid "Make a copy"
 msgstr "Kopie erstellen"
 
-#: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
+#: packages/i18n/src/avatar-set-request.prompt.ts
 msgid "Make a matching set of profile pictures for every other bot in this space. Ask me what style I'd like first. Then make one picture per bot, all at once, and show me the set. Once I'm happy, set each one as that bot's picture. Keep them here so I can swap one later."
 msgstr "Erstelle ein zusammenpassendes Set von Profilbildern für jeden anderen Bot in diesem Bereich. Frag mich zuerst, welchen Stil ich möchte. Erstelle dann für jeden Bot auf einmal ein Bild und zeige mir das Set. Sobald ich zufrieden bin, lege jedes als Bild des jeweiligen Bots fest. Bewahre sie hier auf, damit ich später eines austauschen kann."
 
@@ -8009,6 +8066,10 @@ msgstr "MCP-Endpunkt"
 msgid "MCP events"
 msgstr "MCP-Ereignisse"
 
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
+msgid "MCP OAuth clients"
+msgstr "MCP-OAuth-Clients"
+
 #: apps/mobile/components/integrations/use-custom-source-form.ts
 #: apps/web/src/pages/plugins/add-menu.tsx
 #: apps/web/src/pages/plugins/source-form.tsx
@@ -8019,6 +8080,10 @@ msgstr "MCP-Server"
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "MCP servers"
 msgstr "MCP-Server"
+
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
+msgid "MCP servers that use it"
+msgstr "MCP-Server, die ihn nutzen"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: packages/i18n/src/thinking-level.ts
@@ -9806,10 +9871,6 @@ msgstr "Ausstehend"
 msgid "Permissions"
 msgstr "Berechtigungen"
 
-#: apps/mobile/app/sign-in.tsx
-msgid "Persistent AI teammates that do real work"
-msgstr "Dauerhafte KI-Teammitglieder, die echte Arbeit erledigen"
-
 #: apps/web/src/pages/shell/bots/agent-import-plan.tsx
 msgid "Persona"
 msgstr "Persona"
@@ -9992,8 +10053,10 @@ msgstr "Transkript wird vorbereitet…"
 msgid "Preview"
 msgstr "Vorschau"
 
+#. placeholder {0}: file.name
 #. placeholder {0}: props.name
 #: apps/web/src/components/messages/ArtifactFileCard.tsx
+#: apps/web/src/pages/shell/composer/composer-parts.tsx
 msgid "Preview {0}"
 msgstr "Vorschau von {0}"
 
@@ -10430,6 +10493,7 @@ msgstr "Einlösen"
 msgid "Redeem a code"
 msgstr "Code einlösen"
 
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Redirect URI"
 msgstr "Weiterleitungs-URI"
@@ -10621,6 +10685,11 @@ msgstr "Zugriff entfernen?"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Remove change trigger"
 msgstr "Änderungsauslöser entfernen"
+
+#. placeholder {0}: host(client.issuer)
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
+msgid "Remove client for {0}"
+msgstr "Client für {0} entfernen"
 
 #: apps/mobile/components/routines/routine-email-trigger.tsx
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
@@ -11309,6 +11378,7 @@ msgstr "Samstag"
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
 #: apps/web/src/components/credential-providers/ProviderLogins.tsx
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/components/vault/VaultItemEditor.tsx
@@ -11363,6 +11433,7 @@ msgstr "Im Tresor speichern"
 
 #: apps/mobile/components/thread/ask-block.tsx
 #: apps/web/src/components/computers/ComputerProviderSettings.tsx
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/components/messages/SecretAskCard.tsx
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 #: apps/web/src/components/teach/SkillDraftCard.tsx
@@ -11477,6 +11548,7 @@ msgid "Scheduled tasks"
 msgstr "Geplante Aufgaben"
 
 #: apps/mobile/app/(settings)/mcp-server.tsx
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Scopes (optional)"
 msgstr "Bereiche (optional)"
@@ -12382,8 +12454,10 @@ msgid "Source"
 msgstr "Quelle"
 
 #: apps/mobile/app/(settings)/_layout.tsx
+#: apps/mobile/app/new-bot.tsx
 #: apps/web/src/pages/settings/SettingsOverlay.tsx
 #: apps/web/src/pages/settings/UsageSettingsPanel.tsx
+#: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
 #: packages/i18n/src/identity-display.ts
 msgid "Space"
 msgstr "Bereich"
@@ -12996,6 +13070,10 @@ msgstr "Auf dem Server ist ein Problem aufgetreten"
 msgid "The server had a problem. Try again in a moment."
 msgstr "Auf dem Server ist ein Problem aufgetreten. Versuche es gleich noch einmal."
 
+#: apps/web/src/components/integrations/McpDefaultClientsSettings.tsx
+msgid "The server's environment sets these clients until you add one here."
+msgstr "Die Serverumgebung legt diese Clients fest, bis du hier einen hinzufügst."
+
 #: apps/mobile/app/page-share.tsx
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "The shared link stops working"
@@ -13514,6 +13592,10 @@ msgstr "Token"
 msgid "Tomorrow"
 msgstr "Morgen"
 
+#: apps/web/src/pages/settings/ExportBotsDialog.tsx
+msgid "Too large to export: {tooLarge}."
+msgstr "Zu groß zum Exportieren: {tooLarge}."
+
 #: apps/mobile/lib/api/user-error.ts
 msgid "Too many attempts. Try again in a few minutes."
 msgstr "Zu viele Versuche. Versuche es in ein paar Minuten erneut."
@@ -13711,6 +13793,7 @@ msgstr "Erneut versuchen"
 #: apps/mobile/lib/composer/composer-dictation.ts
 #: apps/mobile/lib/inbox/use-inbox-chat-actions.ts
 #: apps/mobile/lib/settings/approval-settings.ts
+#: apps/mobile/lib/thread/chat-export.ts
 #: apps/mobile/lib/thread/send/thread-send.ts
 #: apps/mobile/lib/thread/thread-read.ts
 #: apps/mobile/lib/thread/thread-voice.ts
@@ -14804,6 +14887,10 @@ msgstr "Deine Skills"
 #: apps/web/src/components/billing/ModelCredits.tsx
 msgid "Your subscription or API key"
 msgstr "Dein Abonnement oder API-Schlüssel"
+
+#: apps/mobile/app/sign-in.tsx
+msgid "Your team of AI bots"
+msgstr "Dein Team aus KI-Bots"
 
 #: apps/mobile/app/(settings)/billing.tsx
 #: apps/web/src/components/billing/ModelCredits.tsx
