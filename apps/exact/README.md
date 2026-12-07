@@ -35,7 +35,7 @@ Mac's Settings window, a sheet on a phone and a dialog on the web. On servers th
 Billing shows the organization's plan, balance and allowances and opens its billing portal or hosted
 checkout. Account changes the name and
 password, renames or deletes the account's passkeys, removes trusted sites and deletes the account.
-General sets the appearance, bot style, language, timezone and the account's chat preferences. Skills lists your own and the built-in skills, and creates, edits, shares with
+General sets the appearance, language, timezone and the account's chat preferences. Skills lists your own and the built-in skills, and creates, edits, shares with
 the organization and deletes them. Memory lists the notes the Space's bots share, each edited (a note
 changed meanwhile asks whether to save this edit or take the latest) or deleted. Messaging links a bot to each chat app the server offers with a code, sets up workspaces, answers group and bot connection requests, and opens each team-chat room's settings: when its bot replies there, the room's instructions and how each automated sender is handled. Approvals sets how much bots ask
 before acting, the rules that allow, ask about or block a tool, and the spending limit. Vault lists the logins, cards, contacts, API keys and variables bots can use, by kind and by search: each opens with its protected values shown after the person confirms it's them, its recent uses, Edit, which bots may use it, and Remove, and a password manager's CSV export is imported. A chat's title opens its bot's

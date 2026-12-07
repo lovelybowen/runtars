@@ -20,6 +20,7 @@ describe("changedBotSettings", () => {
       changedBotSettings(bot, {
         botId: bot.id,
         name: "Chief",
+        avatarSet: "rakazo",
         color: "#8B5CF6",
         notifyOnFinish: true,
         disabledBuiltinTools: ["web_search"],

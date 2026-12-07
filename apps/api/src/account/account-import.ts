@@ -28,7 +28,6 @@ import {
   AccountExportManifestSchema,
   AccountExportRecordSchema,
   attachmentSizeLabel,
-  resolveBotAvatarSet,
 } from "@rakazo/contracts";
 import { organicAvatarFamily, STOPPED_HELPER_RESULT } from "@rakazo/core";
 import {
@@ -914,7 +913,6 @@ class AccountImporter implements ArchiveSink {
       notifyOnFinish: record.notifyOnFinish,
       fleetManagement: record.fleetManagement,
       color: record.color,
-      avatarSet: resolveBotAvatarSet(record.avatarSet),
       // Bot ids pick the avatar shape; keep the look the bot had.
       avatarFamily: organicAvatarFamily(record.id),
       ...carriedBotModelPin(record),

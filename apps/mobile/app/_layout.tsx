@@ -10,6 +10,7 @@ import {
   RemoteImagesContext,
 } from "@rakazo/chat-ui/native";
 import { analyticsScreen } from "@rakazo/core";
+import { bestEffort } from "@rakazo/logging/best-effort";
 import {
   DarkTheme,
   Stack,
@@ -61,6 +62,7 @@ import {
   sessionOnlyInMemory,
   subscribeSessionGeneration,
 } from "../lib/api/session";
+import { restorePrimaryAppIcon } from "../lib/appearance/app-icon";
 import { loadAppearancePreference, mobileTokens } from "../lib/appearance/appearance";
 import { capTextScaling } from "../lib/appearance/text-scale";
 import { replaceWithSignIn } from "../lib/auth/auth-routing";
@@ -96,7 +98,7 @@ import {
 import { useNotificationResponses } from "../lib/notifications/open-notification";
 import { invalidateWatchChat } from "../lib/notifications/watch-chat";
 import { startWorkActivities } from "../lib/notifications/work-activity";
-import { subscribeAppState } from "../lib/platform/app-foreground";
+import { subscribeAppState, useAppActive } from "../lib/platform/app-foreground";
 import { setMobileMonitoringScreen } from "../lib/platform/monitoring";
 import {
   completeMobileStartup,
@@ -396,6 +398,12 @@ function LayoutContent() {
     return startWorkActivities();
   }, [ready]);
 
+  const active = useAppActive();
+  useEffect(() => {
+    if (active && Platform.OS === "ios") {
+      void bestEffort("restore the primary app icon", restorePrimaryAppIcon());
+    }
+  }, [active]);
   useEffect(() => watchForegroundUpdates(), []);
 
   useEffect(

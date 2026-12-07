@@ -812,7 +812,6 @@ export async function writeImportedBot<PreparedKey>(
       instructions,
       notifyOnFinish: true,
       color: input.color ?? settings?.appearance?.color,
-      avatarSet: input.avatarSet ?? settings?.appearance?.avatarSet,
       computerMode: input.computerMode,
       modelProvider: model?.provider ?? null,
       modelId: model?.modelId ?? null,

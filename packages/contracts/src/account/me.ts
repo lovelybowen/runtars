@@ -52,7 +52,7 @@ export const MeSchema = z.object({
   /** Whether this account can add stdio MCP servers here. Absent from older servers. */
   mcpStdioEnabled: z.boolean().default(false),
   avatarStyle: AvatarStyleSchema,
-  /** The icon set new and unpinned bots wear. Absent from servers that predate it. */
+  /** Compatibility field for earlier clients. Current servers return the original style. */
   botAvatarSet: BotAvatarSetSchema.optional(),
   /** Absent from servers that predate account-level chat preferences. */
   chatPreferences: AccountChatPreferencesSchema.optional(),

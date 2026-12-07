@@ -138,7 +138,6 @@ shape Lab
 // chat preferences only per device.
 shape Preferences
   loaded: bool
-  botStyle: string
   locale: string
   locales: LabeledChoice[]
   timezone: string

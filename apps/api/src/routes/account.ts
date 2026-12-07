@@ -34,13 +34,11 @@ import {
   accountPreferencesChangesScope,
   auditLogAccess,
   auditLogScope,
-  commitBotUpdate,
   deploymentModelChangesScope,
   findAutoReviewPreference,
   findDefaultVoiceCredential,
   findModelCredential,
   findModelCredentialById,
-  isRecordNotFound,
   listApprovalRules,
   listAuditEvents,
   listVoicePreferences,
@@ -51,7 +49,6 @@ import {
   readEffectiveApprovalRules,
   removeApprovalRule,
   runAsSystem,
-  runAsTenant,
   saveApprovalRule,
   saveAutoReviewPreference,
   selectVoicePreference,
@@ -59,7 +56,7 @@ import {
   voicePreferenceTarget,
   withTransactionRetry,
 } from "@rakazo/db";
-import { bestEffort, getLogger } from "@rakazo/logging";
+import { bestEffort } from "@rakazo/logging";
 import { aiConsentStatus, allowAiConsent, declineAiConsent } from "../account/ai-consent.js";
 import { createAccessGrant, listAccessGrants, revokeAccessGrant } from "../auth/access-grants.js";
 import { requireAdmin } from "../auth/admins.js";
@@ -261,7 +258,6 @@ export function accountRoutes(ctx: RouterContext) {
     preferences: {
       update: authed.preferences.update.handler(async ({ context, input }): Promise<Me> => {
         const userId = context.actor.userId;
-        const botAvatarSet = input.botAvatarSet;
         // A feature the deployment turns on is not the account's choice, so it is not saved with it.
         const deploymentLabs = deps.env?.deploymentLabs ?? [];
         const labs =
@@ -270,62 +266,19 @@ export function accountRoutes(ctx: RouterContext) {
             : parseLabs(input.labs).filter((feature) => !deploymentLabs.includes(feature));
         const data = {
           ...(input.locale === undefined ? {} : { locale: input.locale }),
-          ...(botAvatarSet === undefined ? {} : { botAvatarSet }),
           ...(labs === undefined ? {} : { labs }),
           ...input.chatPreferences,
         };
         if (input.timezone !== undefined) {
-          // The routines that took the account zone keep their local schedule in the new
-          // one, and the other fields commit in the same save. The move's row lock still
-          // waits for any bot creation holding the user row, so no new bot is missed below.
+          // Keep routine schedules and the other preferences in the same transaction.
           await changeUserTimezone(deps, userId, input.timezone, data);
         } else {
           await deps.prisma.user.update({
             where: { id: userId },
-            // An avatar style from an older app is accepted and ignored: there is only one.
             data,
           });
         }
         await preferencesChanged(userId);
-        if (botAvatarSet !== undefined) {
-          // Every bot of this user not pinned to another set follows the new default, in every
-          // space they own bots in, announced like any edit so other devices redraw it.
-          const bots = await runAsSystem("restyle the user's own bots in all their spaces", () =>
-            deps.prisma.bot.findMany({
-              where: { userId, avatarSetPinned: false, avatarSet: { not: botAvatarSet } },
-              select: { id: true, spaceId: true, thread: { select: { id: true } } },
-            }),
-          );
-          for (const bot of bots) {
-            const threadId = bot.thread?.id;
-            if (!threadId) continue;
-            // A newer save changed the default again: its own pass owns the remaining bots.
-            const current = await deps.prisma.user.findUniqueOrThrow({
-              where: { id: userId },
-              select: { botAvatarSet: true },
-            });
-            if (current.botAvatarSet !== botAvatarSet) break;
-            // The default is saved; a bot that fails here keeps its style until the next save.
-            await runAsTenant({ spaceId: bot.spaceId, userId }, () =>
-              commitBotUpdate({
-                prisma: deps.prisma,
-                notify: (thread, seq) => deps.events.notify(thread, seq),
-                spaceId: bot.spaceId,
-                threadId,
-                botId: bot.id,
-                emitBotUpdated: true,
-                // Pinned since it was listed: leave the owner's choice alone.
-                expectedSettings: { avatarSetPinned: false },
-                // Re-read under lock inside the transaction: a newer save of the
-                // default that lands while this writes owns the bot instead.
-                expectedUserAvatarSet: { userId, botAvatarSet },
-                data: { avatarSet: botAvatarSet },
-              }),
-            ).catch((error) => {
-              if (!isRecordNotFound(error)) getLogger().error("bot style restyle", error);
-            });
-          }
-        }
         return meDto(deps, context.actor);
       }),
       adoptTimezone: authed.preferences.adoptTimezone.handler(

@@ -1,12 +1,4 @@
-import type {
-  Actor,
-  Bot,
-  BotAvatarSet,
-  BotSection,
-  ListedBot,
-  MessageBlock,
-  SpaceBot,
-} from "@rakazo/contracts";
+import type { Actor, Bot, BotSection, ListedBot, MessageBlock, SpaceBot } from "@rakazo/contracts";
 import {
   canonicalPiProviderId,
   DEFAULT_NEW_BOT_AVATAR_SET,
@@ -283,15 +275,7 @@ export function createRepos(
           })
         : [];
     const callsByThread = new Map(callMessages.map((message) => [message.threadId, message]));
-    const profile = options.botId && bots[0]?.avatarSetPinned ? bots[0] : undefined;
-    const [{ previews, newestAt }, avatarOwner] = await Promise.all([
-      botThreadPreviews(prisma, threadIds),
-      profile &&
-        prisma.user.findUnique({
-          where: { id: profile.userId },
-          select: { botAvatarSet: true },
-        }),
-    ]);
+    const { previews, newestAt } = await botThreadPreviews(prisma, threadIds);
     return bots.map((bot) => {
       const threadId = bot.thread?.id;
       const activeRun = primaryActiveRun(bot.runs);
@@ -308,8 +292,8 @@ export function createRepos(
         threadStatus: threadRunStatus(bot.runs, mapped.threadId),
         ...(options.botId !== undefined && {
           ...botHistory(bot),
-          avatarSetPinned: bot.avatarSetPinned,
-          defaultAvatarSet: avatarOwner ? resolveBotAvatarSet(avatarOwner.botAvatarSet) : undefined,
+          avatarSetPinned: false,
+          defaultAvatarSet: DEFAULT_NEW_BOT_AVATAR_SET,
         }),
       };
     });
@@ -474,9 +458,6 @@ export function createRepos(
         fleetManagement?: boolean;
         replyMode?: string;
         color?: string;
-        avatarSet?: BotAvatarSet;
-        /** Copy a pin as is (duplicates); otherwise a set other than the default pins the bot. */
-        avatarSetPinned?: boolean;
         avatarFamily?: number;
         parentBotId?: string | null;
         computerMode?: ComputerMode;
@@ -541,24 +522,13 @@ export function createRepos(
             where: { spaceId: actor.spaceId },
             _max: { position: true },
           });
-          // A bot follows its owner's default set unless created with another, which pins it.
-          // Held until this bot commits, so a concurrent default change restyles it afterwards.
-          const [owner] = await tx.$queryRaw<{ botAvatarSet: string }[]>`
-            SELECT "botAvatarSet" FROM "user" WHERE id = ${actor.userId} FOR SHARE`;
-          const defaultSet = owner
-            ? resolveBotAvatarSet(owner.botAvatarSet)
-            : DEFAULT_NEW_BOT_AVATAR_SET;
-          const avatarSet = input.avatarSet ?? defaultSet;
-          // Only Original balances existing looks; seeded logo colours need no roster read.
           const avatar = chooseBotAvatar(
-            avatarSet === "organic"
-              ? await tx.bot.findMany({
-                  where: { spaceId: actor.spaceId, archivedAt: null },
-                  select: { id: true, color: true },
-                })
-              : [],
+            await tx.bot.findMany({
+              where: { spaceId: actor.spaceId, archivedAt: null },
+              select: { id: true, color: true },
+            }),
             input.color,
-            { family: input.avatarFamily, avatarSet, id: input.id },
+            { family: input.avatarFamily, id: input.id },
           );
           const computer = await ensureComputerRecord(
             tx,
@@ -590,8 +560,6 @@ export function createRepos(
               fleetManagement: input.fleetManagement,
               replyMode: input.replyMode,
               color: avatar.color,
-              avatarSet,
-              avatarSetPinned: input.avatarSetPinned ?? avatarSet !== defaultSet,
               position: (positions._max.position ?? -1) + 1,
               parentBotId: input.parentBotId ?? null,
               computerId: computer.id,

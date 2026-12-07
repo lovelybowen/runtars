@@ -18,9 +18,9 @@ import {
   attachmentMaxBytes,
   attachmentMaxCount,
   canonicalPiProviderId,
+  DEFAULT_NEW_BOT_AVATAR_SET,
   LAB_FEATURES,
   modelCreditsUsd,
-  resolveBotAvatarSet,
   resolveLabs,
 } from "@rakazo/contracts";
 import { chatPreferencesSelect } from "@rakazo/db";
@@ -45,7 +45,6 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
         name: true,
         timezone: true,
         locale: true,
-        botAvatarSet: true,
         ...chatPreferencesSelect,
         notificationSounds: true,
         labs: true,
@@ -104,7 +103,7 @@ export async function meDto(deps: RouterDeps, actor: Actor): Promise<Me> {
         allowedCommands: deps.env.mcpStdioAllowedCommands,
       }),
     avatarStyle: "organic",
-    botAvatarSet: resolveBotAvatarSet(user.botAvatarSet),
+    botAvatarSet: DEFAULT_NEW_BOT_AVATAR_SET,
     chatPreferences: AccountChatPreferencesSchema.parse(user),
     timezone: user.timezone ?? null,
     locale: user.locale ?? null,

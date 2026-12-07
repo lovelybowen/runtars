@@ -102,7 +102,6 @@ class RakazoNotificationService : Service() {
   }
 
   private suspend fun poll(generation: Long) {
-    var selectedAvatarStyle: String? = null
     val startedAt = SystemClock.elapsedRealtime()
     val cadence = PollCadence()
     while (scope.isActive) {
@@ -129,10 +128,6 @@ class RakazoNotificationService : Service() {
       var recentPageBusy = true
       try {
         if (generation != sessionGeneration.get()) return
-        val avatarStyle = selectedAvatarStyle
-          ?: avatarStyle(storage.endpoint, token, storage.spaceId, storage.headers)
-            .also { selectedAvatarStyle = it }
-        if (generation != sessionGeneration.get()) return
         val active = runs(storage.endpoint, token, storage.spaceId, storage.headers, "active")
         val working = active.filter(::isWorking).filter { it.notificationsEnabled }
         if (generation != sessionGeneration.get()) return
@@ -143,7 +138,7 @@ class RakazoNotificationService : Service() {
             recentPageBusy = recent.size >= RECENT_LIMIT && recent.any { it.runId !in knownCompleted }
             val visibleWorking = working.filterNot(::isOpenThread)
             if (visibleWorking.isEmpty()) clearLive() else {
-              showLive(visibleWorking, avatarStyle, copyContext)
+              showLive(visibleWorking, copyContext)
             }
             replyLookups = completions.prepare(recent, seeded, settings, ::isOpenThread) { run ->
               immediate += run to attentionCopy(copyContext, run)
@@ -287,7 +282,7 @@ class RakazoNotificationService : Service() {
     manager.notify(run.threadId.hashCode(), notification)
   }
 
-  private fun showLive(active: List<RunRecord>, avatarStyle: String, context: Context) {
+  private fun showLive(active: List<RunRecord>, context: Context) {
     val primary = active.first()
     val title = when (active.size) {
       1 -> context.getString(R.string.rakazo_live_one, primary.botName)
@@ -299,7 +294,7 @@ class RakazoNotificationService : Service() {
     }
     val liveBuilder = builder(Channels.LIVE)
       .setSmallIcon(
-        liveStatusIcon(primary, avatarStyle),
+        liveStatusIcon(primary),
       )
       .setContentTitle(title)
       .setContentText(body)
@@ -324,10 +319,7 @@ class RakazoNotificationService : Service() {
     }
   }
 
-  private fun liveStatusIcon(run: RunRecord, avatarStyle: String): Icon {
-    if (avatarStyle != "organic") {
-      return Icon.createWithResource(this, R.drawable.ic_rakazo_notification)
-    }
+  private fun liveStatusIcon(run: RunRecord): Icon {
     val bitmap = Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888)
     val canvas = Canvas(bitmap)
     val seed = run.botId.fold(0) { hash, character -> hash * 31 + character.code }
@@ -517,9 +509,6 @@ private fun runs(
 
 private fun isWorking(run: RunRecord): Boolean =
   run.status == "queued" || run.status == "leased" || run.status == "running"
-
-private fun avatarStyle(endpoint: String, token: String, spaceId: String, headers: String): String =
-  rpc(endpoint, token, spaceId, headers, "me", JSONObject()).optString("avatarStyle", "organic")
 
 private fun latestReply(
   endpoint: String,

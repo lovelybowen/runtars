@@ -1,5 +1,6 @@
 import type { AccountExportManifest, AccountExportRecord } from "@rakazo/contracts";
 import {
+  DEFAULT_NEW_BOT_AVATAR_SET,
   PageIconColorSchema,
   ReplyQuotesSchema,
   RoutineEventFiltersSchema,
@@ -171,7 +172,7 @@ async function* spaceRecords(
       description: bot.description,
       instructions: bot.instructions,
       color: bot.color,
-      avatarSet: bot.avatarSet,
+      avatarSet: DEFAULT_NEW_BOT_AVATAR_SET,
       notifyOnFinish: bot.notifyOnFinish,
       pinned: bot.pinned,
       position: bot.position,

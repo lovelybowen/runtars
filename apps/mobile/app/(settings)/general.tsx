@@ -1,7 +1,6 @@
 import { useLingui } from "@lingui/react/macro";
 import type { AccountChatPreferencesPatch } from "@rakazo/contracts";
 import { APP_LOCALE_LABELS } from "@rakazo/core";
-import { appIconLabel } from "@rakazo/i18n/app-icon";
 import * as Notifications from "expo-notifications";
 import { useFocusEffect, useIsFocused, useRouter } from "expo-router";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
@@ -17,11 +16,9 @@ import {
   useStackedSettings,
 } from "../../components/settings/settings-group";
 import { currentApiBase, selectedSpaceId } from "../../lib/api/api";
-import type { MobileMe } from "../../lib/api/mobile-types";
 import { useLiveStream } from "../../lib/api/roster-signals";
 import { loadSessionToken } from "../../lib/api/session";
 import { errorText } from "../../lib/api/user-error";
-import { appIconRead } from "../../lib/appearance/app-icon";
 import {
   getCachedAppearancePreference,
   setAppearancePreference,
@@ -84,15 +81,6 @@ export default function General() {
   const meRead = accountRpcQuery("me");
   const { data: me, isLoading: loadingAccount } = useScreenQuery(meRead);
   useLiveStream(useIsFocused());
-  const botStyle = useSave({
-    target: ACCOUNT_SETTINGS,
-    save: async (botAvatarSet: NonNullable<MobileMe["botAvatarSet"]>, send) => {
-      // The answer is the account as saved, so the picker keeps it if the read after it fails.
-      queryClient.setQueryData(meRead.queryKey, await send("preferences/update", { botAvatarSet }));
-    },
-    stale: [meRead.queryKey],
-    onFailed: () => Alert.alert(t`Couldn't update bot style`),
-  });
   const chatSave = useSave({
     target: ACCOUNT_SETTINGS,
     save: async (chatPreferences: AccountChatPreferencesPatch, send) => {
@@ -104,7 +92,6 @@ export default function General() {
     stale: [meRead.queryKey],
     onFailed: () => Alert.alert(t`Could not save`),
   });
-  const { data: appIcon } = useScreenQuery(appIconRead);
   const appearance = getCachedAppearancePreference();
   const enterToSend = useComposerHardwareEnterPreference();
   const chatSaveDisabled = loadingAccount || chatSave.pending;
@@ -232,10 +219,6 @@ export default function General() {
       />
     );
 
-  function updateBotStyle(botAvatarSet: MobileMe["botAvatarSet"] | "") {
-    if (me && botAvatarSet) botStyle.run(botAvatarSet);
-  }
-
   return (
     <SafeAreaView edges={["bottom"]} style={styles.screen}>
       <ScrollView
@@ -257,22 +240,6 @@ export default function General() {
           />
         </View>
 
-        {me ? (
-          <View accessibilityLabel={t`Bot style`} style={styles.section}>
-            <SettingsLabel>{t`Bot style`}</SettingsLabel>
-            <NativeSegmentedControl
-              accessibilityLabel={t`Bot style`}
-              disabled={botStyle.pending}
-              onChange={updateBotStyle}
-              options={[
-                { value: "organic", label: t`Original` },
-                { value: "rakazo", label: t`RunTars` },
-              ]}
-              value={(botStyle.pending ? botStyle.input : me.botAvatarSet) ?? ""}
-            />
-          </View>
-        ) : null}
-
         <SettingsGroup>
           <SettingsRow
             accessibilityRole="button"
@@ -283,17 +250,6 @@ export default function General() {
             title={t`Language`}
             value={APP_LOCALE_LABELS[locale]}
           />
-          {appIcon?.supported ? (
-            <SettingsRow
-              accessibilityRole="button"
-              accessibilityLabel={t`App icon`}
-              accessibilityValue={{ text: appIconLabel(appIcon.icon) }}
-              chevron="right"
-              onPress={() => router.push("/app-icon")}
-              title={t`App icon`}
-              value={appIconLabel(appIcon.icon)}
-            />
-          ) : null}
           <SettingsSwitch label={t`Haptics`} value={hapticsEnabled} onChange={updateHaptics} />
         </SettingsGroup>
 
