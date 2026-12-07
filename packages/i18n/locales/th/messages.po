@@ -1848,13 +1848,6 @@ msgstr "API token"
 msgid "API URL"
 msgstr "API URL"
 
-#: apps/mobile/app/(settings)/_layout.tsx
-#: apps/mobile/app/(settings)/app-icon.tsx
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AppIconPicker.tsx
-msgid "App icon"
-msgstr "ไอคอนแอป"
-
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Appearance"
@@ -2210,10 +2203,6 @@ msgstr "Basic auth"
 msgid "Basic auth ({username})"
 msgstr "Basic auth ({username})"
 
-#: packages/i18n/src/app-icon.ts
-msgid "Beanie"
-msgstr "หมวกไหมพรม"
-
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "Bearer"
 msgstr "Bearer"
@@ -2359,11 +2348,6 @@ msgstr "หน้าจอของบอท"
 msgid "Bot screen preview"
 msgstr "ตัวอย่างหน้าจอของบอท"
 
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-msgid "Bot style"
-msgstr "สไตล์ของบอท"
-
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -2430,10 +2414,6 @@ msgstr "บอทที่มีโมเดลของตัวเอง"
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Bound to bots"
 msgstr "ผูกกับบอท"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Bow tie"
-msgstr "หูกระต่าย"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Brain label"
@@ -2697,10 +2677,6 @@ msgstr "ยกเลิกแล้ว"
 #: apps/web/src/pages/shell/composer/composer-error.tsx
 msgid "Cancelled trials have no computer hours."
 msgstr "การทดลองใช้ที่ยกเลิกแล้วจะไม่มีชั่วโมงคอมพิวเตอร์"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Cap"
-msgstr "หมวกแก๊ป"
 
 #: apps/mobile/lib/vault/secret-destination.ts
 #: apps/mobile/lib/vault/vault.ts
@@ -5102,11 +5078,6 @@ msgstr "อัปเดตวอลเล็ตไม่สำเร็จ"
 msgid "Could not verify computer setup ({failureMessage}). Fix the connection, then check again."
 msgstr "ตรวจสอบการตั้งค่าคอมพิวเตอร์ไม่สำเร็จ ({failureMessage}) แก้ไขการเชื่อมต่อแล้วตรวจสอบอีกครั้ง"
 
-#: apps/mobile/app/(settings)/app-icon.tsx
-#: apps/web/src/pages/settings/AppIconPicker.tsx
-msgid "Couldn't change the app icon"
-msgstr "เปลี่ยนไอคอนแอปไม่สำเร็จ"
-
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Couldn't copy. Select the link and copy it."
 msgstr "คัดลอกไม่สำเร็จ เลือกลิงก์แล้วคัดลอก"
@@ -5143,10 +5114,6 @@ msgstr "โหลดวอลเล็ตไม่สำเร็จ"
 msgid "Couldn't refresh. Showing the last loaded messages."
 msgstr "รีเฟรชไม่สำเร็จ กำลังแสดงข้อความที่โหลดล่าสุด"
 
-#: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
-msgid "Couldn't start generating avatars"
-msgstr "ไม่สามารถเริ่มสร้างอวาตาร์ได้"
-
 #: apps/mobile/app/computer.tsx
 msgid "Couldn't start the computer"
 msgstr "เปิดคอมพิวเตอร์ไม่สำเร็จ"
@@ -5155,11 +5122,6 @@ msgstr "เปิดคอมพิวเตอร์ไม่สำเร็จ
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 msgid "Couldn’t submit the draft"
 msgstr "ส่งฉบับร่างไม่สำเร็จ"
-
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-msgid "Couldn't update bot style"
-msgstr "อัปเดตสไตล์ของบอทไม่สำเร็จ"
 
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Couldn't update Labs"
@@ -5338,10 +5300,6 @@ msgstr "รหัสผ่านปัจจุบัน"
 #: apps/mobile/app/paywall.tsx
 msgid "Current plan"
 msgstr "แผนปัจจุบัน"
-
-#: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
-msgid "Custom"
-msgstr "กำหนดเอง"
 
 #: apps/mobile/components/integrations/use-custom-source-form.ts
 msgid "Custom connector"
@@ -6493,10 +6451,6 @@ msgstr "ล้มเหลว"
 msgid "Feedback sent"
 msgstr "ส่งความคิดเห็นแล้ว"
 
-#: packages/i18n/src/app-icon.ts
-msgid "Feet"
-msgstr "เท้า"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Fields to compare (optional)"
 msgstr "ฟิลด์ที่จะเปรียบเทียบ (ไม่บังคับ)"
@@ -6604,10 +6558,6 @@ msgstr "เสร็จสิ้น"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Finishing MCP connection…"
 msgstr "กำลังเชื่อมต่อ MCP…"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Flower"
-msgstr "ดอกไม้"
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -6893,10 +6843,6 @@ msgstr "เฮดเดอร์"
 msgid "Heading after sign-in"
 msgstr "หัวข้อหลังเข้าสู่ระบบ"
 
-#: packages/i18n/src/app-icon.ts
-msgid "Headphones"
-msgstr "หูฟัง"
-
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Hear a sample"
@@ -7072,11 +7018,6 @@ msgstr "https://example.com/openapi.json"
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "I’m done"
 msgstr "เสร็จแล้ว"
-
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "Icon set"
-msgstr "ชุดไอคอน"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"
@@ -7920,10 +7861,6 @@ msgstr "โมเดลหลัก"
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Make a copy"
 msgstr "ทำสำเนา"
-
-#: packages/i18n/src/avatar-set-request.prompt.ts
-msgid "Make a matching set of profile pictures for every other bot in this space. Ask me what style I'd like first. Then make one picture per bot, all at once, and show me the set. Once I'm happy, set each one as that bot's picture. Keep them here so I can swap one later."
-msgstr "สร้างชุดรูปโปรไฟล์ที่เข้าชุดกันให้บอทตัวอื่นทุกตัวในสเปซนี้ ถามฉันก่อนว่าอยากได้สไตล์แบบไหน จากนั้นสร้างรูปให้บอทแต่ละตัวพร้อมกันทีเดียว แล้วแสดงให้ฉันดูทั้งชุด เมื่อฉันพอใจแล้ว ให้ตั้งแต่ละรูปเป็นรูปของบอทตัวนั้น เก็บรูปทั้งหมดไว้ที่นี่เพื่อให้ฉันสลับเปลี่ยนภายหลังได้"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
@@ -9574,14 +9511,6 @@ msgstr "ตัวเลือกองค์กร"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "การตั้งค่าองค์กร"
-
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-#: packages/i18n/src/app-icon.ts
-msgid "Original"
-msgstr "ต้นฉบับ"
 
 #: apps/mobile/components/thread/reply-line.tsx
 #: apps/web/src/pages/shell/chat/chat-context.tsx
@@ -11295,10 +11224,6 @@ msgid "Runs when this bot receives a verified message from this provider."
 msgstr "รันเมื่อบอทนี้ได้รับข้อความที่ยืนยันแล้วจากผู้ให้บริการนี้"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "RunTars"
 msgstr "RunTars"
 
@@ -11513,10 +11438,6 @@ msgstr "กำลังบันทึก…"
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Say yes or no, or answer in a sentence."
 msgstr "ตอบใช่หรือไม่ หรือตอบเป็นประโยคก็ได้"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Scarf"
-msgstr "ผ้าพันคอ"
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -12515,10 +12436,6 @@ msgstr "โมเดลเสียงพูด"
 msgid "Spending limit"
 msgstr "วงเงินการใช้จ่าย"
 
-#: packages/i18n/src/app-icon.ts
-msgid "Sprout"
-msgstr "ต้นอ่อน"
-
 #: apps/mobile/app/(settings)/profile.tsx
 #: apps/web/src/components/account/AccountAccess.tsx
 msgid "SSO"
@@ -12745,10 +12662,6 @@ msgstr "บทสรุปและข้อเท็จจริง"
 #: packages/i18n/src/cron.ts
 msgid "Sunday"
 msgstr "วันอาทิตย์"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Sunglasses"
-msgstr "แว่นกันแดด"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
 msgid "Support for $25 / month"
@@ -13506,10 +13419,6 @@ msgstr "ตั๋ว"
 #: apps/mobile/lib/board/board-list.tsx
 msgid "Ticket actions"
 msgstr "การดำเนินการกับตั๋ว"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Tie"
-msgstr "เนกไท"
 
 #: apps/mobile/components/routines/routine-schedule-editor.tsx
 #: apps/web/src/pages/routines/RoutineSchedule.tsx

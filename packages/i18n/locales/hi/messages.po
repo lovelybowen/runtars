@@ -1854,13 +1854,6 @@ msgstr "API टोकन"
 msgid "API URL"
 msgstr "API URL"
 
-#: apps/mobile/app/(settings)/_layout.tsx
-#: apps/mobile/app/(settings)/app-icon.tsx
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AppIconPicker.tsx
-msgid "App icon"
-msgstr "ऐप आइकन"
-
 #: apps/mobile/app/(settings)/general.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 msgid "Appearance"
@@ -2216,10 +2209,6 @@ msgstr "बेसिक ऑथ"
 msgid "Basic auth ({username})"
 msgstr "बेसिक ऑथ ({username})"
 
-#: packages/i18n/src/app-icon.ts
-msgid "Beanie"
-msgstr "बीनी टोपी"
-
 #: apps/mobile/components/integrations/add-custom-integration.tsx
 msgid "Bearer"
 msgstr "Bearer"
@@ -2365,11 +2354,6 @@ msgstr "बॉट स्क्रीन"
 msgid "Bot screen preview"
 msgstr "बॉट स्क्रीन प्रीव्यू"
 
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-msgid "Bot style"
-msgstr "बॉट शैली"
-
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/web/src/components/bot-templates/bot-templates-dialog.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
@@ -2436,10 +2420,6 @@ msgstr "अपने मॉडल वाले बॉट"
 #: apps/web/src/components/computers/ComputerDeviceSettings.tsx
 msgid "Bound to bots"
 msgstr "बॉट्स से जुड़ा"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Bow tie"
-msgstr "बो टाई"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Brain label"
@@ -2703,10 +2683,6 @@ msgstr "रद्द किया गया"
 #: apps/web/src/pages/shell/composer/composer-error.tsx
 msgid "Cancelled trials have no computer hours."
 msgstr "रद्द किए गए ट्रायल में कंप्यूटर घंटे नहीं होते।"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Cap"
-msgstr "कैप"
 
 #: apps/mobile/lib/vault/secret-destination.ts
 #: apps/mobile/lib/vault/vault.ts
@@ -5108,11 +5084,6 @@ msgstr "वॉलेट अपडेट नहीं हो सका"
 msgid "Could not verify computer setup ({failureMessage}). Fix the connection, then check again."
 msgstr "कंप्यूटर सेटअप की जांच नहीं हो सकी ({failureMessage})। कनेक्शन ठीक करें, फिर से जांचें।"
 
-#: apps/mobile/app/(settings)/app-icon.tsx
-#: apps/web/src/pages/settings/AppIconPicker.tsx
-msgid "Couldn't change the app icon"
-msgstr "ऐप आइकन नहीं बदला जा सका"
-
 #: apps/web/src/components/pages/SharePopover.tsx
 msgid "Couldn't copy. Select the link and copy it."
 msgstr "कॉपी नहीं हो सका। लिंक चुनें और उसे कॉपी करें।"
@@ -5149,10 +5120,6 @@ msgstr "आपका वॉलेट लोड नहीं हो सका"
 msgid "Couldn't refresh. Showing the last loaded messages."
 msgstr "रीफ़्रेश नहीं हो सका। आखिरी बार लोड किए गए संदेश दिखाए जा रहे हैं।"
 
-#: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
-msgid "Couldn't start generating avatars"
-msgstr "अवतार बनाना शुरू नहीं किया जा सका"
-
 #: apps/mobile/app/computer.tsx
 msgid "Couldn't start the computer"
 msgstr "कंप्यूटर शुरू नहीं हो सका"
@@ -5161,11 +5128,6 @@ msgstr "कंप्यूटर शुरू नहीं हो सका"
 #: apps/web/src/components/messages/OutgoingDraftCard.tsx
 msgid "Couldn’t submit the draft"
 msgstr "ड्राफ़्ट सबमिट नहीं हो सका"
-
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-msgid "Couldn't update bot style"
-msgstr "बॉट शैली अपडेट नहीं हो सकी"
 
 #: apps/web/src/pages/settings/LabsSettingsPanel.tsx
 msgid "Couldn't update Labs"
@@ -5344,10 +5306,6 @@ msgstr "वर्तमान पासवर्ड"
 #: apps/mobile/app/paywall.tsx
 msgid "Current plan"
 msgstr "मौजूदा प्लान"
-
-#: apps/web/src/pages/shell/bots/custom-avatars-option.tsx
-msgid "Custom"
-msgstr "कस्टम"
 
 #: apps/mobile/components/integrations/use-custom-source-form.ts
 msgid "Custom connector"
@@ -6499,10 +6457,6 @@ msgstr "विफल।"
 msgid "Feedback sent"
 msgstr "फ़ीडबैक भेजा गया"
 
-#: packages/i18n/src/app-icon.ts
-msgid "Feet"
-msgstr "पैर"
-
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Fields to compare (optional)"
 msgstr "तुलना के लिए फ़ील्ड (वैकल्पिक)"
@@ -6610,10 +6564,6 @@ msgstr "पूरा हुआ।"
 #: apps/web/src/pages/integrations/McpOAuthCallback.tsx
 msgid "Finishing MCP connection…"
 msgstr "MCP कनेक्शन पूरा हो रहा है…"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Flower"
-msgstr "फूल"
 
 #: apps/web/src/pages/shell/keyboard-shortcuts-dialog.tsx
 msgid "Focus message"
@@ -6899,10 +6849,6 @@ msgstr "हेडर"
 msgid "Heading after sign-in"
 msgstr "साइन-इन के बाद का शीर्षक"
 
-#: packages/i18n/src/app-icon.ts
-msgid "Headphones"
-msgstr "हेडफ़ोन"
-
 #: apps/mobile/app/(settings)/voice.tsx
 #: apps/web/src/pages/settings/VoiceSettingsOverlay.tsx
 msgid "Hear a sample"
@@ -7078,11 +7024,6 @@ msgstr "https://example.com/openapi.json"
 #: apps/web/src/pages/shell/computers/computer-release-actions.tsx
 msgid "I’m done"
 msgstr "मेरा काम हो गया"
-
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-msgid "Icon set"
-msgstr "आइकन सेट"
 
 #: apps/web/src/components/teach/SkillDraftCard.tsx
 msgid "If something goes wrong"
@@ -7926,10 +7867,6 @@ msgstr "मुख्य मॉडल"
 #: apps/web/src/pages/routines/RoutineEditor.tsx
 msgid "Make a copy"
 msgstr "कॉपी बनाएँ"
-
-#: packages/i18n/src/avatar-set-request.prompt.ts
-msgid "Make a matching set of profile pictures for every other bot in this space. Ask me what style I'd like first. Then make one picture per bot, all at once, and show me the set. Once I'm happy, set each one as that bot's picture. Keep them here so I can swap one later."
-msgstr "इस कार्यस्थान के हर दूसरे बॉट के लिए एक-दूसरे से मेल खाती प्रोफ़ाइल तस्वीरों का सेट बनाएँ। पहले मुझसे पूछें कि मुझे कौन-सी शैली पसंद है। फिर हर बॉट के लिए एक साथ एक-एक तस्वीर बनाएँ और मुझे पूरा सेट दिखाएँ। जब मैं संतुष्ट हो जाऊँ, तो हर तस्वीर को संबंधित बॉट की प्रोफ़ाइल तस्वीर के रूप में सेट करें। इन्हें यहीं रखें ताकि मैं बाद में किसी को बदल सकूँ।"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
@@ -9580,14 +9517,6 @@ msgstr "संगठन विकल्प"
 #: apps/mobile/components/inbox/organization-menu.tsx
 msgid "Organization settings"
 msgstr "संगठन सेटिंग्स"
-
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
-#: packages/i18n/src/app-icon.ts
-msgid "Original"
-msgstr "मूल"
 
 #: apps/mobile/components/thread/reply-line.tsx
 #: apps/web/src/pages/shell/chat/chat-context.tsx
@@ -11301,10 +11230,6 @@ msgid "Runs when this bot receives a verified message from this provider."
 msgstr "जब इस बॉट को इस प्रोवाइडर से सत्यापित संदेश मिलता है, तब चलता है।"
 
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
-#: apps/mobile/app/(settings)/general.tsx
-#: apps/mobile/app/bot-settings.tsx
-#: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
-#: apps/web/src/pages/shell/bots/avatar-studio-popover.tsx
 msgid "RunTars"
 msgstr "RunTars"
 
@@ -11519,10 +11444,6 @@ msgstr "सहेजा जा रहा है…"
 #: apps/web/src/lib/calls/call-session.ts
 msgid "Say yes or no, or answer in a sentence."
 msgstr "हां या ना कहें, या एक वाक्य में उत्तर दें।"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Scarf"
-msgstr "स्कार्फ़"
 
 #: packages/i18n/src/routine-approval.ts
 msgid "Schedule"
@@ -12521,10 +12442,6 @@ msgstr "वाक् मॉडल"
 msgid "Spending limit"
 msgstr "खर्च सीमा"
 
-#: packages/i18n/src/app-icon.ts
-msgid "Sprout"
-msgstr "अंकुर"
-
 #: apps/mobile/app/(settings)/profile.tsx
 #: apps/web/src/components/account/AccountAccess.tsx
 msgid "SSO"
@@ -12751,10 +12668,6 @@ msgstr "सारांश और तथ्य"
 #: packages/i18n/src/cron.ts
 msgid "Sunday"
 msgstr "रविवार"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Sunglasses"
-msgstr "धूप का चश्मा"
 
 #: apps/mobile/lib/billing/self-hosted-support.ts
 msgid "Support for $25 / month"
@@ -13512,10 +13425,6 @@ msgstr "टिकट"
 #: apps/mobile/lib/board/board-list.tsx
 msgid "Ticket actions"
 msgstr "टिकट कार्रवाइयाँ"
-
-#: packages/i18n/src/app-icon.ts
-msgid "Tie"
-msgstr "टाई"
 
 #: apps/mobile/components/routines/routine-schedule-editor.tsx
 #: apps/web/src/pages/routines/RoutineSchedule.tsx
