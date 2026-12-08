@@ -1,4 +1,3 @@
-import { createHmac } from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { twilioMediaCodec } from "../../../phone-calls/twilio-wire-format.js";
 import { TwilioTelephonyProvider } from "./twilio-telephony.js";
@@ -143,8 +142,8 @@ describe("TwilioTelephonyProvider", () => {
     const { twilio } = provider([]);
     const url = "https://rakazo.example/api/phone-calls/events";
     const body = `CallSid=${CALL}&CallStatus=completed&CallDuration=42&AccountSid=${ACCOUNT}`;
-    const signed = `${url}AccountSid${ACCOUNT}CallDuration42CallSid${CALL}CallStatuscompleted`;
-    const signature = createHmac("sha1", "auth-token").update(signed).digest("base64");
+    // Fixed signatures for the fixture URL, account and callback fields.
+    const signature = "3Y6lEldX28aNBIkKOqtPWo6izsU=";
     const headers = new Headers({ "X-Twilio-Signature": signature });
 
     expect(twilio.verifyWebhook(url, body, headers)).toEqual({
@@ -157,9 +156,7 @@ describe("TwilioTelephonyProvider", () => {
     expect(twilio.verifyWebhook(url, body, new Headers())).toBe("invalid");
 
     const unknown = `CallSid=${CALL}&CallStatus=paused`;
-    const unknownSignature = createHmac("sha1", "auth-token")
-      .update(`${url}CallSid${CALL}CallStatuspaused`)
-      .digest("base64");
+    const unknownSignature = "KTPNPZLsLevxI+1U+9VK+k/Gi+U=";
     expect(
       twilio.verifyWebhook(url, unknown, new Headers({ "X-Twilio-Signature": unknownSignature })),
     ).toBe("ignored");

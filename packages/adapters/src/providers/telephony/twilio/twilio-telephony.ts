@@ -1,4 +1,4 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { parse } from "node:querystring";
 import type {
   PhoneCallObservation,
   PhoneStreamTarget,
@@ -6,6 +6,7 @@ import type {
   TelephonyProvider,
 } from "@rakazo/adapter-kit";
 import { cancelResponseBody, deadlineSignal, readBoundedJsonResponse } from "@rakazo/core";
+import { validateRequest } from "twilio/lib/webhooks/webhooks.js";
 import { z } from "zod";
 import {
   observation,
@@ -153,9 +154,11 @@ export class TwilioTelephonyProvider implements TelephonyProvider {
   }
 
   verifyWebhook(url: string, body: string, headers: Headers) {
-    const params = new URLSearchParams(body);
-    if (!verifyTwilioSignature(this.config.webhookSecret, url, params, headers)) return "invalid";
-    return statusCallbackObservation(params);
+    const signature = headers.get("x-twilio-signature");
+    if (!signature) return "invalid";
+    const fields = parse(body, "&", "=", { maxKeys: 0 });
+    if (!validateRequest(this.config.webhookSecret, signature, url, fields)) return "invalid";
+    return statusCallbackObservation(new URLSearchParams(body));
   }
 
   private call(
@@ -208,30 +211,6 @@ export class TwilioTelephonyProvider implements TelephonyProvider {
 function sid(value: string, pattern: RegExp) {
   if (!pattern.test(value)) throw new Error("Invalid telephony provider resource ID");
   return value;
-}
-
-/**
- * Twilio signs the full callback URL followed by every form field, sorted by name, as
- * name + value, with HMAC-SHA1 keyed by the account's auth token.
- */
-export function twilioSignature(secret: string, url: string, params: URLSearchParams) {
-  const data = [...params]
-    .sort(([a, x], [b, y]) => (a < b ? -1 : a > b ? 1 : x < y ? -1 : x > y ? 1 : 0))
-    .reduce((acc, [key, value]) => acc + key + value, url);
-  return createHmac("sha1", secret).update(data, "utf8").digest("base64");
-}
-
-function verifyTwilioSignature(
-  secret: string,
-  url: string,
-  params: URLSearchParams,
-  headers: Headers,
-) {
-  const signature = headers.get("x-twilio-signature");
-  if (!signature) return false;
-  const expected = Buffer.from(twilioSignature(secret, url, params));
-  const actual = Buffer.from(signature);
-  return actual.length === expected.length && timingSafeEqual(actual, expected);
 }
 
 function streamTwiml({ url, parameters }: PhoneStreamTarget) {
