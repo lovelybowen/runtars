@@ -43,6 +43,10 @@ describe.skipIf(!enabled)("MCP server health (PostgreSQL)", () => {
           prisma,
           events: { notify: vi.fn() },
           mcpOAuth: {
+            inspectOAuthRequirements: async () => ({
+              oauthClientRequired: false,
+              authorizationServer: null,
+            }),
             summaryFor: vi.fn(async () => ({ status: "none", clientId: null, credential: true })),
           },
           mcp: { probe },
