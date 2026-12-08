@@ -61,7 +61,7 @@ export const UK_MESSAGES: Record<string, string> = {
     "Автоматичні оновлення працюють лише у встановленій збірці.",
   "No desktop releases are published for this build yet.":
     "Для цієї збірки ще не опубліковано релізів для комп'ютера.",
-  "Move Rakazo to Applications to install updates.":
+  "Move RunTars to Applications to install updates.":
     "Перемістіть RunTars до теки Applications, щоб встановлювати оновлення.",
   "Free up disk space to install updates.": "Звільніть місце на диску, щоб встановити оновлення.",
   "This update could not be verified. Reinstall RunTars from a trusted download.":
@@ -236,18 +236,18 @@ export const UK_MESSAGES: Record<string, string> = {
   "Starting {app}…": "Запускаємо {app}…",
   "Docker is installed but not running. Start the Docker service to continue.":
     "Docker встановлено, але він не працює. Запустіть службу Docker, щоб продовжити.",
-  "Rakazo stopped unexpectedly.": "RunTars несподівано зупинився.",
+  "RunTars stopped unexpectedly.": "RunTars несподівано зупинився.",
   Reload: "Перезавантажити",
   "Mac app control": "Керування застосунками Mac",
   "Set up Mac app control": "Налаштувати керування застосунками Mac",
-  "Commands already work. To use apps, allow Accessibility and Screen Recording for Rakazo in System Settings, then restart Rakazo.":
+  "Commands already work. To use apps, allow Accessibility and Screen Recording for RunTars in System Settings, then restart RunTars.":
     "Команди вже працюють. Щоб керувати застосунками, дозвольте RunTars доступ до Універсального доступу й Запису екрана в Системних налаштуваннях, потім перезапустіть RunTars.",
   "Open System Settings": "Відкрити Системні налаштування",
-  "Restart Rakazo": "Перезапустити RunTars",
+  "Restart RunTars": "Перезапустити RunTars",
   "Not Now": "Не зараз",
-  "Restart Rakazo to finish setup": "Перезапустіть RunTars, щоб завершити налаштування",
+  "Restart RunTars to finish setup": "Перезапустіть RunTars, щоб завершити налаштування",
   "Keep on Top": "Поверх інших вікон",
-  "Open in Rakazo": "Відкрити в RunTars",
+  "Open in RunTars": "Відкрити в RunTars",
   "Uninstall…": "Видалити…",
   "Uninstall {name}?": "Видалити {name}?",
   Uninstall: "Видалити",
