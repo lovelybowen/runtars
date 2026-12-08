@@ -63,7 +63,7 @@ export const AR_MESSAGES: Record<string, string> = {
     "لا تعمل التحديثات التلقائية إلا في نسخة مثبّتة.",
   "No desktop releases are published for this build yet.":
     "لم يُنشر أي إصدار لسطح المكتب لهذه النسخة بعد.",
-  "Move RunTars to Applications to install updates.":
+  "Move Rakazo to Applications to install updates.":
     "انقل RunTars إلى Applications لتثبيت التحديثات.",
   "Free up disk space to install updates.": "حرّر مساحة على القرص لتثبيت التحديثات.",
   "This update could not be verified. Reinstall RunTars from a trusted download.":
@@ -241,19 +241,19 @@ export const AR_MESSAGES: Record<string, string> = {
   "Starting {app}…": "جارٍ تشغيل {app}…",
   "Docker is installed but not running. Start the Docker service to continue.":
     "Docker مثبّت لكنه لا يعمل. شغّل خدمة Docker للمتابعة.",
-  "RunTars stopped unexpectedly.": "توقف RunTars بشكل غير متوقع.",
+  "Rakazo stopped unexpectedly.": "توقف RunTars بشكل غير متوقع.",
   Reload: "إعادة التحميل",
   "Mac app control": "التحكم في تطبيقات Mac",
   "Set up Mac app control": "إعداد التحكم في تطبيقات Mac",
-  "Commands already work. To use apps, allow Accessibility and Screen Recording for RunTars in System Settings, then restart RunTars.":
+  "Commands already work. To use apps, allow Accessibility and Screen Recording for Rakazo in System Settings, then restart Rakazo.":
     "الأوامر تعمل بالفعل. لاستخدام التطبيقات، اسمح لـ RunTars بإمكانية الوصول وتسجيل الشاشة من إعدادات النظام، ثم أعد تشغيل RunTars.",
   "Open System Settings": "فتح إعدادات النظام",
-  "Restart RunTars": "إعادة تشغيل RunTars",
+  "Restart Rakazo": "إعادة تشغيل RunTars",
   "Not Now": "ليس الآن",
-  "Restart RunTars to finish setup": "أعد تشغيل RunTars لإنهاء الإعداد",
+  "Restart Rakazo to finish setup": "أعد تشغيل RunTars لإنهاء الإعداد",
   // Page apps
   "Keep on Top": "إبقاء في المقدمة",
-  "Open in RunTars": "فتح في RunTars",
+  "Open in Rakazo": "فتح في RunTars",
   "Uninstall…": "إزالة التثبيت…",
   "Uninstall {name}?": "هل تريد إزالة تثبيت {name}؟",
   Uninstall: "إزالة التثبيت",

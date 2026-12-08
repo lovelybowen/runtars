@@ -64,7 +64,7 @@ export const ID_MESSAGES: Record<string, string> = {
     "Pembaruan otomatis hanya berjalan pada versi terpasang.",
   "No desktop releases are published for this build yet.":
     "Belum ada rilis desktop yang diterbitkan untuk build ini.",
-  "Move RunTars to Applications to install updates.":
+  "Move Rakazo to Applications to install updates.":
     "Pindahkan RunTars ke Applications untuk memasang pembaruan.",
   "Free up disk space to install updates.": "Kosongkan ruang penyimpanan untuk memasang pembaruan.",
   "This update could not be verified. Reinstall RunTars from a trusted download.":
@@ -248,19 +248,19 @@ export const ID_MESSAGES: Record<string, string> = {
   "Starting {app}…": "Memulai {app}…",
   "Docker is installed but not running. Start the Docker service to continue.":
     "Docker sudah terpasang tetapi tidak berjalan. Jalankan layanan Docker untuk melanjutkan.",
-  "RunTars stopped unexpectedly.": "RunTars berhenti secara tidak terduga.",
+  "Rakazo stopped unexpectedly.": "RunTars berhenti secara tidak terduga.",
   Reload: "Muat ulang",
   "Mac app control": "Kontrol aplikasi Mac",
   "Set up Mac app control": "Siapkan kontrol aplikasi Mac",
-  "Commands already work. To use apps, allow Accessibility and Screen Recording for RunTars in System Settings, then restart RunTars.":
+  "Commands already work. To use apps, allow Accessibility and Screen Recording for Rakazo in System Settings, then restart Rakazo.":
     "Perintah sudah berfungsi. Untuk menggunakan aplikasi, izinkan Aksesibilitas dan Perekaman Layar untuk RunTars di Pengaturan Sistem, lalu mulai ulang RunTars.",
   "Open System Settings": "Buka Pengaturan Sistem",
-  "Restart RunTars": "Mulai Ulang RunTars",
+  "Restart Rakazo": "Mulai Ulang RunTars",
   "Not Now": "Nanti Saja",
-  "Restart RunTars to finish setup": "Mulai ulang RunTars untuk menyelesaikan penyiapan",
+  "Restart Rakazo to finish setup": "Mulai ulang RunTars untuk menyelesaikan penyiapan",
   // Page apps
   "Keep on Top": "Tetap di Atas",
-  "Open in RunTars": "Buka di RunTars",
+  "Open in Rakazo": "Buka di RunTars",
   "Uninstall…": "Copot Pemasangan…",
   "Uninstall {name}?": "Copot pemasangan {name}?",
   Uninstall: "Copot Pemasangan",

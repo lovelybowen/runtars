@@ -64,7 +64,7 @@ export const IT_MESSAGES: Record<string, string> = {
     "Gli aggiornamenti automatici funzionano solo in una build installata.",
   "No desktop releases are published for this build yet.":
     "Non ci sono ancora versioni desktop pubblicate per questa build.",
-  "Move RunTars to Applications to install updates.":
+  "Move Rakazo to Applications to install updates.":
     "Sposta RunTars in Applicazioni per installare gli aggiornamenti.",
   "Free up disk space to install updates.":
     "Libera spazio su disco per installare gli aggiornamenti.",
@@ -252,19 +252,19 @@ export const IT_MESSAGES: Record<string, string> = {
   "Starting {app}…": "Avvio di {app}…",
   "Docker is installed but not running. Start the Docker service to continue.":
     "Docker è installato ma non è in esecuzione. Avvia il servizio Docker per continuare.",
-  "RunTars stopped unexpectedly.": "RunTars si è arrestato in modo imprevisto.",
+  "Rakazo stopped unexpectedly.": "RunTars si è arrestato in modo imprevisto.",
   Reload: "Ricarica",
   "Mac app control": "Controllo app Mac",
   "Set up Mac app control": "Configura controllo app Mac",
-  "Commands already work. To use apps, allow Accessibility and Screen Recording for RunTars in System Settings, then restart RunTars.":
+  "Commands already work. To use apps, allow Accessibility and Screen Recording for Rakazo in System Settings, then restart Rakazo.":
     "I comandi funzionano già. Per usare le app, consenti Accessibilità e Registrazione schermo per RunTars in Impostazioni di Sistema, poi riavvia RunTars.",
   "Open System Settings": "Apri Impostazioni di Sistema",
-  "Restart RunTars": "Riavvia RunTars",
+  "Restart Rakazo": "Riavvia RunTars",
   "Not Now": "Non ora",
-  "Restart RunTars to finish setup": "Riavvia RunTars per completare la configurazione",
+  "Restart Rakazo to finish setup": "Riavvia RunTars per completare la configurazione",
   // Page apps
   "Keep on Top": "Mantieni in primo piano",
-  "Open in RunTars": "Apri in RunTars",
+  "Open in Rakazo": "Apri in RunTars",
   "Uninstall…": "Disinstalla…",
   "Uninstall {name}?": "Disinstallare {name}?",
   Uninstall: "Disinstalla",

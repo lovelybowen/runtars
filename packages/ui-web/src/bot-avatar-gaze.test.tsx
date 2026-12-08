@@ -5,6 +5,7 @@ import type { Root } from "react-dom/client";
 import { createRoot } from "react-dom/client";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { BotAvatar } from "./bot-avatar.js";
+import { LogoAvatar } from "./logo-avatar.js";
 
 const part = (svg: SVGSVGElement, name: "head" | "eyes") =>
   svg.querySelector<SVGElement>(`[data-avatar-gaze="${name}"]`)!.style.transform;
@@ -193,7 +194,7 @@ it("poses a new logo layer under a resting pointer, and only the newest layer", 
   const logo = (activity: "reading" | "idle") => (
     <>
       <BotAvatar color="#14B8A6" identity="bot-a" />
-      <BotAvatar color="#F97316" identity="bot-c" avatarSet="rakazo" activity={activity} />
+      <LogoAvatar avatarValue="#F97316" identity="bot-c" activity={activity} />
     </>
   );
   const [, svg] = render(logo("reading"));
