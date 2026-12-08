@@ -24,7 +24,6 @@ import type { ComponentProps, ReactNode } from "react";
 import { Suspense, useEffect, useId, useRef, useState } from "react";
 import { BotEmailAddressField } from "../../../components/BotEmailAddressField";
 import { ComputerHomeVersions } from "../../../components/computers/ComputerHomeVersions";
-import { LoginBotSettings } from "../../../components/credential-providers/LoginBotSettings";
 import { ErrorBoundary, SectionLoadFailed } from "../../../components/ErrorBoundary";
 import { PagesList } from "../../../components/pages/PagesList";
 import { botProfilePatch } from "../../../lib/bots/bot-profile-patch";
@@ -749,7 +748,7 @@ export function BotSettings({
               {changed.replyMode || briefUpdatesLab ? (
                 <SwitchRow
                   id={`${ids}-brief-updates`}
-                  label={<Trans>Only brief updates while working</Trans>}
+                  label={<Trans>Reply in short texts</Trans>}
                   checked={replyMode === "messages"}
                   disabled={saving}
                   onChange={(checked) => {
@@ -760,7 +759,6 @@ export function BotSettings({
                 />
               ) : null}
             </SettingsCard>
-            <LoginBotSettings botId={bot.id} />
             <InstructionSettings key={bot.id} bot={bot} />
             <ErrorBoundary fallback={<SectionLoadFailed />}>
               <Suspense fallback={null}>
