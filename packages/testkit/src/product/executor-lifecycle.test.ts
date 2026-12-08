@@ -1146,14 +1146,9 @@ describeIntegration("run executor lifecycle", () => {
     const computerId = bot.computerId!;
 
     await db.computerExecutionLease.deleteMany({ where: { computerId } });
+    const holder = { computerId, botId: "another-bot", runId: "run-still-booting", fence: 1 };
     await db.computerExecutionLease.create({
-      data: {
-        computerId,
-        botId: "another-bot",
-        runId: "run-still-booting",
-        fence: 1,
-        expiresAt: new Date(Date.now() + 5 * 60_000),
-      },
+      data: { ...holder, expiresAt: new Date(Date.now() + 5 * 60_000) },
     });
     // Age past BOOT_CLAIM_STALE_MS so reclaim reaches the live foreign-lease check
     // instead of refusing on a fresh mid-provision stamp.
@@ -1166,36 +1161,38 @@ describeIntegration("run executor lifecycle", () => {
       },
     });
 
+    const running = runAsSystem("background job run.continue", () =>
+      handles.executor.continueRun(seeded.run.id, "worker-live-boot"),
+    );
     try {
-      await runAsSystem("background job run.continue", () =>
-        handles.executor.continueRun(seeded.run.id, "worker-live-boot"),
-      );
-
-      const computer = await db.computer.findUniqueOrThrow({
-        where: { id: computerId },
+      await expect
+        .poll(
+          async () => {
+            const run = await db.run.findUniqueOrThrow({ where: { id: seeded.run.id } });
+            return run.computerUseStartedAt;
+          },
+          { timeout: 10_000 },
+        )
+        .not.toBeNull();
+      await expect(
+        db.computer.findUniqueOrThrow({ where: { id: computerId } }),
+      ).resolves.toMatchObject({
+        state: "booting",
       });
-      expect(computer.state).toBe("booting");
-      const run = await db.run.findUniqueOrThrow({ where: { id: seeded.run.id } });
-      expect(run.status).not.toBe("completed");
+      await expect(
+        db.computerExecutionLease.findUniqueOrThrow({
+          where: { computerId_botId: { computerId, botId: holder.botId } },
+        }),
+      ).resolves.toMatchObject(holder);
     } finally {
-      // Shared Postgres journeys reuse one database. Leave this run terminal and the computer
-      // unblocked so later suites' reconcilers do not keep retrying a wedged boot forever.
-      await db.computerExecutionLease.deleteMany({ where: { computerId } });
-      await db.computer.update({
-        where: { id: computerId },
-        data: { state: "error", providerRef: "" },
-      });
-      await db.run.updateMany({
-        where: { id: seeded.run.id, status: { notIn: ["completed", "failed", "cancelled"] } },
-        data: {
-          status: "failed",
-          error: "test cleanup after live-boot lease check",
-          leaseOwner: null,
-          leaseExpiresAt: null,
-          completedAt: new Date(),
-        },
-      });
+      await releaseComputerExecutionLease(db, holder);
+      await running;
     }
+    await expect(db.run.findUniqueOrThrow({ where: { id: seeded.run.id } })).resolves.toMatchObject(
+      {
+        status: "completed",
+      },
+    );
   });
 
   it("lets one waiting Team run recover a stale suspend after the live execution lease ends", async () => {

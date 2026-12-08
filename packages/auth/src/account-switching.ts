@@ -186,7 +186,10 @@ export function accountSwitching(): BetterAuthPlugin {
           }),
         },
         {
-          matcher: (ctx) => ctx.path === "/sign-out",
+          // A bearer signs out one native session. Browser sign-out also ends the remembered accounts.
+          matcher: (ctx) =>
+            ctx.path === "/sign-out" &&
+            !ctx.headers?.get("authorization")?.toLowerCase().startsWith("bearer "),
           handler: createAuthMiddleware(async (ctx) => {
             await endRemembered(ctx);
           }),
