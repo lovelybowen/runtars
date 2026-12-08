@@ -48,11 +48,9 @@ describe("Stripe prepaid model credits", () => {
     expect(body.get("subscription_data[billing_mode][type]")).toBe("classic");
     expect(body.get("line_items[0][quantity]")).toBe("1");
     expect(body.get("line_items[0][price]")).toBe("price_credits");
-    expect(
-      requests
-        .find((r) => r.path === "/v1/prices" && r.params.has("unit_amount"))
-        ?.params.get("unit_amount"),
-    ).toBe("2000");
+    const price = requests.find((r) => r.path === "/v1/prices" && r.params.has("unit_amount"));
+    expect(price?.params.get("unit_amount")).toBe("2000");
+    expect(price?.params.get("product_data[name]")).toBe("RunTars monthly model credits");
     expect(body.get("subscription_data[metadata][rakazo_credit_cents]")).toBe("2000");
     expect(body.has("subscription_data[trial_period_days]")).toBe(false);
   });
@@ -67,6 +65,9 @@ describe("Stripe prepaid model credits", () => {
     });
     expect(requests).toHaveLength(1);
     expect(requests[0]!.params.get("mode")).toBe("payment");
+    expect(requests[0]!.params.get("line_items[0][price_data][product_data][name]")).toBe(
+      "RunTars model credits",
+    );
     expect(requests[0]!.params.get("allowed_payment_method_types[0]")).toBe("card");
     expect(requests[0]!.params.has("subscription_data[billing_mode][type]")).toBe(false);
     expect(requests[0]!.params.get("payment_intent_data[metadata][rakazo_credit_cents]")).toBe(
@@ -132,6 +133,7 @@ describe("Stripe prepaid model credits", () => {
     const created = requests.find((r) => r.path === "/v1/prices" && r.params.has("unit_amount"));
     expect(created?.params.get("recurring[interval]")).toBe("year");
     expect(created?.params.get("lookup_key")).toBe("rakazo_byok_yearly_14400");
+    expect(created?.params.get("product_data[name]")).toBe("RunTars own-key plan");
   });
   it("names the tier in the price's lookup key, keeping Standard's keys", async () => {
     const { provider, requests } = fixture();
@@ -144,6 +146,7 @@ describe("Stripe prepaid model credits", () => {
     });
     const created = requests.find((r) => r.path === "/v1/prices" && r.params.has("unit_amount"));
     expect(created?.params.get("lookup_key")).toBe("rakazo_byok_pro_monthly_4900");
+    expect(created?.params.get("product_data[name]")).toBe("RunTars own-key plan (Pro)");
     expect(created?.params.get("recurring[interval]")).toBe("month");
     expect(byokTierOf("rakazo_byok_pro_monthly_4900")).toBe("pro");
     expect(byokTierOf("rakazo_byok_max_yearly_142800")).toBe("max");
