@@ -44,19 +44,18 @@ test("narrow settings reveals the active section and offers scroll controls", as
   await completeOnboarding(page);
   const settings = await openUserSettings(page, "organization");
   const nav = settings.getByTestId("settings-nav");
-  // The last section, so the nav has nothing further to scroll to.
-  const last = settings.getByTestId("settings-nav-organization");
+  const organization = settings.getByTestId("settings-nav-organization");
   const previous = settings.getByRole("button", { name: "Previous settings sections" });
   const next = settings.getByRole("button", { name: "Next settings sections" });
 
   for (const width of [640, 390]) {
     await page.setViewportSize({ width, height: 700 });
-    await expect(last).toHaveAttribute("aria-current", "page");
+    await expect(organization).toHaveAttribute("aria-current", "page");
     // Deep links and resizing must reveal the whole selected section.
     await expect
       .poll(async () => {
         const viewport = await nav.boundingBox();
-        const active = await last.boundingBox();
+        const active = await organization.boundingBox();
         return Boolean(
           viewport &&
             active &&
@@ -65,6 +64,7 @@ test("narrow settings reveals the active section and offers scroll controls", as
         );
       })
       .toBe(true);
+    await nav.getByRole("button").last().scrollIntoViewIfNeeded();
     await expect(previous).toBeEnabled();
     await expect(next).toBeDisabled();
     await captureScreenshot(page, testInfo, `settings-tabs-${width}`);
@@ -86,14 +86,14 @@ test("narrow settings reveals the active section and offers scroll controls", as
     expect(await settings.evaluate((node) => node.scrollWidth <= node.clientWidth)).toBe(true);
     await expect(settings.getByRole("button", { name: "Close user settings" })).toBeVisible();
     await captureScreenshot(page, testInfo, `settings-narrow-scrolled-${width}`);
-    await last.click();
+    await organization.click();
     await expect(settings).toHaveAttribute("data-settings-section", "organization");
   }
   await page.setViewportSize({ width: 1280, height: 900 });
   await expect(previous).toBeHidden();
   await expect(next).toBeHidden();
-  await expect(last).toBeVisible();
-  await expect(last).toHaveAttribute("aria-current", "page");
+  await expect(organization).toBeVisible();
+  await expect(organization).toHaveAttribute("aria-current", "page");
 });
 
 test("settings shell is two-pane and deep-links Models Memory Voice Usage", async ({
