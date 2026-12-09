@@ -16,14 +16,10 @@ test("bot settings open Avatar Studio on the Bot tab", async ({ page }, testInfo
   const studio = page.getByTestId("avatar-studio");
   await expect(studio).toBeVisible();
   await expect(studio.getByText("Avatar Studio", { exact: true })).toBeVisible();
-  await expect(studio.getByRole("tab", { name: "Bot", exact: true })).toBeVisible();
+  await expect(studio.getByRole("tab", { name: "Bot", selected: true })).toBeVisible();
   await expect(studio.getByRole("tab", { name: "Upload", exact: true })).toBeVisible();
   await expect(studio.getByTestId("avatar-studio-bot-tab")).toBeVisible();
 
-  await expect(studio.getByRole("tab", { name: "Original", exact: true })).toHaveAttribute(
-    "aria-selected",
-    "true",
-  );
   const ownShape = studio.getByRole("button", { name: "Own shape", exact: true });
   const wedge = studio.getByRole("button", { name: "wedge", exact: true });
   await expect(ownShape).toHaveAttribute("aria-pressed", "true");
@@ -51,14 +47,21 @@ test("bot settings open Avatar Studio on the Bot tab", async ({ page }, testInfo
   await expect(studio.locator(".rakazo-organic-avatar")).toHaveCount(2);
 
   await captureScreenshot(page, testInfo, "avatar-studio-bot-tab");
-  await studio.getByRole("tab", { name: "RunTars", exact: true }).click();
-  await expect(studio.locator(".rakazo-logo-avatar").first()).toBeVisible();
+  await wedge.click();
+  const green = studio.getByRole("button", { name: "Color #00C972" });
+  const saved = page.waitForResponse(
+    (response) =>
+      response.url().endsWith("/rpc/bots/update") &&
+      response.request().postData()?.includes("#00C972::shape_") === true &&
+      response.ok(),
+  );
+  await green.click();
+  await saved;
   await studio.getByRole("button", { name: "Done", exact: true }).click();
   await page.reload();
   await openBotPanel(page);
   await page.getByTestId("bot-settings").getByTestId("avatar-studio-trigger").click();
-  await expect(
-    page.getByTestId("avatar-studio").getByRole("tab", { name: "RunTars", exact: true }),
-  ).toHaveAttribute("aria-selected", "true");
-  await captureScreenshot(page, testInfo, "avatar-studio-rakazo-set");
+  await expect(wedge).toHaveAttribute("aria-pressed", "true");
+  await expect(green).toHaveAttribute("aria-pressed", "true");
+  await captureScreenshot(page, testInfo, "avatar-studio-saved-shape");
 });

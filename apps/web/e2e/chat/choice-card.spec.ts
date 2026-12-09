@@ -102,8 +102,9 @@ test("renders tappable choice buttons and submits the offered action id", async 
   await page.setViewportSize({ width: 1280, height: 720 });
   await seoul.click();
 
-  await expect(seoul).toHaveAttribute("aria-pressed", "true", { timeout: 30_000 });
-  await expect(seoul).toBeDisabled();
+  const answer = page.getByTestId("question-card").getByRole("button", { pressed: true });
+  await expect(answer).toHaveAccessibleName(/Seoul.*Your answer/, { timeout: 30_000 });
+  await expect(answer).toBeDisabled();
 
   await expect
     .poll(
@@ -147,7 +148,7 @@ test("renders tappable choice buttons and submits the offered action id", async 
   await expect(
     page.getByTestId("message-user-bubble").filter({ hasText: /^Somewhere else$/ }),
   ).toBeVisible();
-  await expect(customQuestion).toHaveClass(/opacity-50/);
+  await expect(customQuestion.getByText("Answered", { exact: true })).toBeAttached();
   await expect(customQuestion).not.toContainText("Somewhere else");
   for (const name of ["Berlin", "Seoul", "Toronto", "Lisbon"]) {
     await expect(customQuestion.getByRole("button", { name, exact: true })).toBeDisabled();
