@@ -26,7 +26,8 @@ the complete changes uncommitted. Do not push, open a PR, or merge; the workflow
 publishes the diff separately. Only leave a patch when its required local checks
 pass. If validation cannot pass, revert the proposed changes and explain why.
 
-Your final message becomes the public PR description. Use concise Why, Changes,
-and Validation sections, including deferred updates and any validation limits.
+Your final message becomes the public PR description. Fill in the headings from
+`.github/pull_request_template.md` in order. Include deferred updates under
+`## Changes` and validation results and limits under `## Tested`.
 Follow AGENTS.md's public-content rules; never include credentials, local paths,
 account details, or business metrics. Do not claim checks ran unless they did.
