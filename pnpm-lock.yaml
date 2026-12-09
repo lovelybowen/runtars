@@ -265,8 +265,8 @@ importers:
   apps/api:
     dependencies:
       '@hono/node-server':
-        specifier: 2.1.6
-        version: 2.1.6(hono@4.13.17)
+        specifier: 2.1.11
+        version: 2.1.11(hono@4.13.24)
       '@modelcontextprotocol/sdk':
         specifier: 1.32.2
         version: 1.32.2(@cfworker/json-schema@4.1.1)(supports-color@8.1.1)(zod@4.6.7)
@@ -307,8 +307,8 @@ importers:
         specifier: 0.8.3
         version: 0.8.3(patch_hash=714376135bb621edb5604ee53e6831513d435a7f1e01bc481fac77a61ac4e14d)
       hono:
-        specifier: 4.13.17
-        version: 4.13.17
+        specifier: 4.13.24
+        version: 4.13.24
       mermaid:
         specifier: 11.17.2
         version: 11.17.2
@@ -912,8 +912,8 @@ importers:
   infra/sandboxes/supervisor:
     dependencies:
       '@hono/node-server':
-        specifier: 2.1.6
-        version: 2.1.6(hono@4.13.17)
+        specifier: 2.1.11
+        version: 2.1.11(hono@4.13.24)
       '@rakazo/core':
         specifier: workspace:*
         version: link:../../../packages/core
@@ -924,8 +924,8 @@ importers:
         specifier: 5.0.1
         version: 5.0.1(patch_hash=403e430f65af44de0d8ed7b581ae29cdd3430136633fc357769a9d8a0ce50810)(supports-color@8.1.1)
       hono:
-        specifier: 4.13.17
-        version: 4.13.17
+        specifier: 4.13.24
+        version: 4.13.24
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -946,8 +946,8 @@ importers:
   infra/updater:
     dependencies:
       '@hono/node-server':
-        specifier: 2.1.6
-        version: 2.1.6(hono@4.13.17)
+        specifier: 2.1.11
+        version: 2.1.11(hono@4.13.24)
       '@rakazo/contracts':
         specifier: workspace:*
         version: link:../../packages/contracts
@@ -958,8 +958,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/logging
       hono:
-        specifier: 4.13.17
-        version: 4.13.17
+        specifier: 4.13.24
+        version: 4.13.24
       tsx:
         specifier: 4.23.15
         version: 4.23.15
@@ -1141,7 +1141,7 @@ importers:
         version: 8.0.5
       mppx:
         specifier: 0.17.5
-        version: 0.17.5(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(supports-color@8.1.1)(zod@4.6.7))(express@5.3.0(supports-color@8.1.1))(hono@4.13.17)(typescript@7.0.2)(viem@2.57.12(typescript@7.0.2)(zod@4.6.7))
+        version: 0.17.5(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(supports-color@8.1.1)(zod@4.6.7))(express@5.3.0(supports-color@8.1.1))(hono@4.13.24)(typescript@7.0.2)(viem@2.57.12(typescript@7.0.2)(zod@4.6.7))
       nodemailer:
         specifier: 10.4.1
         version: 10.4.1
@@ -1519,8 +1519,8 @@ importers:
         specifier: 11.11.0
         version: 11.11.0
       hono:
-        specifier: 4.13.17
-        version: 4.13.17
+        specifier: 4.13.24
+        version: 4.13.24
     devDependencies:
       fast-check:
         specifier: 4.10.2
@@ -1594,8 +1594,8 @@ importers:
   packages/testkit:
     dependencies:
       '@hono/node-server':
-        specifier: 2.1.6
-        version: 2.1.6(hono@4.13.17)
+        specifier: 2.1.11
+        version: 2.1.11(hono@4.13.24)
       '@lingui/core':
         specifier: 6.12.0
         version: 6.12.0(@babel/core@7.29.13(supports-color@8.1.1))
@@ -3748,8 +3748,8 @@ packages:
   '@hexagon/base64@1.1.28':
     resolution: {integrity: sha512-lhqDEAvWixy3bZ+UOYbPwUbBkwBq5C1LAJ/xPC8Oi+lL54oyakv/npbA0aU2hgCsx/1NUd4IBvV03+aUBWxerw==}
 
-  '@hono/node-server@2.1.6':
-    resolution: {integrity: sha512-p/KH9MnfNcsm3sR6x4lNgm5j+QN4Et8srKredl9DZfXiyZ1UQ3aQ2YVpFLbqktYN5JI+DB+VZFKM2PqE5hLKjQ==}
+  '@hono/node-server@2.1.11':
+    resolution: {integrity: sha512-KzKz9vl4vvr1vgLHamj+g5uonbrj5NwAdO3yzOS6cd2HjALVeOgTgeZOyAzNxejbkfOOPIcvuf/Tg8l1pEFLog==}
     engines: {node: '>=20'}
     peerDependencies:
       hono: ^4 || ^5.0.0-0
@@ -9828,8 +9828,8 @@ packages:
     resolution: {integrity: sha512-eSmmWE5bZTK2Nou4g0AI3zZ9rswp7GRKoKXS1BLUkvPviOqs4YTN1djQIqrXy9k5gEtdLPy86JjRwsNM9tnDcA==}
     engines: {node: '>=0.10.0'}
 
-  hono@4.13.17:
-    resolution: {integrity: sha512-vZIcbkvjOR5hHRWERbGkr8fGfF0GGM1ooYkuH448iO3b2AdVEr3AXZSw4Z3Kn+1L5z0CVoVeyV29VGYmFh05kQ==}
+  hono@4.13.24:
+    resolution: {integrity: sha512-p981GJXImXdtToFBi2P9SiopUeDDqGiFYj/J29F0bNw9QiiTS/pyU5MwA2VhJCOdg0BD9rCamVrxVSv23PxPeg==}
     engines: {node: '>=16.9.0'}
 
   hosted-git-info@4.1.0:
@@ -16876,9 +16876,9 @@ snapshots:
 
   '@hexagon/base64@1.1.28': {}
 
-  '@hono/node-server@2.1.6(hono@4.13.17)':
+  '@hono/node-server@2.1.11(hono@4.13.24)':
     dependencies:
-      hono: 4.13.17
+      hono: 4.13.24
 
   '@iarna/toml@2.2.5': {}
 
@@ -17413,7 +17413,7 @@ snapshots:
 
   '@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(supports-color@8.1.1)(zod@4.6.7)':
     dependencies:
-      '@hono/node-server': 2.1.6(hono@4.13.17)
+      '@hono/node-server': 2.1.11(hono@4.13.24)
       ajv: 8.20.0
       ajv-formats: 3.0.1
       content-type: 1.0.5
@@ -17423,7 +17423,7 @@ snapshots:
       eventsource-parser: 3.1.1
       express: 5.3.0(supports-color@8.1.1)
       express-rate-limit: 8.6.2(express@5.3.0(supports-color@8.1.1))(supports-color@8.1.1)
-      hono: 4.13.17
+      hono: 4.13.24
       jose: 6.2.8
       json-schema-typed: 8.0.2
       pkce-challenge: 5.0.1
@@ -23638,7 +23638,7 @@ snapshots:
     dependencies:
       parse-passwd: 1.0.0
 
-  hono@4.13.17: {}
+  hono@4.13.24: {}
 
   hosted-git-info@4.1.0:
     dependencies:
@@ -25270,7 +25270,7 @@ snapshots:
 
   moo@0.5.3: {}
 
-  mppx@0.17.5(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(supports-color@8.1.1)(zod@4.6.7))(express@5.3.0(supports-color@8.1.1))(hono@4.13.17)(typescript@7.0.2)(viem@2.57.12(typescript@7.0.2)(zod@4.6.7)):
+  mppx@0.17.5(@modelcontextprotocol/sdk@1.32.2(@cfworker/json-schema@4.1.1)(supports-color@8.1.1)(zod@4.6.7))(express@5.3.0(supports-color@8.1.1))(hono@4.13.24)(typescript@7.0.2)(viem@2.57.12(typescript@7.0.2)(zod@4.6.7)):
     dependencies:
       ox: 0.14.45(typescript@7.0.2)(zod@4.6.7)
       structured-headers: 2.1.0
@@ -25279,7 +25279,7 @@ snapshots:
     optionalDependencies:
       '@modelcontextprotocol/sdk': 1.32.2(@cfworker/json-schema@4.1.1)(supports-color@8.1.1)(zod@4.6.7)
       express: 5.3.0(supports-color@8.1.1)
-      hono: 4.13.17
+      hono: 4.13.24
     transitivePeerDependencies:
       - typescript
 
