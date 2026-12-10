@@ -89,7 +89,7 @@ On an always-on computer, you can explicitly turn on **Phone access** in desktop
   you already route to that loopback port (for example `tailscale serve --bg <port>` or your own
   HTTPS reverse proxy).
 
-Once enabled, choose **Pair phone** to generate a single-use QR code and `rakazo://pair` link
+Once enabled, choose **Pair phone** to generate a single-use QR code and `runtars://pair` link
 (valid for 5 minutes, hashed at rest, and scoped to your signed-in account). Scan the QR code on
 iOS or Android, or paste the link in **Use a custom server → Pair with computer**, confirm the
 server address, and connect. You can disconnect individual phones from **Settings → Computers**, or

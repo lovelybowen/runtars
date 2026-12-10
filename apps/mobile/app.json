@@ -3,7 +3,7 @@
     "name": "RunTars",
     "slug": "runtars",
     "owner": "runtars",
-    "scheme": "rakazo",
+    "scheme": ["rakazo", "runtars"],
     "version": "1.0.27",
     "orientation": "default",
     "userInterfaceStyle": "automatic",
