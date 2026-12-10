@@ -1,4 +1,5 @@
 import type { PageAbility } from "../artifacts/page-abilities.js";
+import type { RakazoDesktopPhoneAccess } from "./phone-pairing.js";
 
 /**
  * `unsupported` covers an unpackaged build and a repository with no published releases, which is
@@ -169,6 +170,8 @@ export interface RakazoDesktop {
     /** Relying parties this build is associated with for system passkeys (macOS); others fail. */
     rpIds: () => Promise<string[]>;
   };
+  /** Absent on older desktop releases or remote servers; manages explicit phone access for This computer. */
+  phoneAccess?: RakazoDesktopPhoneAccess;
   /** Absent on older desktop releases. */
   server?: {
     /** Opens the desktop setup window to pick another Rakazo server. */

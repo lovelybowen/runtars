@@ -228,6 +228,7 @@ curl -X POST ${PLUGIN_SUBMISSIONS_URL} \\
 \`\`\`
 
 A new submission returns \`201\` with \`{"id","status":"pending"}\`. Resubmitting the same source URL with the same email while it waits updates it and returns \`200\`. Invalid input returns \`400\` with an \`issues\` list naming each field.
+- [Changelog](https://runtars.com/changelog/)
 `;
 
 export const NOT_FOUND_MARKDOWN = `# Page not found
