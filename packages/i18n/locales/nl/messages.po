@@ -1923,8 +1923,10 @@ msgstr "Goedkeuringsmodel"
 msgid "Approvals"
 msgstr "Goedkeuringen"
 
+#: apps/mobile/components/bots/memory-suggestions.tsx
 #: apps/mobile/components/cards/McpApprovalCard.tsx
 #: apps/web/src/pages/plugins/PluginSubmissionsPanel.tsx
+#: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 #: apps/web/src/pages/shell/chat/message-cards.tsx
 msgid "Approve"
 msgstr "Goedkeuren"
@@ -2385,6 +2387,11 @@ msgstr "E-mailadressen van bots"
 msgid "Bot is watching, not acting"
 msgstr "De bot kijkt alleen, handelt niet"
 
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Bot memory"
+msgstr "Botgeheugen"
+
 #: apps/mobile/components/settings/space-bots-model.tsx
 msgid "Bot models"
 msgstr "Botmodellen"
@@ -2692,6 +2699,7 @@ msgstr "Kan afbeeldingen niet lezen"
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
 #: apps/web/src/pages/settings/PaymentWalletSettingsPanel.tsx
 #: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
+#: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 #: apps/web/src/pages/shell/meetings/meeting-calendar.tsx
 #: apps/web/src/pages/space/KnowledgeSection.tsx
@@ -3717,7 +3725,9 @@ msgid "Control"
 msgstr "Ctrl"
 
 #: apps/mobile/app/(settings)/messaging.tsx
+#: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 msgid "Conversations"
 msgstr "Gesprekken"
 
@@ -4821,6 +4831,7 @@ msgstr "Routine uitvoeren mislukt"
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/ExternalConversationSettings.tsx
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
+#: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 #: apps/web/src/pages/shell/chat/message-pins.tsx
 #: apps/web/src/pages/shell/create-delete-dialogs.tsx
 #: apps/web/src/pages/shell/sidebar/use-chat-snooze.ts
@@ -4906,6 +4917,7 @@ msgstr "Die keuze opslaan mislukt"
 #: apps/mobile/app/(settings)/space.tsx
 #: apps/mobile/app/(settings)/spending-limit.tsx
 #: apps/mobile/app/(settings)/voice.tsx
+#: apps/mobile/components/settings/space-policy-group.tsx
 #: apps/mobile/lib/settings/approval-settings.ts
 msgid "Could not save that preference"
 msgstr "Die voorkeur opslaan mislukt"
@@ -5524,12 +5536,14 @@ msgid "days"
 msgstr "dagen"
 
 #: apps/mobile/app/(settings)/messaging.tsx
+#: apps/mobile/components/bots/memory-suggestions.tsx
 #: apps/mobile/components/calls/IncomingCall.tsx
 #: apps/mobile/components/cards/ToolQuestionCard.tsx
 #: apps/mobile/lib/calls/incoming-calls.ts
 #: apps/web/src/components/call/IncomingCall.tsx
 #: apps/web/src/components/messages/ToolQuestionCard.tsx
 #: apps/web/src/pages/settings/MessagingSettingsPanel.tsx
+#: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 #: packages/i18n/src/routine-approval.ts
 msgid "Decline"
 msgstr "Weigeren"
@@ -6136,6 +6150,11 @@ msgstr "Sleep, laat los of plak een afbeelding"
 msgid "Duplicate"
 msgstr "Dupliceren"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Each member gets their own chat and computer."
+msgstr "Elk lid krijgt een eigen chat en computer."
+
 #: apps/web/src/pages/integrations/McpServerForm.tsx
 msgid "Each name can be used once."
 msgstr "Elke naam kan maar één keer worden gebruikt."
@@ -6146,6 +6165,7 @@ msgstr "Eerdere revisie"
 
 #: apps/mobile/app/(settings)/vault.tsx
 #: apps/mobile/app/bot-profile.tsx
+#: apps/mobile/components/bots/memory-suggestions.tsx
 #: apps/mobile/components/cards/AskActions.tsx
 #: apps/mobile/components/vault/vault-item-sheet.tsx
 #: apps/web/src/components/billing/SpendingLimitSettings.tsx
@@ -6157,6 +6177,7 @@ msgstr "Eerdere revisie"
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 #: apps/web/src/pages/settings/AccountSettingsOverlay.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
+#: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
 msgid "Edit"
 msgstr "Bewerken"
 
@@ -6190,6 +6211,11 @@ msgstr "Profiel bewerken"
 #: apps/mobile/app/routine.tsx
 msgid "Edit routine"
 msgstr "Routine bewerken"
+
+#: apps/mobile/components/bots/memory-suggestions.tsx
+#: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
+msgid "Edit suggestion"
+msgstr "Suggestie bewerken"
 
 #: apps/mobile/app/(settings)/organization/members.tsx
 #: apps/mobile/app/bot-profile.tsx
@@ -7752,6 +7778,11 @@ msgstr "Licht"
 msgid "Limit"
 msgstr "Limiet"
 
+#: apps/mobile/components/settings/space-policy-group.tsx
+#: apps/web/src/pages/settings/SpacePolicySettings.tsx
+msgid "Limit tools"
+msgstr "Tools beperken"
+
 #: packages/i18n/src/phone-call.ts
 msgid "Line busy"
 msgstr "Bezet"
@@ -8026,6 +8057,16 @@ msgstr "Kopie maken"
 msgid "Make admin"
 msgstr "Beheerder maken"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Make chats private?"
+msgstr "Chats privé maken?"
+
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Make chats shared?"
+msgstr "Chats gedeeld maken?"
+
 #: apps/web/src/pages/shell/bots/bot-panel.tsx
 msgid "Make four options for your profile picture, all at once, and show them to me. Base them on what you do. When I pick one, set it as your picture."
 msgstr "Maak in één keer vier opties voor je profielfoto en laat ze aan me zien. Baseer ze op wat je doet. Wanneer ik er een kies, stel je die in als jouw foto."
@@ -8034,6 +8075,16 @@ msgstr "Maak in één keer vier opties voor je profielfoto en laat ze aan me zie
 #: apps/web/src/components/spaces/OrganizationMembersSettings.tsx
 msgid "Make member"
 msgstr "Lid maken"
+
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Make private"
+msgstr "Privé maken"
+
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Make shared"
+msgstr "Gedeeld maken"
 
 #: apps/web/src/pages/settings/BillingSettingsPanel.tsx
 msgid "Manage"
@@ -8230,6 +8281,11 @@ msgstr "Leden ({0})"
 msgid "Members ({count})"
 msgstr "Leden ({count})"
 
+#: apps/mobile/components/settings/space-policy-group.tsx
+#: apps/web/src/pages/settings/SpacePolicySettings.tsx
+msgid "Members can create bots"
+msgstr "Leden kunnen bots maken"
+
 #: apps/mobile/app/(settings)/_layout.tsx
 #: apps/mobile/app/(settings)/account.tsx
 #: apps/mobile/app/(settings)/ai-data-sharing.tsx
@@ -8412,6 +8468,7 @@ msgstr "Modus"
 #: apps/mobile/app/(settings)/model-picker.tsx
 #: apps/mobile/app/bot-settings.tsx
 #: apps/mobile/components/models/compatible-endpoint-form.tsx
+#: apps/mobile/components/settings/space-policy-group.tsx
 #: apps/web/src/pages/model-settings/compatible-model-fields.tsx
 #: apps/web/src/pages/model-settings/connection-controls.tsx
 #: apps/web/src/pages/model-settings/deployment-model-settings.tsx
@@ -8743,9 +8800,9 @@ msgstr "Nieuw bearer-token"
 #: apps/mobile/app/_layout.tsx
 #: apps/mobile/components/inbox/inbox-render-item.tsx
 #: apps/mobile/lib/inbox/create-chooser.ts
-#: apps/web/src/pages/Shell.tsx
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 #: apps/web/src/pages/shell/bots/create-bot-dialog.tsx
+#: apps/web/src/pages/shell/bots/new-bot-prompt.tsx
 #: apps/web/src/pages/shell/use-palette-actions.ts
 msgid "New bot"
 msgstr "Nieuwe bot"
@@ -10107,6 +10164,11 @@ msgstr "Plugins"
 msgid "Point its source at the new webhook"
 msgstr "Richt de bron op de nieuwe webhook"
 
+#: apps/mobile/components/settings/space-policy-group.tsx
+#: apps/web/src/pages/settings/SpacePolicySettings.tsx
+msgid "Policies"
+msgstr "Beleid"
+
 #: apps/web/src/pages/routines/routine-editor/trigger-cards.tsx
 msgid "Post a chat message when a check finds no changes. The routine won't run."
 msgstr "Plaats een chatbericht wanneer een controle geen wijzigingen vindt. De routine wordt niet uitgevoerd."
@@ -10217,9 +10279,19 @@ msgstr "Privacybeleid"
 msgid "Private"
 msgstr "Privé"
 
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Private chats stay private."
+msgstr "Privéchats blijven privé."
+
 #: packages/i18n/src/computer-usage.ts
 msgid "Private Computer"
 msgstr "Privécomputer"
+
+#: apps/mobile/app/bot-settings.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
+msgid "Private per member"
+msgstr "Privé per lid"
 
 #: apps/web/src/pages/shell/bots/bot-picker.tsx
 msgid "Private workspace with its own bots and groups."
@@ -11416,6 +11488,11 @@ msgstr "Zelfde als je account"
 msgid "Same as yours"
 msgstr "Hetzelfde als die van jou"
 
+#: apps/mobile/components/settings/space-policy-group.tsx
+#: apps/web/src/pages/settings/SpacePolicySettings.tsx
+msgid "Same model for every bot"
+msgstr "Hetzelfde model voor elke bot"
+
 #: apps/web/src/pages/shell/host-computer-prompt.tsx
 msgid "Sandbox"
 msgstr "Sandbox"
@@ -12064,7 +12141,9 @@ msgstr "Delen met organisatie"
 msgid "Share, anyone with the link can view"
 msgstr "Delen, iedereen met de link kan hem bekijken"
 
+#: apps/mobile/app/bot-settings.tsx
 #: apps/web/src/pages/settings/MemorySettingsOverlay.tsx
+#: apps/web/src/pages/shell/bots/bot-settings-sections.tsx
 #: packages/i18n/src/page-review.ts
 msgid "Shared"
 msgstr "Gedeeld"
@@ -12500,6 +12579,7 @@ msgstr "Er is iets misgegaan. Probeer het opnieuw."
 #: apps/web/src/pages/model-settings/media-model-settings.tsx
 #: apps/web/src/pages/settings/OrganizationSettingsPanel.tsx
 #: apps/web/src/pages/settings/OrganizationVaultSettings.tsx
+#: apps/web/src/pages/settings/SpacePolicySettings.tsx
 #: apps/web/src/pages/settings/SpaceSettingOverrides.tsx
 #: packages/i18n/src/user-error.ts
 msgid "Something went wrong. Try again."
@@ -12827,6 +12907,11 @@ msgstr "Abonnement gekoppeld."
 #: apps/web/src/pages/auth/Paywall.tsx
 msgid "Subscription required"
 msgstr "Abonnement vereist"
+
+#: apps/mobile/components/bots/memory-suggestions.tsx
+#: apps/web/src/pages/shell/bots/memory-suggestions-section.tsx
+msgid "Suggestions"
+msgstr "Suggesties"
 
 #: apps/web/src/components/models/ProviderSettingsForm.tsx
 msgid "Summaries"
@@ -14979,6 +15064,11 @@ msgstr "Je abonnement wordt {tierTargetLabel} wanneer je proefperiode eindigt."
 #: apps/web/src/components/computers/CloudComputerSizes.tsx
 msgid "Your plan does not include this size."
 msgstr "Je abonnement bevat deze grootte niet."
+
+#: apps/mobile/components/bots/bot-context-cards.tsx
+#: apps/web/src/pages/space/KnowledgeSection.tsx
+msgid "Your private memory"
+msgstr "Jouw privégeheugen"
 
 #: apps/mobile/components/vault/credential-provider-sheets.tsx
 #: apps/web/src/components/credential-providers/CredentialProvidersSection.tsx

@@ -24,6 +24,7 @@ export const ANDROID_RELEASE_URL = "https://github.com/lovelybowen/runtars/relea
 export const ANDROID_APK_URL =
   "https://github.com/lovelybowen/runtars/releases/download/android/runtars.apk";
 export const ANDROID_APP_STORE_URL = "https://play.google.com/store/apps/details?id=com.rakazo.app";
+export const CHANGELOG_URL = "https://runtars.com/changelog/";
 
 const BUILD_ID = /^\d{14}$/;
 

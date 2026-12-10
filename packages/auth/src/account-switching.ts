@@ -8,6 +8,7 @@ import {
   sessionMiddleware,
 } from "better-auth/api";
 import { expireCookie, parseCookies, setSessionCookie } from "better-auth/cookies";
+import { signedBearerHeaders } from "./account-security.js";
 
 /** Ids become part of a cookie name, so anything else is never remembered. */
 const COOKIE_SAFE_ID = /^[A-Za-z0-9_-]{1,64}$/;
@@ -191,6 +192,8 @@ export function accountSwitching(): BetterAuthPlugin {
             ctx.path === "/sign-out" &&
             !ctx.headers?.get("authorization")?.toLowerCase().startsWith("bearer "),
           handler: createAuthMiddleware(async (ctx) => {
+            // A bearer sign-out ends that app's own session, never accounts kept in the browser.
+            if (await signedBearerHeaders(ctx)) return;
             await endRemembered(ctx);
           }),
         },

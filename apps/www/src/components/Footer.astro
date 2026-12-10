@@ -18,7 +18,7 @@ import { getHomeCopy } from "../i18n/home";
 import { localizedHref, pageVersions } from "../i18n/translations";
 import type { HomeCopy } from "../i18n/home";
 import {
-  CHANGELOG_URL,
+  CHANGELOG_PATH,
   GITHUB_URL,
   PLUGIN_SUBMIT_PATH,
   SELF_HOST_GUIDE_PATH,
@@ -81,7 +81,7 @@ const columns: Array<{ heading: string; links: FooterLink[] }> = [
       { href: INTEGRATION_PLATFORMS_PATH, label: linkLabels.integrationPlatforms },
       { href: VOICE_PROVIDERS_PATH, label: linkLabels.voiceProviders },
       { href: PLUGIN_SUBMIT_PATH, label: linkLabels.submitPlugin },
-      { href: CHANGELOG_URL, label: linkLabels.changelog, external: true },
+      { href: CHANGELOG_PATH, label: linkLabels.changelog },
       { href: GITHUB_URL, label: "GitHub", external: true },
       { href: "/black-friday/", label: "Black Friday" },
     ],
@@ -103,6 +103,7 @@ const columns: Array<{ heading: string; links: FooterLink[] }> = [
       { href: "/support/", label: linkLabels.support },
       { href: "/privacy/", label: linkLabels.privacy },
       { href: "/terms/", label: linkLabels.terms },
+      { href: "/dpa/", label: "DPA" },
     ],
   },
 ];

@@ -1,7 +1,8 @@
 import { defineCollection } from "astro:content";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { glob } from "astro/loaders";
 import { z } from "astro/zod";
+import { parseChangelog, prefixHeadingIds } from "./changelog";
 import { DOCS_SLUGS } from "./docs";
 import { rewriteDocsLinks, rewriteRepoLinks } from "./docs-links";
 
@@ -75,15 +76,41 @@ const docs = defineCollection({
   },
 });
 
-/** The repository's own release notes, served as markdown for bots that answer what changed. */
+/** The repository's own release notes, served as markdown for bots and rendered at /changelog/. */
 const changelog = defineCollection({
+  schema: z.object({
+    releases: z.array(
+      z.object({
+        version: z.string(),
+        date: z.string().nullable(),
+        anchor: z.string(),
+        html: z.string(),
+      }),
+    ),
+  }),
   loader: {
     name: "repo-changelog",
-    async load({ store, watcher }) {
+    async load({ store, renderMarkdown, watcher }) {
       store.clear();
-      const url = new URL("../../../CHANGELOG.md", import.meta.url);
-      const body = rewriteRepoLinks(await readFile(url, "utf8"), "CHANGELOG.md");
-      store.set({ id: "changelog", data: {}, body });
+      const url = new URL("../../../docs/releases/", import.meta.url);
+      const files = (await readdir(url)).filter((file) => /^v\d+\.\d+\.\d+\.md$/.test(file));
+      files.sort((left, right) => right.localeCompare(left, "en", { numeric: true }));
+      const sections = await Promise.all(
+        files.map(async (file) => {
+          const markdown = await readFile(new URL(file, url), "utf8");
+          return `## [${file.slice(1, -3)}]\n\n${rewriteRepoLinks(markdown, `docs/releases/${file}`)}`;
+        }),
+      );
+      const body = sections.join("\n\n");
+      const releases = await Promise.all(
+        parseChangelog(body).map(async (section) => ({
+          version: section.version,
+          date: section.date,
+          anchor: section.anchor,
+          html: prefixHeadingIds((await renderMarkdown(section.body)).html, section.anchor),
+        })),
+      );
+      store.set({ id: "changelog", data: { releases }, body });
       watcher?.add(url.pathname);
     },
   },

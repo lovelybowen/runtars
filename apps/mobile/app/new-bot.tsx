@@ -1,5 +1,5 @@
 import { useLingui } from "@lingui/react/macro";
-import { BOT_NAME_MAX_LENGTH } from "@rakazo/contracts";
+import { BOT_NAME_MAX_LENGTH, memberLimits } from "@rakazo/contracts";
 import {
   chooseSpaceId,
   newBotLook,
@@ -44,6 +44,9 @@ export default function NewBot() {
     if (available.length === 0) return;
     setSpaceId((current) => chooseSpaceId(current, available, spacesRead.data?.current.id));
   }, [spacesRead.data]);
+  const { botsLocked } = memberLimits(
+    useScreenQuery(rpcQuery("spacePolicy/get", undefined, spaceId)).data,
+  );
   const [name, setName] = useState("");
   const [look, setLook] = useState(newBotLook);
   // Once the screen is gone, a creation still in flight must not open the chat.
@@ -132,7 +135,7 @@ export default function NewBot() {
   }, [pending]);
 
   function create() {
-    if (!trimmed || !spacesReady) return;
+    if (!trimmed || !spacesReady || botsLocked) return;
     started.current = true;
     tappedIn.current = createdIn;
     creation.run({ name: trimmed, ...newBotLookInput(look) });
@@ -211,7 +214,7 @@ export default function NewBot() {
         <NativeActionButton
           fill
           label={pending ? t`Creating…` : t`Create`}
-          disabled={!trimmed || pending || !spacesReady}
+          disabled={!trimmed || pending || !spacesReady || botsLocked}
           onPress={create}
           style={{ marginTop: 28, borderRadius: 28 }}
         />
