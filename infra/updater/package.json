@@ -16,7 +16,7 @@
     "@rakazo/core": "workspace:*",
     "@rakazo/logging": "workspace:*",
     "hono": "4.13.24",
-    "tsx": "4.23.15"
+    "tsx": "4.23.16"
   },
   "devDependencies": {
     "typescript": "7.0.2",
